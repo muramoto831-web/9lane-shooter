@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="譜面エディタ">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon.png">
+<title>9-Lane Shooter 譜面エディタ</title>
+<style>
+  :root {
+    --bg-body: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --toolbar-bg: rgba(255, 255, 255, 0.94);
+    --toolbar-border: #bae6fd;
+    --panel-bg: rgba(255, 255, 255, 0.88);
+    --panel-border: #cbd5e1;
+    --btn-menu-bg: #f1f5f9;
+    --btn-menu-text: #334155;
+    --btn-menu-border: #cbd5e1;
+    --btn-menu-hover: #e2e8f0;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --accent-color: #0284c7;
+    --canvas-bg: #f8fafc;
+    --canvas-border: #bae6fd;
+    --badge-bg: #f0f9ff;
+    --badge-border: #bae6fd;
+    --modal-bg: #ffffff;
+  }
+
+  body.dark-mode {
+    --bg-body: #0b0f19;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --toolbar-bg: rgba(30, 41, 59, 0.95);
+    --toolbar-border: #334155;
+    --panel-bg: rgba(30, 41, 59, 0.90);
+    --panel-border: #334155;
+    --btn-menu-bg: #334155;
+    --btn-menu-text: #f8fafc;
+    --btn-menu-border: #475569;
+    --btn-menu-hover: #475569;
+    --input-bg: #0f172a;
+    --input-border: #475569;
+    --accent-color: #38bdf8;
+    --canvas-bg: #0f172a;
+    --canvas-border: #334155;
+    --badge-bg: #1e293b;
+    --badge-border: #334155;
+    --modal-bg: #1e293b;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+    background: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Segoe UI', sans-serif;
+    display: flex; flex-direction: column; overflow: hidden;
+    overscroll-behavior: none;
+    user-select: none; -webkit-user-select: none;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .toolbar {
+    min-height: 52px;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px;
+    border-bottom: 2px solid var(--toolbar-border);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+  }
+  .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .title-badge { font-size: 15px; font-weight: 900; color: var(--accent-color); margin-right: 4px; }
+
+  .btn {
+    padding: 6px 11px; font-size: 12px; font-weight: bold; cursor: pointer;
+    border: none; border-radius: 999px; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
+  .btn-primary { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #fff; }
+  .btn-save { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; }
+  .btn-folder { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; }
+  .btn-folder.linked { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+  .btn-danger { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; }
+  .btn-menu {
+    background: var(--btn-menu-bg); color: var(--btn-menu-text);
+    border: 1px solid var(--btn-menu-border);
+  }
+  .btn-menu:hover { background: var(--btn-menu-hover); }
+  .btn-link { background: #64748b; color: #fff; text-decoration: none; }
+
+  .control-pill {
+    background: var(--badge-bg); border: 1px solid var(--badge-border);
+    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: bold;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  select, input[type="number"], input[type="text"] {
+    background: var(--input-bg); color: var(--text-main);
+    border: 1px solid var(--input-border); border-radius: 6px;
+    padding: 3px 6px; font-size: 12px; font-weight: bold;
+  }
+
+  .guide-bar {
+    background: var(--panel-bg); border-bottom: 1px solid var(--panel-border);
+    padding: 4px 12px; font-size: 11px; color: var(--text-muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .guide-bar strong { color: var(--text-main); }
+
+  .editor-workspace {
+    flex: 1; padding: 6px; display: flex; position: relative; overflow: hidden; min-height: 0;
+  }
+  canvas {
+    width: 100%; height: 100%; display: block;
+    background: var(--canvas-bg); border: 2px solid var(--canvas-border);
+    border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    cursor: crosshair; touch-action: none;
+  }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: none; justify-content: center; align-items: center; z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--modal-bg); color: var(--text-main);
+    border: 2px solid var(--toolbar-border); border-radius: 16px;
+    padding: 18px 20px; width: 92%; max-width: 500px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-card h3 { margin: 0; font-size: 17px; color: var(--accent-color); }
+  .preview-filename {
+    background: var(--badge-bg); border: 1px dashed var(--accent-color);
+    padding: 10px 12px; border-radius: 8px; font-size: 12px; word-break: break-all;
+  }
+  .stage-list {
+    max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-item {
+    background: var(--badge-bg); border: 1px solid var(--panel-border);
+    border-radius: 10px; padding: 9px 12px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: 0.15s;
+  }
+  .stage-item:hover { border-color: var(--accent-color); transform: translateX(2px); }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="tool-group">
+      <span class="title-badge">🛠 エディタ</span>
+      <button id="previewBtn" class="btn btn-primary">▶ 試聴</button>
+
+      <div class="control-pill">
+        <span>敵:</span>
+        <select id="enemyTypeSelect">
+          <option value="1">通常 (HP1)</option>
+          <option value="2">装甲 (HP2)</option>
+          <option value="delete">🗑 削除モード</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <span>間隔:</span>
+        <select id="snapSelect">
+          <option value="250">0.25s</option>
+          <option value="500" selected>0.50s</option>
+          <option value="1000">1.00s</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <span>長さ:</span>
+        <input type="number" id="durationInput" min="10" max="180" step="5" value="30" style="width: 52px;">秒
+      </div>
+    </div>
+
+    <div class="tool-group">
+      <label class="control-pill" style="cursor: pointer;">
+        <input type="checkbox" id="darkModeToggle"> 🌙
+      </label>
+
+      <button id="linkFolderBtn" class="btn btn-folder">📁 保存先フォルダ指定</button>
+      <button id="openLoadModalBtn" class="btn btn-menu">📂 開く</button>
+      <button id="openSaveModalBtn" class="btn btn-save">💾 保存</button>
+      <button id="clearAllBtn" class="btn btn-danger">全消去</button>
+      <a href="index.html" class="btn btn-link">🎮 ゲームへ</a>
+    </div>
+  </div>
+
+  <div class="guide-bar">
+    <div>
+      <strong>タップ/左クリック:</strong> 配置・HP切替 ｜ 
+      <strong>右クリック/削除モード:</strong> 削除 ｜ 
+      <strong>上下ドラッグ/ホイール:</strong> スクロール
+    </div>
+    <div>
+      <span id="folderStatusWrap">保存先: <strong id="folderStatusLabel" style="color:#f59e0b;">未指定</strong> ／ </span>
+      配置数: <strong id="noteCount" style="color:var(--accent-color); font-size:13px;">0</strong> 体
+    </div>
+  </div>
+
+  <div class="editor-workspace">
+    <canvas id="editorCanvas"></canvas>
+  </div>
+
+  <!-- 【保存ポップアップモーダル】 -->
+  <div id="saveModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>💾 譜面データに名前をつけて保存</h3>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <label style="font-size:13px; font-weight:bold;">譜面タイトル:</label>
+        <input type="text" id="stageTitleInput" placeholder="例：右手集中トレーニング" style="padding:8px 10px; font-size:15px;">
+      </div>
+      <div class="preview-filename">
+        <div style="color:var(--text-muted); font-size:11px; margin-bottom:2px;">自動生成ファイル名:</div>
+        <strong id="generatedFileName" style="color:var(--accent-color);">新規ステージ_5体_30秒.json</strong>
+        <div id="saveTargetNotice" style="margin-top:6px; font-size:12px; font-weight:bold; color:#10b981;"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelSaveBtn" class="btn btn-menu">キャンセル</button>
+        <button id="confirmSaveBtn" class="btn btn-save">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 【統一読込ポップアップモーダル】 -->
+  <div id="loadModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>📂 保存済み譜面から選択</h3>
+      <div id="savedStageList" class="stage-list"></div>
+      <div style="border-top:1px solid var(--panel-border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <button id="modalLinkFolderBtn" class="btn btn-folder" style="font-size:11px;">
+          📁 「json譜面」フォルダ再読込
+        </button>
+        <button id="closeLoadModalBtn" class="btn btn-menu">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const canvas = document.getElementById('editorCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const previewBtn = document.getElementById('previewBtn');
+  const enemyTypeSelect = document.getElementById('enemyTypeSelect');
+  const snapSelect = document.getElementById('snapSelect');
+  const durationInput = document.getElementById('durationInput');
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const clearAllBtn = document.getElementById('clearAllBtn');
+  const noteCountEl = document.getElementById('noteCount');
+  const linkFolderBtn = document.getElementById('linkFolderBtn');
+  const folderStatusLabel = document.getElementById('folderStatusLabel');
+  const folderStatusWrap = document.getElementById('folderStatusWrap');
+
+  const saveModal = document.getElementById('saveModal');
+  const openSaveModalBtn = document.getElementById('openSaveModalBtn');
+  const cancelSaveBtn = document.getElementById('cancelSaveBtn');
+  const confirmSaveBtn = document.getElementById('confirmSaveBtn');
+  const stageTitleInput = document.getElementById('stageTitleInput');
+  const generatedFileName = document.getElementById('generatedFileName');
+  const saveTargetNotice = document.getElementById('saveTargetNotice');
+
+  const loadModal = document.getElementById('loadModal');
+  const openLoadModalBtn = document.getElementById('openLoadModalBtn');
+  const closeLoadModalBtn = document.getElementById('closeLoadModalBtn');
+  const savedStageList = document.getElementById('savedStageList');
+  const modalLinkFolderBtn = document.getElementById('modalLinkFolderBtn');
+
+  const supportsFS = 'showDirectoryPicker' in window;
+  if (!supportsFS) {
+    linkFolderBtn.style.display = 'none';
+    modalLinkFolderBtn.style.display = 'none';
+    folderStatusWrap.style.display = 'none';
+  }
+
+  // ==========================================
+  // IndexedDB によるフォルダハンドル永続保存
+  // ==========================================
+  const DB_NAME = 'rehab_9lane_fs_db';
+  const STORE_NAME = 'handles';
+  let dirHandle = null;
+
+  function openHandleDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveDirHandleToDB(handle) {
+    try {
+      const db = await openHandleDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(handle, 'jsonFolder');
+    } catch {}
+  }
+
+  async function loadDirHandleFromDB() {
+    try {
+      const db = await openHandleDB();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get('jsonFolder');
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch {
+      return null;
+    }
+  }
+
+  function updateFolderStatusUI(handle, hasPermission) {
+    if (handle && hasPermission) {
+      linkFolderBtn.textContent = `📁 連携中: ${handle.name}`;
+      linkFolderBtn.classList.add('linked');
+      folderStatusLabel.textContent = `${handle.name}`;
+      folderStatusLabel.style.color = '#10b981';
+    } else if (handle) {
+      linkFolderBtn.textContent = `📁 ${handle.name} に再接続`;
+      linkFolderBtn.classList.remove('linked');
+      folderStatusLabel.textContent = `${handle.name}(要許可)`;
+      folderStatusLabel.style.color = '#f59e0b';
+    } else {
+      linkFolderBtn.textContent = '📁 「json譜面」指定';
+      linkFolderBtn.classList.remove('linked');
+      folderStatusLabel.textContent = '未指定';
+      folderStatusLabel.style.color = '#f59e0b';
+    }
+  }
+
+  async function ensureFolderPermission(askUserIfNeeded = true) {
+    if (!supportsFS) return null;
+
+    if (!dirHandle) {
+      dirHandle = await loadDirHandleFromDB();
+    }
+
+    if (dirHandle) {
+      const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+      if (perm === 'granted') {
+        updateFolderStatusUI(dirHandle, true);
+        return dirHandle;
+      }
+      if (askUserIfNeeded) {
+        const req = await dirHandle.requestPermission({ mode: 'readwrite' });
+        if (req === 'granted') {
+          updateFolderStatusUI(dirHandle, true);
+          return dirHandle;
+        }
+      }
+    }
+
+    if (askUserIfNeeded) {
+      try {
+        dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        await saveDirHandleToDB(dirHandle);
+        updateFolderStatusUI(dirHandle, true);
+        return dirHandle;
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  linkFolderBtn.addEventListener('click', async () => {
+    if (!supportsFS) return;
+    try {
+      dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      await saveDirHandleToDB(dirHandle);
+      updateFolderStatusUI(dirHandle, true);
+      await syncLibraryFromFolder(dirHandle);
+    } catch {}
+  });
+
+  (async () => {
+    if (!supportsFS) return;
+    const saved = await loadDirHandleFromDB();
+    if (saved) {
+      dirHandle = saved;
+      const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+      updateFolderStatusUI(dirHandle, perm === 'granted');
+      if (perm === 'granted') {
+        await syncLibraryFromFolder(dirHandle);
+      }
+    }
+  })();
+
+  // ダークモード同期
+  const THEME_STORAGE_KEY = 'rehab_9lane_darkmode_v1';
+  let isDarkMode = localStorage.getItem(THEME_STORAGE_KEY) === 'true';
+
+  function applyTheme(dark) {
+    isDarkMode = dark;
+    darkModeToggle.checked = dark;
+    document.body.classList.toggle('dark-mode', dark);
+    draw();
+  }
+  darkModeToggle.addEventListener('change', (e) => {
+    applyTheme(e.target.checked);
+    try { localStorage.setItem(THEME_STORAGE_KEY, String(e.target.checked)); } catch {}
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_STORAGE_KEY) applyTheme(e.newValue === 'true');
+  });
+
+  // 共通譜面ライブラリ
+  const LIBRARY_STORAGE_KEY = 'rehab_9lane_stage_library_v1';
+
+  function loadLibrary() {
+    try {
+      const raw = localStorage.getItem(LIBRARY_STORAGE_KEY);
+      if (raw) {
+        const list = JSON.parse(raw);
+        if (Array.isArray(list)) return list;
+      }
+    } catch {}
+    return [];
+  }
+
+  function saveToLibrary(entry) {
+    const lib = loadLibrary();
+    const idx = lib.findIndex(item => item.fileName === entry.fileName);
+    if (idx !== -1) lib[idx] = entry;
+    else lib.unshift(entry);
+    try { localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(lib)); } catch {}
+  }
+
+  async function syncLibraryFromFolder(handle) {
+    if (!handle) return [];
+    const folderItems = [];
+    for await (const [name, entryHandle] of handle.entries()) {
+      if (entryHandle.kind === 'file' && name.toLowerCase().endsWith('.json')) {
+        try {
+          const file = await entryHandle.getFile();
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const cleanPattern = parsed.map(item => ({
+              spawnTime: Number(item.spawnTime) || 0,
+              lane: Math.max(0, Math.min(8, Number(item.lane) || 0)),
+              hp: Number(item.hp) === 2 ? 2 : 1
+            }));
+            const titleFromName = name.replace(/\.json$/i, '').replace(/_\d+体_\d+秒$/, '');
+            const maxSec = Math.ceil(Math.max(...cleanPattern.map(n => n.spawnTime)) / 1000);
+            const itemObj = {
+              title: titleFromName,
+              fileName: name,
+              count: cleanPattern.length,
+              durationSec: maxSec,
+              updatedAt: new Date(file.lastModified).toLocaleString('ja-JP'),
+              pattern: cleanPattern
+            };
+            folderItems.push(itemObj);
+            saveToLibrary(itemObj);
+          }
+        } catch {}
+      }
+    }
+    return folderItems;
+  }
+
+  const LANES = [
+    { color: '#ffffff', stroke: '#94a3b8', laneTint: 'rgba(148, 163, 184, 0.08)', posName: '左白' },
+    { color: '#fde047', stroke: '#ca8a04', laneTint: 'rgba(250, 204, 21, 0.10)',  posName: '左黄' },
+    { color: '#4ade80', stroke: '#16a34a', laneTint: 'rgba(74, 222, 128, 0.10)',  posName: '左緑' },
+    { color: '#38bdf8', stroke: '#0284c7', laneTint: 'rgba(56, 189, 248, 0.10)',  posName: '左青' },
+    { color: '#fb7185', stroke: '#e11d48', laneTint: 'rgba(251, 113, 133, 0.10)', posName: '中央赤' },
+    { color: '#38bdf8', stroke: '#0284c7', laneTint: 'rgba(56, 189, 248, 0.10)',  posName: '右青' },
+    { color: '#4ade80', stroke: '#16a34a', laneTint: 'rgba(74, 222, 128, 0.10)',  posName: '右緑' },
+    { color: '#fde047', stroke: '#ca8a04', laneTint: 'rgba(250, 204, 21, 0.10)',  posName: '右黄' },
+    { color: '#ffffff', stroke: '#94a3b8', laneTint: 'rgba(148, 163, 184, 0.08)', posName: '右白' }
+  ];
+
+  let currentTitle = '新規ステージ';
+  let notes = [
+    { spawnTime: 500,  lane: 4, hp: 1 },
+    { spawnTime: 1500, lane: 3, hp: 1 },
+    { spawnTime: 2500, lane: 5, hp: 1 },
+    { spawnTime: 3500, lane: 2, hp: 2 },
+    { spawnTime: 5000, lane: 6, hp: 2 }
+  ];
+
+  function buildAutoFileName(baseTitle) {
+    const cleanTitle = (baseTitle || '新規ステージ').trim().replace(/[\\/:*?"<>|]/g, '_');
+    const count = notes.length;
+    const maxSec = notes.length > 0
+      ? Math.ceil(Math.max(...notes.map(n => n.spawnTime)) / 1000)
+      : Number(durationInput.value) || 30;
+    return `${cleanTitle}_${count}体_${maxSec}秒.json`;
+  }
+
+  openSaveModalBtn.addEventListener('click', () => {
+    if (notes.length === 0) {
+      alert('敵が1体も配置されていません。');
+      return;
+    }
+    stageTitleInput.value = currentTitle === '新規ステージ' ? '' : currentTitle;
+    generatedFileName.textContent = buildAutoFileName(stageTitleInput.value || '新規ステージ');
+    if (supportsFS) {
+      saveTargetNotice.textContent = dirHandle
+        ? `✅ 「${dirHandle.name}」フォルダへ直接保存されます`
+        : '💡 保存時に「json譜面」フォルダを選択すると直接書き込まれます';
+    } else {
+      saveTargetNotice.textContent = '✅ アプリ内ライブラリに保存され、ゲーム画面からすぐ遊べます';
+    }
+    saveModal.classList.add('open');
+    stageTitleInput.focus();
+  });
+
+  stageTitleInput.addEventListener('input', () => {
+    generatedFileName.textContent = buildAutoFileName(stageTitleInput.value || '新規ステージ');
+  });
+
+  cancelSaveBtn.addEventListener('click', () => saveModal.classList.remove('open'));
+
+  confirmSaveBtn.addEventListener('click', async () => {
+    const title = (stageTitleInput.value || '新規ステージ').trim();
+    const sorted = [...notes].sort((a, b) => a.spawnTime - b.spawnTime || a.lane - b.lane);
+    const fileName = buildAutoFileName(title);
+    const maxSec = Math.ceil(Math.max(...sorted.map(n => n.spawnTime)) / 1000);
+    const jsonStr = JSON.stringify(sorted, null, 2);
+
+    currentTitle = title;
+
+    saveToLibrary({
+      title,
+      fileName,
+      count: sorted.length,
+      durationSec: maxSec,
+      updatedAt: new Date().toLocaleString('ja-JP'),
+      pattern: sorted
+    });
+
+    if (supportsFS) {
+      const handle = await ensureFolderPermission(true);
+      if (handle) {
+        try {
+          const fileHandle = await handle.getFileHandle(fileName, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          saveModal.classList.remove('open');
+          alert(`「${handle.name}」フォルダ内に\n「${fileName}」を直接保存しました！`);
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    }
+
+    saveModal.classList.remove('open');
+    alert(`「${title}」を保存しました！\nゲーム画面のステージ一覧からすぐ選択できます。`);
+  });
+
+  async function renderSavedStageList() {
+    let items = [];
+    if (dirHandle) {
+      const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+      if (perm === 'granted') {
+        items = await syncLibraryFromFolder(dirHandle);
+      }
+    }
+    if (items.length === 0) {
+      items = loadLibrary();
+    }
+
+    savedStageList.innerHTML = '';
+    if (items.length === 0) {
+      savedStageList.innerHTML = `
+        <div style="text-align:center; padding:24px; color:var(--text-muted); font-size:13px;">
+          保存済みの譜面はまだありません。
+        </div>`;
+      return;
+    }
+
+    items.forEach((item) => {
+      const div = document.createElement('div');
+      div.className = 'stage-item';
+      div.innerHTML = `
+        <div style="min-width:0;">
+          <div style="font-weight:bold; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</div>
+          <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.fileName}</div>
+        </div>
+        <div>
+          <span style="background:var(--accent-color); color:#fff; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:bold; white-space:nowrap;">
+            ${item.count}体 / ${item.durationSec}秒
+          </span>
+        </div>
+      `;
+      div.addEventListener('click', () => {
+        notes = JSON.parse(JSON.stringify(item.pattern));
+        currentTitle = item.title;
+        if (item.durationSec + 5 > Number(durationInput.value)) {
+          durationInput.value = Math.ceil((item.durationSec + 5) / 5) * 5;
+        }
+        scrollY = 0;
+        updateNoteCount();
+        draw();
+        loadModal.classList.remove('open');
+      });
+      savedStageList.appendChild(div);
+    });
+  }
+
+  openLoadModalBtn.addEventListener('click', async () => {
+    await renderSavedStageList();
+    loadModal.classList.add('open');
+  });
+
+  modalLinkFolderBtn.addEventListener('click', async () => {
+    const handle = await ensureFolderPermission(true);
+    if (handle) {
+      await renderSavedStageList();
+    }
+  });
+
+  closeLoadModalBtn.addEventListener('click', () => loadModal.classList.remove('open'));
+
+  // タイムライン描画処理
+  let LEFT_MARGIN = 52;
+  const HEADER_HEIGHT = 38;
+  const PX_PER_SEC = 130;
+
+  let scrollY = 0;
+  let isPreviewing = false;
+  let previewStartTime = 0;
+  let previewCurrentMs = 0;
+  let playedNoteSet = new Set();
+
+  let audioCtx = null;
+  function playPreviewTick(hp) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = hp === 2 ? 'square' : 'triangle';
+    osc.frequency.setValueAtTime(hp === 2 ? 440 : 660, now);
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.1);
+  }
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = Math.max(300, Math.floor(rect.width));
+    canvas.height = Math.max(240, Math.floor(rect.height));
+    LEFT_MARGIN = canvas.width < 600 ? 44 : 60;
+    draw();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function getMaxScroll() {
+    const totalSec = Math.max(10, Number(durationInput.value) || 30);
+    const totalHeight = totalSec * PX_PER_SEC;
+    const viewHeight = canvas.height - HEADER_HEIGHT;
+    return Math.max(0, totalHeight - viewHeight + 60);
+  }
+
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    scrollY = Math.max(0, Math.min(getMaxScroll(), scrollY + e.deltaY * 0.8));
+    draw();
+  }, { passive: false });
+
+  function timeToY(ms) {
+    const sec = ms / 1000;
+    return canvas.height - 26 - (sec * PX_PER_SEC) + scrollY;
+  }
+
+  function yToTime(y) {
+    const rawSec = (canvas.height - 26 + scrollY - y) / PX_PER_SEC;
+    return Math.max(0, rawSec * 1000);
+  }
+
+  function handleCanvasTap(mx, my, isRightClick) {
+    if (mx < LEFT_MARGIN || my < HEADER_HEIGHT) return;
+
+    const laneWidth = (canvas.width - LEFT_MARGIN) / 9;
+    const lane = Math.floor((mx - LEFT_MARGIN) / laneWidth);
+    if (lane < 0 || lane > 8) return;
+
+    const snapMs = Number(snapSelect.value);
+    const clickedMs = yToTime(my);
+    const snappedMs = Math.round(clickedMs / snapMs) * snapMs;
+
+    const hitIdx = notes.findIndex(n => n.lane === lane && Math.abs(n.spawnTime - snappedMs) < snapMs * 0.45);
+    const mode = enemyTypeSelect.value;
+
+    if (isRightClick || mode === 'delete') {
+      if (hitIdx !== -1) {
+        notes.splice(hitIdx, 1);
+        updateNoteCount();
+        draw();
+      }
+    } else {
+      if (hitIdx !== -1) {
+        notes[hitIdx].hp = notes[hitIdx].hp === 1 ? 2 : 1;
+      } else {
+        notes.push({
+          spawnTime: snappedMs,
+          lane,
+          hp: Number(mode)
+        });
+        notes.sort((a, b) => a.spawnTime - b.spawnTime || a.lane - b.lane);
+      }
+      updateNoteCount();
+      draw();
+    }
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    handleCanvasTap(e.clientX - rect.left, e.clientY - rect.top, e.button === 2);
+  });
+
+  // スマホ・タブレットでのタップ配置＆上下スワイプスクロール対応
+  let touchStartY = 0;
+  let touchStartX = 0;
+  let touchMoved = false;
+
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchMoved = false;
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (e.touches.length === 1) {
+      const dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dy) > 8) {
+        touchMoved = true;
+        scrollY = Math.max(0, Math.min(getMaxScroll(), scrollY + dy));
+        touchStartY = e.touches[0].clientY;
+        draw();
+      }
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    if (!touchMoved && e.changedTouches.length === 1) {
+      const rect = canvas.getBoundingClientRect();
+      handleCanvasTap(
+        e.changedTouches[0].clientX - rect.left,
+        e.changedTouches[0].clientY - rect.top,
+        false
+      );
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  function updateNoteCount() {
+    noteCountEl.textContent = notes.length;
+  }
+
+  previewBtn.addEventListener('click', () => {
+    if (isPreviewing) {
+      stopPreview();
+    } else {
+      isPreviewing = true;
+      previewStartTime = performance.now();
+      previewCurrentMs = 0;
+      playedNoteSet.clear();
+      previewBtn.textContent = '■ 停止';
+      previewBtn.classList.remove('btn-primary');
+      previewBtn.classList.add('btn-danger');
+      requestAnimationFrame(previewLoop);
+    }
+  });
+
+  function stopPreview() {
+    isPreviewing = false;
+    previewBtn.textContent = '▶ 試聴';
+    previewBtn.classList.remove('btn-danger');
+    previewBtn.classList.add('btn-primary');
+    draw();
+  }
+
+  function previewLoop(now) {
+    if (!isPreviewing) return;
+    previewCurrentMs = now - previewStartTime;
+    const maxMs = (Number(durationInput.value) || 30) * 1000;
+
+    const targetY = canvas.height - 26 - (previewCurrentMs / 1000) * PX_PER_SEC;
+    if (targetY < canvas.height * 0.35) {
+      scrollY = Math.min(getMaxScroll(), (canvas.height * 0.35) - targetY);
+    }
+
+    notes.forEach((n, idx) => {
+      if (!playedNoteSet.has(idx) && previewCurrentMs >= n.spawnTime) {
+        playedNoteSet.add(idx);
+        playPreviewTick(n.hp);
+      }
+    });
+
+    draw();
+
+    if (previewCurrentMs >= maxMs) {
+      stopPreview();
+    } else {
+      requestAnimationFrame(previewLoop);
+    }
+  }
+
+  clearAllBtn.addEventListener('click', () => {
+    if (confirm('配置した敵をすべて消去しますか？')) {
+      notes = [];
+      currentTitle = '新規ステージ';
+      updateNoteCount();
+      draw();
+    }
+  });
+
+  durationInput.addEventListener('change', () => {
+    scrollY = Math.min(scrollY, getMaxScroll());
+    draw();
+  });
+
+  snapSelect.addEventListener('change', draw);
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const laneAreaWidth = canvas.width - LEFT_MARGIN;
+    const laneWidth = laneAreaWidth / 9;
+    const totalSec = Math.max(10, Number(durationInput.value) || 30);
+    const snapSec = Number(snapSelect.value) / 1000;
+
+    for (let i = 0; i < 9; i++) {
+      const x = LEFT_MARGIN + i * laneWidth;
+      ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.02)' : LANES[i].laneTint;
+      ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+
+      ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.10)' : 'rgba(148, 163, 184, 0.30)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+    }
+
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+
+    for (let t = 0; t <= totalSec; t = Math.round((t + snapSec) * 1000) / 1000) {
+      const y = timeToY(t * 1000);
+      if (y < HEADER_HEIGHT - 10 || y > canvas.height + 10) continue;
+
+      const isWholeSec = Math.abs(t - Math.round(t)) < 0.001;
+
+      ctx.beginPath();
+      ctx.moveTo(LEFT_MARGIN, y);
+      ctx.lineTo(canvas.width, y);
+      if (isWholeSec) {
+        ctx.strokeStyle = isDarkMode ? 'rgba(56, 189, 248, 0.35)' : 'rgba(2, 132, 199, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = isDarkMode ? '#94a3b8' : '#475569';
+        ctx.fillText(`${t.toFixed(1)}s`, LEFT_MARGIN - 6, y);
+      } else {
+        ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.06)' : 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    for (const n of notes) {
+      const y = timeToY(n.spawnTime);
+      if (y < HEADER_HEIGHT - 20 || y > canvas.height + 20) continue;
+
+      const cx = LEFT_MARGIN + n.lane * laneWidth + laneWidth / 2;
+      const baseR = Math.max(10, Math.min(16, laneWidth * 0.34));
+      const radius = n.hp === 2 ? baseR * 1.2 : baseR;
+
+      ctx.save();
+      if (!isDarkMode) {
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 3;
+      }
+      ctx.fillStyle = LANES[n.lane].color;
+      ctx.beginPath();
+      ctx.arc(cx, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (n.hp === 2) {
+        ctx.strokeStyle = isDarkMode ? '#f43f5e' : '#e11d48';
+        ctx.lineWidth = 3.5;
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('2', cx, y + 1);
+      } else {
+        ctx.strokeStyle = isDarkMode ? '#0f172a' : LANES[n.lane].stroke;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    if (isPreviewing) {
+      const py = timeToY(previewCurrentMs);
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(LEFT_MARGIN, py);
+      ctx.lineTo(canvas.width, py);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = isDarkMode ? '#1e293b' : '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, HEADER_HEIGHT);
+    ctx.strokeStyle = isDarkMode ? '#334155' : '#bae6fd';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, HEADER_HEIGHT);
+    ctx.lineTo(canvas.width, HEADER_HEIGHT);
+    ctx.stroke();
+
+    ctx.fillStyle = isDarkMode ? '#94a3b8' : '#64748b';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('時間', LEFT_MARGIN / 2, HEADER_HEIGHT / 2);
+
+    for (let i = 0; i < 9; i++) {
+      const x = LEFT_MARGIN + i * laneWidth;
+      const pad = Math.min(6, laneWidth * 0.1);
+      ctx.fillStyle = LANES[i].color;
+      ctx.strokeStyle = LANES[i].stroke;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(x + pad, 5, laneWidth - pad * 2, HEADER_HEIGHT - 10, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `bold ${canvas.width < 600 ? 10 : 12}px sans-serif`;
+      ctx.fillText(canvas.width < 520 ? LANES[i].posName.slice(-1) : LANES[i].posName, x + laneWidth / 2, HEADER_HEIGHT / 2);
+    }
+  }
+
+  applyTheme(isDarkMode);
+  updateNoteCount();
+  resizeCanvas();
+</script>
+</body>
+</html>
