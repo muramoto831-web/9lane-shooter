@@ -91,6 +91,8 @@
   .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
   .btn-primary { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #fff; }
   .btn-save { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; }
+  .btn-mode-5 { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; }
+  .btn-mode-9 { background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; }
   .btn-folder { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; }
   .btn-folder.linked { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
   .btn-danger { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; }
@@ -166,6 +168,7 @@
     <div class="tool-group">
       <span class="title-badge">🛠 エディタ</span>
       <button id="previewBtn" class="btn btn-primary">▶ 試聴</button>
+      <button id="modeToggleBtn" class="btn btn-mode-9">🎛 9ボタン</button>
 
       <div class="control-pill">
         <span>敵:</span>
@@ -259,6 +262,7 @@
   const ctx = canvas.getContext('2d');
 
   const previewBtn = document.getElementById('previewBtn');
+  const modeToggleBtn = document.getElementById('modeToggleBtn');
   const enemyTypeSelect = document.getElementById('enemyTypeSelect');
   const snapSelect = document.getElementById('snapSelect');
   const durationInput = document.getElementById('durationInput');
@@ -289,6 +293,37 @@
     modalLinkFolderBtn.style.display = 'none';
     folderStatusWrap.style.display = 'none';
   }
+
+  // ==========================================
+  // 5ボタン / 9ボタン モード同期
+  // ==========================================
+  const MODE_STORAGE_KEY = 'rehab_9lane_button_mode_v1';
+  const FIVE_BUTTON_LANES = new Set([0, 2, 4, 6, 8]);
+  let buttonMode = localStorage.getItem(MODE_STORAGE_KEY) === '5' ? '5' : '9';
+
+  function isLaneEnabled(laneIndex) {
+    if (buttonMode === '9') return true;
+    return FIVE_BUTTON_LANES.has(laneIndex);
+  }
+
+  function updateModeBtnUI() {
+    if (buttonMode === '5') {
+      modeToggleBtn.textContent = '🎛 5ボタン(白緑赤)';
+      modeToggleBtn.classList.remove('btn-mode-9');
+      modeToggleBtn.classList.add('btn-mode-5');
+    } else {
+      modeToggleBtn.textContent = '🎛 9ボタン';
+      modeToggleBtn.classList.remove('btn-mode-5');
+      modeToggleBtn.classList.add('btn-mode-9');
+    }
+    draw();
+  }
+
+  modeToggleBtn.addEventListener('click', () => {
+    buttonMode = buttonMode === '9' ? '5' : '9';
+    try { localStorage.setItem(MODE_STORAGE_KEY, buttonMode); } catch {}
+    updateModeBtnUI();
+  });
 
   // ==========================================
   // IndexedDB によるフォルダハンドル永続保存
@@ -421,6 +456,10 @@
   });
   window.addEventListener('storage', (e) => {
     if (e.key === THEME_STORAGE_KEY) applyTheme(e.newValue === 'true');
+    if (e.key === MODE_STORAGE_KEY) {
+      buttonMode = e.newValue === '5' ? '5' : '9';
+      updateModeBtnUI();
+    }
   });
 
   // 共通譜面ライブラリ
@@ -702,6 +741,7 @@
     const laneWidth = (canvas.width - LEFT_MARGIN) / 9;
     const lane = Math.floor((mx - LEFT_MARGIN) / laneWidth);
     if (lane < 0 || lane > 8) return;
+    if (!isLaneEnabled(lane)) return;
 
     const snapMs = Number(snapSelect.value);
     const clickedMs = yToTime(my);
@@ -737,7 +777,6 @@
     handleCanvasTap(e.clientX - rect.left, e.clientY - rect.top, e.button === 2);
   });
 
-  // スマホ・タブレットでのタップ配置＆上下スワイプスクロール対応
   let touchStartY = 0;
   let touchStartX = 0;
   let touchMoved = false;
@@ -816,6 +855,7 @@
     }
 
     notes.forEach((n, idx) => {
+      if (!isLaneEnabled(n.lane)) return;
       if (!playedNoteSet.has(idx) && previewCurrentMs >= n.spawnTime) {
         playedNoteSet.add(idx);
         playPreviewTick(n.hp);
@@ -857,8 +897,27 @@
 
     for (let i = 0; i < 9; i++) {
       const x = LEFT_MARGIN + i * laneWidth;
-      ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.02)' : LANES[i].laneTint;
-      ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+      const enabled = isLaneEnabled(i);
+
+      if (enabled) {
+        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.02)' : LANES[i].laneTint;
+        ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+      } else {
+        ctx.save();
+        ctx.fillStyle = isDarkMode ? 'rgba(15, 23, 42, 0.65)' : 'rgba(148, 163, 184, 0.25)';
+        ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+        ctx.beginPath();
+        ctx.rect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+        ctx.clip();
+        ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.18)';
+        ctx.lineWidth = 2;
+        for (let offset = -canvas.height; offset < laneWidth + canvas.height; offset += 16) {
+          ctx.moveTo(x + offset, HEADER_HEIGHT);
+          ctx.lineTo(x + offset - canvas.height, canvas.height);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
 
       ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.10)' : 'rgba(148, 163, 184, 0.30)';
       ctx.lineWidth = 1.5;
@@ -896,12 +955,15 @@
       const y = timeToY(n.spawnTime);
       if (y < HEADER_HEIGHT - 20 || y > canvas.height + 20) continue;
 
+      const enabled = isLaneEnabled(n.lane);
       const cx = LEFT_MARGIN + n.lane * laneWidth + laneWidth / 2;
       const baseR = Math.max(10, Math.min(16, laneWidth * 0.34));
       const radius = n.hp === 2 ? baseR * 1.2 : baseR;
 
       ctx.save();
-      if (!isDarkMode) {
+      if (!enabled) {
+        ctx.globalAlpha = 0.25;
+      } else if (!isDarkMode) {
         ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
         ctx.shadowBlur = 6;
         ctx.shadowOffsetY = 3;
@@ -910,7 +972,6 @@
       ctx.beginPath();
       ctx.arc(cx, y, radius, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
 
       if (n.hp === 2) {
         ctx.strokeStyle = isDarkMode ? '#f43f5e' : '#e11d48';
@@ -926,6 +987,7 @@
         ctx.lineWidth = 2;
         ctx.stroke();
       }
+      ctx.restore();
     }
 
     if (isPreviewing) {
@@ -956,6 +1018,10 @@
     for (let i = 0; i < 9; i++) {
       const x = LEFT_MARGIN + i * laneWidth;
       const pad = Math.min(6, laneWidth * 0.1);
+      const enabled = isLaneEnabled(i);
+
+      ctx.save();
+      if (!enabled) ctx.globalAlpha = 0.35;
       ctx.fillStyle = LANES[i].color;
       ctx.strokeStyle = LANES[i].stroke;
       ctx.lineWidth = 1.5;
@@ -966,11 +1032,17 @@
 
       ctx.fillStyle = '#1e293b';
       ctx.font = `bold ${canvas.width < 600 ? 10 : 12}px sans-serif`;
-      ctx.fillText(canvas.width < 520 ? LANES[i].posName.slice(-1) : LANES[i].posName, x + laneWidth / 2, HEADER_HEIGHT / 2);
+      ctx.fillText(
+        !enabled ? '休止' : (canvas.width < 520 ? LANES[i].posName.slice(-1) : LANES[i].posName),
+        x + laneWidth / 2,
+        HEADER_HEIGHT / 2
+      );
+      ctx.restore();
     }
   }
 
   applyTheme(isDarkMode);
+  updateModeBtnUI();
   updateNoteCount();
   resizeCanvas();
 </script>

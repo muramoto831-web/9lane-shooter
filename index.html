@@ -123,6 +123,12 @@
     border: 1px solid var(--btn-menu-border);
   }
   .btn-menu:hover { background: var(--btn-menu-hover); }
+  .btn-mode-5 {
+    background: linear-gradient(135deg, #10b981, #34d399); color: #fff;
+  }
+  .btn-mode-9 {
+    background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff;
+  }
   .btn-folder { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; }
   .btn-folder.linked { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
   .btn-csv { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #fff; }
@@ -145,7 +151,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    max-width: 230px;
+    max-width: 220px;
     justify-content: space-between;
   }
   .stage-select-btn span:first-child {
@@ -230,6 +236,11 @@
   .kc-item {
     background: var(--card-bg); border: 1px solid var(--box-border);
     border-radius: 8px; padding: 5px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    transition: opacity 0.15s;
+  }
+  .kc-item.inactive-lane {
+    opacity: 0.35;
+    pointer-events: none;
   }
   .kc-label {
     font-size: 11px; font-weight: bold; padding: 2px 4px; border-radius: 6px;
@@ -277,6 +288,10 @@
     display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px;
     width: 100%; max-width: 1240px; margin-bottom: 12px;
   }
+  .lane-eval-grid.grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 780px;
+  }
   .lane-card {
     background: var(--card-bg); border: 2px solid var(--card-border);
     border-radius: 10px; padding: 8px 4px; text-align: center;
@@ -310,15 +325,15 @@
   }
   .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-bottom: 8px; }
 
-  /* スマホ・タブレット向けレスポンシブ調整 */
   @media (max-width: 768px) {
     .top-bar { padding: 4px 8px; gap: 4px; }
     .btn { padding: 5px 9px; font-size: 12px; }
-    .stage-select-btn { max-width: 155px; padding: 4px 9px; font-size: 11px; }
+    .stage-select-btn { max-width: 145px; padding: 4px 9px; font-size: 11px; }
     .stat-pill { padding: 2px 7px; font-size: 11px; }
     .stat-val { font-size: 13px; }
     .keyconfig-grid { grid-template-columns: repeat(3, 1fr); }
     .lane-eval-grid { grid-template-columns: repeat(3, 1fr); }
+    .lane-eval-grid.grid-5 { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -337,6 +352,7 @@
         <div id="stageDropdownMenu" class="stage-dropdown-menu"></div>
       </div>
 
+      <button id="modeToggleBtn" class="btn btn-mode-9" title="9ボタンと5ボタン（白・緑・赤のみ）を切り替えます">🎛 9ボタン</button>
       <button id="toggleMenuBtn" class="btn btn-menu">⚙ 設定</button>
     </div>
 
@@ -376,7 +392,7 @@
     <div class="keyconfig-box">
       <div class="keyconfig-header">
         <div>
-          <strong>🎮 キー・コントローラー設定（スマホは画面タッチ直接操作に対応）</strong>
+          <strong>🎮 キー・コントローラー設定（5ボタン時は白・緑・赤のみ有効）</strong>
           <span id="kcHint" style="color:var(--text-muted); font-size:11px; margin-left:6px;">ボタン選択後にキーまたはコントローラー入力</span>
         </div>
         <button id="resetKeyBtn" class="btn btn-menu" style="padding: 3px 10px; font-size: 11px;">初期設定に戻す</button>
@@ -389,7 +405,7 @@
     <canvas id="gameCanvas"></canvas>
     
     <div id="resultOverlay">
-      <h2>🎉 防衛完了！トレーニング評価レポート</h2>
+      <h2 id="resultTitle">🎉 防衛完了！トレーニング評価レポート</h2>
       <div class="summary-row">
         <div>
           総合スコア: <span id="resScore" class="stat-val">0</span><span class="score-max"> / <span id="resMaxScore">0</span> 点</span>
@@ -413,7 +429,6 @@
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
 
-  // 非ブラウザ環境やPCのサポート判定（非対応環境ではフォルダ連携ボタンを非表示化）
   const linkFolderBtn = document.getElementById('linkFolderBtn');
   if (!('showDirectoryPicker' in window)) {
     linkFolderBtn.style.display = 'none';
@@ -437,6 +452,7 @@
   const stopBtn = document.getElementById('stopBtn');
   const retryBtn = document.getElementById('retryBtn');
   const exportCsvBtn = document.getElementById('exportCsvBtn');
+  const modeToggleBtn = document.getElementById('modeToggleBtn');
   const toggleMenuBtn = document.getElementById('toggleMenuBtn');
   const settingsDrawer = document.getElementById('settingsDrawer');
   const speedSlider = document.getElementById('speedSlider');
@@ -457,6 +473,50 @@
   const stageSelectBtn = document.getElementById('stageSelectBtn');
   const selectedStageLabel = document.getElementById('selectedStageLabel');
   const stageDropdownMenu = document.getElementById('stageDropdownMenu');
+
+  // ==========================================
+  // 5ボタン / 9ボタン モード管理（0:左白, 2:左緑, 4:中央赤, 6:右緑, 8:右白）
+  // ==========================================
+  const MODE_STORAGE_KEY = 'rehab_9lane_button_mode_v1';
+  const FIVE_BUTTON_LANES = new Set([0, 2, 4, 6, 8]);
+  let buttonMode = localStorage.getItem(MODE_STORAGE_KEY) === '5' ? '5' : '9';
+
+  function isLaneEnabled(laneIndex) {
+    if (buttonMode === '9') return true;
+    return FIVE_BUTTON_LANES.has(laneIndex);
+  }
+
+  function getActivePattern(rawPattern) {
+    if (buttonMode === '9') return rawPattern;
+    return rawPattern.filter(item => FIVE_BUTTON_LANES.has(item.lane));
+  }
+
+  function updateModeUI() {
+    if (buttonMode === '5') {
+      modeToggleBtn.textContent = '🎛 5ボタン(白緑赤)';
+      modeToggleBtn.classList.remove('btn-mode-9');
+      modeToggleBtn.classList.add('btn-mode-5');
+    } else {
+      modeToggleBtn.textContent = '🎛 9ボタン';
+      modeToggleBtn.classList.remove('btn-mode-5');
+      modeToggleBtn.classList.add('btn-mode-9');
+    }
+    const activePat = getActivePattern(currentPattern);
+    selectedStageLabel.textContent = `📋 ${currentStageName} (${activePat.length}体)`;
+    maxScoreTopEl.textContent = calcMaxScore(activePat).toLocaleString();
+    totalCountEl.textContent = activePat.length;
+    renderKeyConfigUI();
+    renderStageDropdown();
+  }
+
+  modeToggleBtn.addEventListener('click', () => {
+    buttonMode = buttonMode === '9' ? '5' : '9';
+    try { localStorage.setItem(MODE_STORAGE_KEY, buttonMode); } catch {}
+    if (isPlaying) stopGame(false);
+    resultOverlay.style.display = 'none';
+    updateModeUI();
+    modeToggleBtn.blur();
+  });
 
   // ==========================================
   // IndexedDB フォルダハンドル共有（PC Chrome/Edge用）
@@ -584,6 +644,10 @@
     if (e.key === LIBRARY_STORAGE_KEY) {
       renderStageDropdown();
     }
+    if (e.key === MODE_STORAGE_KEY) {
+      buttonMode = e.newValue === '5' ? '5' : '9';
+      updateModeUI();
+    }
   });
 
   // ==========================================
@@ -637,9 +701,10 @@
     currentStageName = stageObj.title;
     currentStageFileName = stageObj.fileName;
     currentPattern = JSON.parse(JSON.stringify(stageObj.pattern));
-    selectedStageLabel.textContent = `📋 ${stageObj.title} (${stageObj.count}体)`;
-    maxScoreTopEl.textContent = calcMaxScore(currentPattern).toLocaleString();
-    totalCountEl.textContent = currentPattern.length;
+    const activePat = getActivePattern(currentPattern);
+    selectedStageLabel.textContent = `📋 ${stageObj.title} (${activePat.length}体)`;
+    maxScoreTopEl.textContent = calcMaxScore(activePat).toLocaleString();
+    totalCountEl.textContent = activePat.length;
     if (isPlaying) stopGame(false);
     stageDropdownMenu.classList.remove('open');
     renderStageDropdown();
@@ -661,6 +726,7 @@
     stageDropdownMenu.innerHTML = '';
 
     allStages.forEach((st) => {
+      const activeCount = getActivePattern(st.pattern).length;
       const item = document.createElement('div');
       item.className = `dropdown-item ${st.fileName === currentStageFileName ? 'active' : ''}`;
       item.innerHTML = `
@@ -668,7 +734,7 @@
           <div style="font-weight:bold; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.title}</div>
           <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.fileName === 'default' ? '標準内蔵ステージ' : st.fileName}</div>
         </div>
-        <span class="dropdown-badge">${st.count}体 / ${st.durationSec}秒</span>
+        <span class="dropdown-badge">${activeCount}体 / ${st.durationSec}秒</span>
       `;
       item.addEventListener('click', () => selectStage(st));
       stageDropdownMenu.appendChild(item);
@@ -747,11 +813,12 @@
     keyconfigGrid.innerHTML = '';
     LANES.forEach((lane, idx) => {
       const bind = keyBindings[idx];
+      const enabled = isLaneEnabled(idx);
       const item = document.createElement('div');
-      item.className = 'kc-item';
+      item.className = `kc-item ${enabled ? '' : 'inactive-lane'}`;
 
       const isListening = listeningLane === idx;
-      const btnText = isListening ? '待機中...' : bind.label;
+      const btnText = !enabled ? '休止中' : (isListening ? '待機中...' : bind.label);
       const btnClass = isListening ? 'kc-btn listening' : 'kc-btn';
 
       item.innerHTML = `
@@ -766,6 +833,7 @@
     const btn = e.target.closest('.kc-btn');
     if (!btn) return;
     const lane = Number(btn.dataset.lane);
+    if (!isLaneEnabled(lane)) return;
     listeningLane = (listeningLane === lane) ? -1 : lane;
     kcHint.textContent = listeningLane !== -1
       ? `【${LANES[listeningLane].posName}】に割り当てるキーまたはコントローラー入力（Escで解除）`
@@ -787,8 +855,6 @@
     settingsDrawer.classList.toggle('open');
     toggleMenuBtn.blur();
   });
-
-  renderKeyConfigUI();
 
   let LANE_WIDTH = 140;
   let CANNON_Y = 600;
@@ -830,9 +896,8 @@
   function calcMaxScore(pattern) {
     return pattern.reduce((sum, item) => sum + ((item.hp || 1) >= 2 ? 250 : 200), 0);
   }
-  maxScoreTopEl.textContent = calcMaxScore(currentPattern).toLocaleString();
-  totalCountEl.textContent = currentPattern.length;
-  renderStageDropdown();
+
+  updateModeUI();
 
   let audioCtx = null;
   let bgmTimer = null;
@@ -951,6 +1016,12 @@
   });
 
   function startGame() {
+    const activePattern = getActivePattern(currentPattern);
+    if (activePattern.length === 0) {
+      alert('現在のモード（白・緑・赤のみ）で出現する敵が0体です。9ボタンモードに切り替えるか、白・緑・赤レーンに敵を配置してください。');
+      return;
+    }
+
     initAudio();
     resizeCanvas();
     listeningLane = -1;
@@ -959,7 +1030,7 @@
     resultOverlay.style.display = 'none';
     
     score = 0;
-    maxPossibleScore = calcMaxScore(currentPattern);
+    maxPossibleScore = calcMaxScore(activePattern);
     defeatedEnemies = 0;
     totalMisfires = 0;
     laneMisfires = new Array(9).fill(0);
@@ -968,7 +1039,7 @@
     effects = [];
     judgePopups = [];
 
-    enemies = currentPattern.map(item => ({
+    enemies = activePattern.map(item => ({
       spawnTime: item.spawnTime,
       lane: item.lane,
       maxHp: item.hp || 1,
@@ -1009,6 +1080,10 @@
       ? reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length
       : 0;
 
+    document.getElementById('resultTitle').textContent = buttonMode === '5'
+      ? '🎉 防衛完了！評価レポート（5ボタン：白・緑・赤モード）'
+      : '🎉 防衛完了！トレーニング評価レポート';
+
     document.getElementById('resScore').textContent = score.toLocaleString();
     document.getElementById('resMaxScore').textContent = maxPossibleScore.toLocaleString();
     document.getElementById('resRate').textContent = rate;
@@ -1018,12 +1093,17 @@
     const travelTimeMs = (DEFENSE_LINE_Y / enemySpeed) * 1000;
     const gridEl = document.getElementById('laneEvalGrid');
     gridEl.innerHTML = '';
+    gridEl.className = buttonMode === '5' ? 'lane-eval-grid grid-5' : 'lane-eval-grid';
 
     const weakLanes = [];
     const slowLanes = [];
     const misfireLanes = [];
+    const laneStats = [];
 
-    const laneStats = LANES.map((laneInfo, idx) => {
+    LANES.forEach((laneInfo, idx) => {
+      // 5ボタンモード時は黄色・青色レーンを評価画面にもCSVにも含めない
+      if (!isLaneEnabled(idx)) return;
+
       const laneEnemies = enemies.filter(e => e.lane === idx);
       const total = laneEnemies.length;
       const defeatedList = laneEnemies.filter(e => e.defeated);
@@ -1093,18 +1173,19 @@
       `;
       gridEl.appendChild(card);
 
-      return {
+      laneStats.push({
         posName: laneInfo.posName,
         rank,
         hits,
         total,
         avgSec: avgMs !== null ? (avgMs / 1000).toFixed(2) : '',
         misfires
-      };
+      });
     });
 
     latestReportData = {
       timestamp: new Date().toLocaleString('ja-JP'),
+      modeLabel: buttonMode === '5' ? '5ボタン(白緑赤)' : '9ボタン',
       stageName: currentStageName,
       enemySpeed,
       score,
@@ -1131,7 +1212,7 @@
       messages.push(`🎯 <strong>空打ち（誤射）が多い箇所:</strong> ${names} で敵がいない時の押下が目立ちます。落ち着いて対象を確認してから押す意識を持ちましょう。`);
     }
     if (messages.length === 0) {
-      messages.push(`✨ <strong>素晴らしいバランスです！</strong> すべてのレーンに対して正確かつ素早く反応できています。敵速度を上げて挑戦してみましょう。`);
+      messages.push(`✨ <strong>素晴らしいバランスです！</strong> 有効なすべてのレーンに対して正確かつ素早く反応できています。`);
     }
 
     analysisEl.innerHTML = messages.join('<br>');
@@ -1142,14 +1223,14 @@
     const d = latestReportData;
 
     const headers = [
-      '実施日時', 'ステージ名', '敵速度', '獲得スコア', '最大理論スコア', '全体撃破率(%)', '全体平均反応(秒)', '総空打ち回数'
+      '実施日時', 'ボタンモード', 'ステージ名', '敵速度', '獲得スコア', '最大理論スコア', '全体撃破率(%)', '全体平均反応(秒)', '総空打ち回数'
     ];
     d.laneStats.forEach(ls => {
       headers.push(`${ls.posName}_評価`, `${ls.posName}_撃破数`, `${ls.posName}_出現数`, `${ls.posName}_平均反応(秒)`, `${ls.posName}_空打ち`);
     });
 
     const row = [
-      `"${d.timestamp}"`, `"${d.stageName}"`, d.enemySpeed, d.score, d.maxPossibleScore, d.rate, d.avgSecAll, d.totalMisfires
+      `"${d.timestamp}"`, `"${d.modeLabel}"`, `"${d.stageName}"`, d.enemySpeed, d.score, d.maxPossibleScore, d.rate, d.avgSecAll, d.totalMisfires
     ];
     d.laneStats.forEach(ls => {
       row.push(ls.rank, ls.hits, ls.total, ls.avgSec, ls.misfires);
@@ -1161,7 +1242,7 @@
     const a = document.createElement('a');
     a.href = url;
     const dateStr = new Date().toISOString().slice(0, 10);
-    a.download = `rehab_result_${dateStr}.csv`;
+    a.download = `rehab_result_${buttonMode}btn_${dateStr}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -1179,7 +1260,7 @@
   }
 
   // ==========================================
-  // マルチタッチ＆マウス直接操作（スマホ・タブレット対応）
+  // マルチタッチ＆マウス直接操作
   // ==========================================
   function getLaneFromClientX(clientX) {
     const rect = canvas.getBoundingClientRect();
@@ -1192,7 +1273,9 @@
     const nextTouchPressed = new Array(9).fill(false);
     for (let i = 0; i < touchList.length; i++) {
       const lane = getLaneFromClientX(touchList[i].clientX);
-      nextTouchPressed[lane] = true;
+      if (isLaneEnabled(lane)) {
+        nextTouchPressed[lane] = true;
+      }
     }
     touchPressed = nextTouchPressed;
   }
@@ -1202,7 +1285,7 @@
     initAudio();
     for (let i = 0; i < e.changedTouches.length; i++) {
       const lane = getLaneFromClientX(e.changedTouches[i].clientX);
-      if (!touchPressed[lane]) {
+      if (isLaneEnabled(lane) && !touchPressed[lane]) {
         fireBullet(lane);
       }
     }
@@ -1228,6 +1311,7 @@
     if (e.button !== 0) return;
     initAudio();
     const lane = getLaneFromClientX(e.clientX);
+    if (!isLaneEnabled(lane)) return;
     touchPressed[lane] = true;
     fireBullet(lane);
   });
@@ -1264,6 +1348,7 @@
     }
 
     keyBindings.forEach((bind, laneIndex) => {
+      if (!isLaneEnabled(laneIndex)) return;
       if (bind.type === 'key' && bind.code === e.code) {
         e.preventDefault();
         if (!keyPressed[laneIndex]) {
@@ -1313,6 +1398,7 @@
             renderKeyConfigUI();
           } else {
             keyBindings.forEach((bind, laneIndex) => {
+              if (!isLaneEnabled(laneIndex)) return;
               if (bind.type === 'pad' && bind.gpIndex === gpIdx && bind.buttonIndex === btnIdx) {
                 keyPressed[laneIndex] = true;
                 fireBullet(laneIndex);
@@ -1332,7 +1418,7 @@
   }
 
   function fireBullet(laneIndex) {
-    if (!isPlaying) return;
+    if (!isPlaying || !isLaneEnabled(laneIndex)) return;
     cannonRecoil[laneIndex] = 9;
 
     const hasTargetOnLane = enemies.some(e => e.active && e.spawned && e.lane === laneIndex);
@@ -1361,6 +1447,46 @@
     });
   }
 
+  function drawDisabledLaneOverlay(x, width, height) {
+    ctx.save();
+    // 休止レーンの背景トーン
+    ctx.fillStyle = isDarkMode ? 'rgba(15, 23, 42, 0.62)' : 'rgba(148, 163, 184, 0.22)';
+    ctx.fillRect(x, 0, width, height);
+
+    // 斜線ハッチングで「使用しないレーン」を視覚化
+    ctx.beginPath();
+    ctx.rect(x, 0, width, height);
+    ctx.clip();
+
+    ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.16)';
+    ctx.lineWidth = 2;
+    const step = 18;
+    for (let offset = -height; offset < width + height; offset += step) {
+      ctx.moveTo(x + offset, 0);
+      ctx.lineTo(x + offset - height, height);
+    }
+    ctx.stroke();
+
+    // 下部ボタン位置に収納された休止プレートを描画
+    const pad = Math.min(18, width * 0.12);
+    const btnHeight = canvas.width < 768 ? 52 : 44;
+    ctx.fillStyle = isDarkMode ? 'rgba(30, 41, 59, 0.7)' : 'rgba(226, 232, 240, 0.75)';
+    ctx.strokeStyle = isDarkMode ? 'rgba(100, 116, 139, 0.4)' : 'rgba(148, 163, 184, 0.5)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(x + pad, CANNON_Y + 8, width - pad * 2, btnHeight - 8, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = isDarkMode ? 'rgba(148, 163, 184, 0.5)' : 'rgba(100, 116, 139, 0.65)';
+    ctx.font = `bold ${width < 60 ? 10 : 12}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('休止', x + width / 2, CANNON_Y + 4 + btnHeight / 2);
+
+    ctx.restore();
+  }
+
   function gameLoop(now) {
     const dt = (now - lastFrameTime) / 1000;
     lastFrameTime = now;
@@ -1373,6 +1499,16 @@
     for (let i = 0; i < 9; i++) {
       const x = i * LANE_WIDTH;
       const centerX = x + LANE_WIDTH / 2;
+      const enabled = isLaneEnabled(i);
+
+      if (!enabled) {
+        drawDisabledLaneOverlay(x, LANE_WIDTH, canvas.height);
+        ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.08)' : 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x, 0, LANE_WIDTH, canvas.height);
+        continue;
+      }
+
       const isPressed = keyPressed[i] || touchPressed[i];
 
       if (isPressed) {
@@ -1674,6 +1810,12 @@
   }
 
   requestAnimationFrame(gameLoop);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 </script>
 </body>
 </html>
