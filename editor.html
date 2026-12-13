@@ -10,47 +10,47 @@
 <title>9-Lane Shooter 譜面エディタ</title>
 <style>
   :root {
-    --bg-body: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --toolbar-bg: rgba(255, 255, 255, 0.94);
-    --toolbar-border: #bae6fd;
-    --panel-bg: rgba(255, 255, 255, 0.88);
-    --panel-border: #cbd5e1;
-    --btn-menu-bg: #f1f5f9;
-    --btn-menu-text: #334155;
-    --btn-menu-border: #cbd5e1;
-    --btn-menu-hover: #e2e8f0;
+    --bg-body: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --toolbar-bg: #ffffff;
+    --toolbar-border: #94a3b8;
+    --panel-bg: #f1f5f9;
+    --panel-border: #94a3b8;
+    --btn-menu-bg: #e2e8f0;
+    --btn-menu-text: #0f172a;
+    --btn-menu-border: #94a3b8;
+    --btn-menu-hover: #cbd5e1;
     --input-bg: #ffffff;
-    --input-border: #cbd5e1;
-    --accent-color: #0284c7;
+    --input-border: #64748b;
+    --accent-color: #0369a1;
     --canvas-bg: #f8fafc;
-    --canvas-border: #bae6fd;
-    --badge-bg: #f0f9ff;
-    --badge-border: #bae6fd;
+    --canvas-border: #64748b;
+    --badge-bg: #e0f2fe;
+    --badge-border: #0284c7;
     --modal-bg: #ffffff;
   }
 
   body.dark-mode {
-    --bg-body: #0b0f19;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --toolbar-bg: rgba(30, 41, 59, 0.95);
-    --toolbar-border: #334155;
-    --panel-bg: rgba(30, 41, 59, 0.90);
-    --panel-border: #334155;
-    --btn-menu-bg: #334155;
-    --btn-menu-text: #f8fafc;
-    --btn-menu-border: #475569;
-    --btn-menu-hover: #475569;
+    --bg-body: #050811;
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --toolbar-bg: #0f172a;
+    --toolbar-border: #475569;
+    --panel-bg: #1e293b;
+    --panel-border: #475569;
+    --btn-menu-bg: #1e293b;
+    --btn-menu-text: #ffffff;
+    --btn-menu-border: #64748b;
+    --btn-menu-hover: #334155;
     --input-bg: #0f172a;
-    --input-border: #475569;
+    --input-border: #64748b;
     --accent-color: #38bdf8;
-    --canvas-bg: #0f172a;
-    --canvas-border: #334155;
+    --canvas-bg: #090d16;
+    --canvas-border: #475569;
     --badge-bg: #1e293b;
-    --badge-border: #334155;
-    --modal-bg: #1e293b;
+    --badge-border: #38bdf8;
+    --modal-bg: #0f172a;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -70,53 +70,52 @@
   .toolbar {
     min-height: 52px;
     background: var(--toolbar-bg);
-    backdrop-filter: blur(8px);
     padding: 6px 12px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 8px;
     border-bottom: 2px solid var(--toolbar-border);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     z-index: 10;
   }
   .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .title-badge { font-size: 15px; font-weight: 900; color: var(--accent-color); margin-right: 4px; }
 
   .btn {
-    padding: 6px 11px; font-size: 12px; font-weight: bold; cursor: pointer;
-    border: none; border-radius: 999px; transition: all 0.15s ease;
+    padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    border: none; border-radius: 999px; transition: all 0.12s ease;
     display: inline-flex; align-items: center; gap: 4px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.16);
     white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
-  .btn-primary { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #fff; }
-  .btn-save { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; }
-  .btn-mode-5 { background: linear-gradient(135deg, #10b981, #34d399); color: #fff; }
-  .btn-mode-9 { background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff; }
-  .btn-folder { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; }
-  .btn-folder.linked { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-  .btn-danger { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-primary { background: #0284c7; color: #fff; }
+  .btn-save { background: #059669; color: #fff; }
+  .btn-mode-5 { background: #059669; color: #fff; }
+  .btn-mode-9 { background: #4f46e5; color: #fff; }
+  .btn-folder { background: #7c3aed; color: #fff; }
+  .btn-folder.linked { background: #059669; color: #fff; }
+  .btn-danger { background: #dc2626; color: #fff; }
   .btn-menu {
     background: var(--btn-menu-bg); color: var(--btn-menu-text);
-    border: 1px solid var(--btn-menu-border);
+    border: 1.5px solid var(--btn-menu-border);
   }
   .btn-menu:hover { background: var(--btn-menu-hover); }
-  .btn-link { background: #64748b; color: #fff; text-decoration: none; }
+  .btn-link { background: #475569; color: #fff; text-decoration: none; }
 
   .control-pill {
-    background: var(--badge-bg); border: 1px solid var(--badge-border);
-    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: bold;
+    background: var(--badge-bg); border: 1.5px solid var(--badge-border);
+    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
     display: inline-flex; align-items: center; gap: 5px;
   }
   select, input[type="number"], input[type="text"] {
     background: var(--input-bg); color: var(--text-main);
-    border: 1px solid var(--input-border); border-radius: 6px;
-    padding: 3px 6px; font-size: 12px; font-weight: bold;
+    border: 1.5px solid var(--input-border); border-radius: 6px;
+    padding: 3px 6px; font-size: 12px; font-weight: 800;
   }
 
   .guide-bar {
-    background: var(--panel-bg); border-bottom: 1px solid var(--panel-border);
-    padding: 4px 12px; font-size: 11px; color: var(--text-muted);
+    background: var(--panel-bg); border-bottom: 1.5px solid var(--panel-border);
+    padding: 4px 12px; font-size: 11px; color: var(--text-muted); font-weight: bold;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
   }
   .guide-bar strong { color: var(--text-main); }
@@ -127,13 +126,12 @@
   canvas {
     width: 100%; height: 100%; display: block;
     background: var(--canvas-bg); border: 2px solid var(--canvas-border);
-    border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     cursor: crosshair; touch-action: none;
   }
 
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-    backdrop-filter: blur(4px);
+    position: fixed; inset: 0; background: rgba(9, 13, 22, 0.68);
     display: none; justify-content: center; align-items: center; z-index: 50;
   }
   .modal-backdrop.open { display: flex; }
@@ -141,19 +139,19 @@
     background: var(--modal-bg); color: var(--text-main);
     border: 2px solid var(--toolbar-border); border-radius: 16px;
     padding: 18px 20px; width: 92%; max-width: 500px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
     display: flex; flex-direction: column; gap: 12px;
   }
-  .modal-card h3 { margin: 0; font-size: 17px; color: var(--accent-color); }
+  .modal-card h3 { margin: 0; font-size: 17px; color: var(--accent-color); font-weight: 900; }
   .preview-filename {
-    background: var(--badge-bg); border: 1px dashed var(--accent-color);
+    background: var(--badge-bg); border: 1.5px dashed var(--accent-color);
     padding: 10px 12px; border-radius: 8px; font-size: 12px; word-break: break-all;
   }
   .stage-list {
     max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
   }
   .stage-item {
-    background: var(--badge-bg); border: 1px solid var(--panel-border);
+    background: var(--badge-bg); border: 1.5px solid var(--panel-border);
     border-radius: 10px; padding: 9px 12px; cursor: pointer;
     display: flex; justify-content: space-between; align-items: center;
     transition: 0.15s;
@@ -214,7 +212,7 @@
       <strong>上下ドラッグ/ホイール:</strong> スクロール
     </div>
     <div>
-      <span id="folderStatusWrap">保存先: <strong id="folderStatusLabel" style="color:#f59e0b;">未指定</strong> ／ </span>
+      <span id="folderStatusWrap">保存先: <strong id="folderStatusLabel" style="color:#d97706;">未指定</strong> ／ </span>
       配置数: <strong id="noteCount" style="color:var(--accent-color); font-size:13px;">0</strong> 体
     </div>
   </div>
@@ -223,18 +221,17 @@
     <canvas id="editorCanvas"></canvas>
   </div>
 
-  <!-- 【保存ポップアップモーダル】 -->
   <div id="saveModal" class="modal-backdrop">
     <div class="modal-card">
       <h3>💾 譜面データに名前をつけて保存</h3>
       <div style="display:flex; flex-direction:column; gap:6px;">
-        <label style="font-size:13px; font-weight:bold;">譜面タイトル:</label>
+        <label style="font-size:13px; font-weight:800;">譜面タイトル:</label>
         <input type="text" id="stageTitleInput" placeholder="例：右手集中トレーニング" style="padding:8px 10px; font-size:15px;">
       </div>
       <div class="preview-filename">
         <div style="color:var(--text-muted); font-size:11px; margin-bottom:2px;">自動生成ファイル名:</div>
         <strong id="generatedFileName" style="color:var(--accent-color);">新規ステージ_5体_30秒.json</strong>
-        <div id="saveTargetNotice" style="margin-top:6px; font-size:12px; font-weight:bold; color:#10b981;"></div>
+        <div id="saveTargetNotice" style="margin-top:6px; font-size:12px; font-weight:800; color:#059669;"></div>
       </div>
       <div class="modal-footer">
         <button id="cancelSaveBtn" class="btn btn-menu">キャンセル</button>
@@ -243,12 +240,11 @@
     </div>
   </div>
 
-  <!-- 【統一読込ポップアップモーダル】 -->
   <div id="loadModal" class="modal-backdrop">
     <div class="modal-card">
       <h3>📂 保存済み譜面から選択</h3>
       <div id="savedStageList" class="stage-list"></div>
-      <div style="border-top:1px solid var(--panel-border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="border-top:1.5px solid var(--panel-border); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
         <button id="modalLinkFolderBtn" class="btn btn-folder" style="font-size:11px;">
           📁 「json譜面」フォルダ再読込
         </button>
@@ -368,17 +364,17 @@
       linkFolderBtn.textContent = `📁 連携中: ${handle.name}`;
       linkFolderBtn.classList.add('linked');
       folderStatusLabel.textContent = `${handle.name}`;
-      folderStatusLabel.style.color = '#10b981';
+      folderStatusLabel.style.color = '#059669';
     } else if (handle) {
       linkFolderBtn.textContent = `📁 ${handle.name} に再接続`;
       linkFolderBtn.classList.remove('linked');
       folderStatusLabel.textContent = `${handle.name}(要許可)`;
-      folderStatusLabel.style.color = '#f59e0b';
+      folderStatusLabel.style.color = '#d97706';
     } else {
       linkFolderBtn.textContent = '📁 「json譜面」指定';
       linkFolderBtn.classList.remove('linked');
       folderStatusLabel.textContent = '未指定';
-      folderStatusLabel.style.color = '#f59e0b';
+      folderStatusLabel.style.color = '#d97706';
     }
   }
 
@@ -518,16 +514,17 @@
     return folderItems;
   }
 
+  // くっきり・高コントラストなビビッドカラー定義
   const LANES = [
-    { color: '#ffffff', stroke: '#94a3b8', laneTint: 'rgba(148, 163, 184, 0.08)', posName: '左白' },
-    { color: '#fde047', stroke: '#ca8a04', laneTint: 'rgba(250, 204, 21, 0.10)',  posName: '左黄' },
-    { color: '#4ade80', stroke: '#16a34a', laneTint: 'rgba(74, 222, 128, 0.10)',  posName: '左緑' },
-    { color: '#38bdf8', stroke: '#0284c7', laneTint: 'rgba(56, 189, 248, 0.10)',  posName: '左青' },
-    { color: '#fb7185', stroke: '#e11d48', laneTint: 'rgba(251, 113, 133, 0.10)', posName: '中央赤' },
-    { color: '#38bdf8', stroke: '#0284c7', laneTint: 'rgba(56, 189, 248, 0.10)',  posName: '右青' },
-    { color: '#4ade80', stroke: '#16a34a', laneTint: 'rgba(74, 222, 128, 0.10)',  posName: '右緑' },
-    { color: '#fde047', stroke: '#ca8a04', laneTint: 'rgba(250, 204, 21, 0.10)',  posName: '右黄' },
-    { color: '#ffffff', stroke: '#94a3b8', laneTint: 'rgba(148, 163, 184, 0.08)', posName: '右白' }
+    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '左白' },
+    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '左黄' },
+    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '左緑' },
+    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '左青' },
+    { color: '#ef4444', stroke: '#7f1d1d', laneTint: 'rgba(239, 68, 68, 0.16)',   posName: '中央赤' },
+    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '右青' },
+    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '右緑' },
+    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '右黄' },
+    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '右白' }
   ];
 
   let currentTitle = '新規ステージ';
@@ -637,11 +634,11 @@
       div.className = 'stage-item';
       div.innerHTML = `
         <div style="min-width:0;">
-          <div style="font-weight:bold; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</div>
+          <div style="font-weight:800; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</div>
           <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.fileName}</div>
         </div>
         <div>
-          <span style="background:var(--accent-color); color:#fff; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:bold; white-space:nowrap;">
+          <span style="background:var(--accent-color); color:#fff; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap;">
             ${item.count}体 / ${item.durationSec}秒
           </span>
         </div>
@@ -675,7 +672,6 @@
 
   closeLoadModalBtn.addEventListener('click', () => loadModal.classList.remove('open'));
 
-  // タイムライン描画処理
   let LEFT_MARGIN = 52;
   const HEADER_HEIGHT = 38;
   const PX_PER_SEC = 130;
@@ -900,16 +896,16 @@
       const enabled = isLaneEnabled(i);
 
       if (enabled) {
-        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.02)' : LANES[i].laneTint;
+        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.03)' : LANES[i].laneTint;
         ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
       } else {
         ctx.save();
-        ctx.fillStyle = isDarkMode ? 'rgba(15, 23, 42, 0.65)' : 'rgba(148, 163, 184, 0.25)';
+        ctx.fillStyle = isDarkMode ? 'rgba(5, 8, 17, 0.75)' : 'rgba(148, 163, 184, 0.36)';
         ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
         ctx.beginPath();
         ctx.rect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
         ctx.clip();
-        ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.18)';
+        ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.24)';
         ctx.lineWidth = 2;
         for (let offset = -canvas.height; offset < laneWidth + canvas.height; offset += 16) {
           ctx.moveTo(x + offset, HEADER_HEIGHT);
@@ -919,8 +915,8 @@
         ctx.restore();
       }
 
-      ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.10)' : 'rgba(148, 163, 184, 0.30)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.45)';
+      ctx.lineWidth = 2;
       ctx.strokeRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
     }
 
@@ -938,14 +934,14 @@
       ctx.moveTo(LEFT_MARGIN, y);
       ctx.lineTo(canvas.width, y);
       if (isWholeSec) {
-        ctx.strokeStyle = isDarkMode ? 'rgba(56, 189, 248, 0.35)' : 'rgba(2, 132, 199, 0.35)';
+        ctx.strokeStyle = isDarkMode ? 'rgba(56, 189, 248, 0.45)' : 'rgba(3, 105, 161, 0.45)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.fillStyle = isDarkMode ? '#94a3b8' : '#475569';
+        ctx.fillStyle = isDarkMode ? '#cbd5e1' : '#334155';
         ctx.fillText(`${t.toFixed(1)}s`, LEFT_MARGIN - 6, y);
       } else {
-        ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.06)' : 'rgba(148, 163, 184, 0.18)';
+        ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.08)' : 'rgba(100, 116, 139, 0.22)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -964,7 +960,7 @@
       if (!enabled) {
         ctx.globalAlpha = 0.25;
       } else if (!isDarkMode) {
-        ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
         ctx.shadowBlur = 6;
         ctx.shadowOffsetY = 3;
       }
@@ -974,17 +970,17 @@
       ctx.fill();
 
       if (n.hp === 2) {
-        ctx.strokeStyle = isDarkMode ? '#f43f5e' : '#e11d48';
+        ctx.strokeStyle = isDarkMode ? '#fb7185' : '#dc2626';
         ctx.lineWidth = 3.5;
         ctx.stroke();
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 12px sans-serif';
+        ctx.font = '900 12px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('2', cx, y + 1);
       } else {
-        ctx.strokeStyle = isDarkMode ? '#0f172a' : LANES[n.lane].stroke;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = isDarkMode ? '#000000' : LANES[n.lane].stroke;
+        ctx.lineWidth = 2.5;
         ctx.stroke();
       }
       ctx.restore();
@@ -992,24 +988,24 @@
 
     if (isPreviewing) {
       const py = timeToY(previewCurrentMs);
-      ctx.strokeStyle = '#f43f5e';
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 3.5;
       ctx.beginPath();
       ctx.moveTo(LEFT_MARGIN, py);
       ctx.lineTo(canvas.width, py);
       ctx.stroke();
     }
 
-    ctx.fillStyle = isDarkMode ? '#1e293b' : '#ffffff';
+    ctx.fillStyle = isDarkMode ? '#0f172a' : '#ffffff';
     ctx.fillRect(0, 0, canvas.width, HEADER_HEIGHT);
-    ctx.strokeStyle = isDarkMode ? '#334155' : '#bae6fd';
+    ctx.strokeStyle = isDarkMode ? '#475569' : '#64748b';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, HEADER_HEIGHT);
     ctx.lineTo(canvas.width, HEADER_HEIGHT);
     ctx.stroke();
 
-    ctx.fillStyle = isDarkMode ? '#94a3b8' : '#64748b';
+    ctx.fillStyle = isDarkMode ? '#cbd5e1' : '#334155';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1024,14 +1020,14 @@
       if (!enabled) ctx.globalAlpha = 0.35;
       ctx.fillStyle = LANES[i].color;
       ctx.strokeStyle = LANES[i].stroke;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(x + pad, 5, laneWidth - pad * 2, HEADER_HEIGHT - 10, 5);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#1e293b';
-      ctx.font = `bold ${canvas.width < 600 ? 10 : 12}px sans-serif`;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `900 ${canvas.width < 600 ? 10 : 12}px sans-serif`;
       ctx.fillText(
         !enabled ? '休止' : (canvas.width < 520 ? LANES[i].posName.slice(-1) : LANES[i].posName),
         x + laneWidth / 2,

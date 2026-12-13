@@ -6,72 +6,72 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="9-Lane防衛">
-<meta name="theme-color" content="#0284c7">
+<meta name="theme-color" content="#0369a1">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230284c7'/%3E%3Crect x='14' y='74' width='18' height='36' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='74' width='18' height='36' rx='4' fill='%23fde047'/%3E%3Crect x='55' y='74' width='18' height='36' rx='4' fill='%23fb7185'/%3E%3Crect x='75' y='74' width='18' height='36' rx='4' fill='%234ade80'/%3E%3Crect x='96' y='74' width='18' height='36' rx='4' fill='%2338bdf8'/%3E%3Ccircle cx='64' cy='38' r='16' fill='%23fb7185' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230369a1'/%3E%3Crect x='14' y='74' width='18' height='36' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='74' width='18' height='36' rx='4' fill='%23facc15'/%3E%3Crect x='55' y='74' width='18' height='36' rx='4' fill='%23ef4444'/%3E%3Crect x='75' y='74' width='18' height='36' rx='4' fill='%2322c55e'/%3E%3Crect x='96' y='74' width='18' height='36' rx='4' fill='%230ea5e9'/%3E%3Ccircle cx='64' cy='38' r='16' fill='%23ef4444' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
 <title>9-Lane Shooter Defender</title>
 <style>
   :root {
-    --bg-body: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fefce8 100%);
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --topbar-bg: rgba(255, 255, 255, 0.92);
-    --topbar-border: #bae6fd;
-    --pill-bg: #f8fafc;
-    --pill-border: #e2e8f0;
-    --pill-text: #475569;
-    --accent-color: #0284c7;
-    --btn-menu-bg: #f1f5f9;
-    --btn-menu-text: #334155;
-    --btn-menu-border: #cbd5e1;
-    --btn-menu-hover: #e2e8f0;
-    --drawer-bg: rgba(255, 255, 255, 0.98);
-    --box-bg: #f8fafc;
-    --box-border: #cbd5e1;
+    --bg-body: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --topbar-bg: #ffffff;
+    --topbar-border: #94a3b8;
+    --pill-bg: #f1f5f9;
+    --pill-border: #94a3b8;
+    --pill-text: #1e293b;
+    --accent-color: #0369a1;
+    --btn-menu-bg: #e2e8f0;
+    --btn-menu-text: #0f172a;
+    --btn-menu-border: #94a3b8;
+    --btn-menu-hover: #cbd5e1;
+    --drawer-bg: #ffffff;
+    --box-bg: #f1f5f9;
+    --box-border: #94a3b8;
     --card-bg: #ffffff;
-    --card-border: #e2e8f0;
-    --canvas-bg: linear-gradient(180deg, #f8fafc 0%, #e0f2fe 100%);
-    --canvas-border: #bae6fd;
-    --overlay-bg: rgba(255, 255, 255, 0.95);
-    --summary-bg: #f0f9ff;
-    --summary-border: #bae6fd;
-    --weak-bg: #fff1f2;
-    --weak-border: #fb7185;
-    --note-bg: #f1f5f9;
-    --note-text: #334155;
+    --card-border: #94a3b8;
+    --canvas-bg: #f8fafc;
+    --canvas-border: #64748b;
+    --overlay-bg: rgba(248, 250, 252, 0.97);
+    --summary-bg: #e0f2fe;
+    --summary-border: #0284c7;
+    --weak-bg: #ffe4e6;
+    --weak-border: #e11d48;
+    --note-bg: #e2e8f0;
+    --note-text: #0f172a;
     --select-bg: #ffffff;
   }
 
   body.dark-mode {
-    --bg-body: #0b0f19;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --topbar-bg: rgba(30, 41, 59, 0.94);
-    --topbar-border: #334155;
-    --pill-bg: #0f172a;
-    --pill-border: #334155;
-    --pill-text: #cbd5e1;
+    --bg-body: #050811;
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --topbar-bg: #0f172a;
+    --topbar-border: #475569;
+    --pill-bg: #1e293b;
+    --pill-border: #475569;
+    --pill-text: #f1f5f9;
     --accent-color: #38bdf8;
-    --btn-menu-bg: #334155;
-    --btn-menu-text: #f8fafc;
-    --btn-menu-border: #475569;
-    --btn-menu-hover: #475569;
-    --drawer-bg: rgba(30, 41, 59, 0.98);
-    --box-bg: #0f172a;
-    --box-border: #334155;
+    --btn-menu-bg: #1e293b;
+    --btn-menu-text: #ffffff;
+    --btn-menu-border: #64748b;
+    --btn-menu-hover: #334155;
+    --drawer-bg: #0f172a;
+    --box-bg: #1e293b;
+    --box-border: #475569;
     --card-bg: #1e293b;
-    --card-border: #334155;
-    --canvas-bg: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
-    --canvas-border: #334155;
-    --overlay-bg: rgba(11, 15, 25, 0.96);
+    --card-border: #475569;
+    --canvas-bg: #090d16;
+    --canvas-border: #475569;
+    --overlay-bg: rgba(9, 13, 22, 0.97);
     --summary-bg: #1e293b;
-    --summary-border: #334155;
-    --weak-bg: rgba(244, 63, 94, 0.14);
-    --weak-border: #f43f5e;
-    --note-bg: rgba(255, 255, 255, 0.08);
-    --note-text: #cbd5e1;
-    --select-bg: #0f172a;
+    --summary-border: #38bdf8;
+    --weak-bg: rgba(225, 29, 72, 0.24);
+    --weak-border: #fb7185;
+    --note-bg: #334155;
+    --note-text: #ffffff;
+    --select-bg: #1e293b;
   }
 
   * {
@@ -97,42 +97,42 @@
 
   .top-bar {
     min-height: 50px;
-    background: var(--topbar-bg); backdrop-filter: blur(8px);
+    background: var(--topbar-bg);
     padding: 4px 12px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 6px;
     border-bottom: 2px solid var(--topbar-border);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); flex-shrink: 0; z-index: 20;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); flex-shrink: 0; z-index: 20;
   }
   .bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
   .btn {
-    padding: 6px 12px; font-size: 13px; font-weight: bold; cursor: pointer;
-    border: none; border-radius: 999px; transition: all 0.15s ease;
+    padding: 6px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+    border: none; border-radius: 999px; transition: all 0.12s ease;
     display: inline-flex; align-items: center; gap: 4px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.16);
     white-space: nowrap;
   }
-  .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.14); }
-  .btn-start { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #fff; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-start { background: #0284c7; color: #ffffff; }
   .btn-start:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-stop { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; }
+  .btn-stop { background: #dc2626; color: #ffffff; }
   .btn-stop:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-menu {
     background: var(--btn-menu-bg); color: var(--btn-menu-text);
-    border: 1px solid var(--btn-menu-border);
+    border: 1.5px solid var(--btn-menu-border);
   }
   .btn-menu:hover { background: var(--btn-menu-hover); }
   .btn-mode-5 {
-    background: linear-gradient(135deg, #10b981, #34d399); color: #fff;
+    background: #059669; color: #ffffff;
   }
   .btn-mode-9 {
-    background: linear-gradient(135deg, #6366f1, #818cf8); color: #fff;
+    background: #4f46e5; color: #ffffff;
   }
-  .btn-folder { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; }
-  .btn-folder.linked { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
-  .btn-csv { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #fff; }
-  .btn-link { background: #64748b; color: #fff; text-decoration: none; }
+  .btn-folder { background: #7c3aed; color: #ffffff; }
+  .btn-folder.linked { background: #059669; color: #ffffff; }
+  .btn-csv { background: #d97706; color: #ffffff; }
+  .btn-link { background: #475569; color: #ffffff; text-decoration: none; }
 
   .stage-dropdown-wrapper {
     position: relative;
@@ -146,7 +146,7 @@
     border-radius: 999px;
     padding: 5px 12px;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -170,7 +170,7 @@
     border: 2px solid var(--accent-color);
     border-radius: 14px;
     padding: 8px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
     display: none;
     flex-direction: column;
     gap: 6px;
@@ -179,7 +179,7 @@
   .stage-dropdown-menu.open { display: flex; }
   .dropdown-item {
     background: var(--box-bg);
-    border: 1px solid var(--box-border);
+    border: 1.5px solid var(--box-border);
     border-radius: 10px;
     padding: 8px 12px;
     cursor: pointer;
@@ -199,33 +199,33 @@
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 800;
     white-space: nowrap;
   }
 
   .stat-pill {
-    background: var(--pill-bg); border: 1px solid var(--pill-border);
-    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: bold;
+    background: var(--pill-bg); border: 1.5px solid var(--pill-border);
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
     color: var(--pill-text);
     white-space: nowrap;
   }
-  .stat-val { color: var(--accent-color); font-size: 15px; }
-  .stat-sub { color: var(--text-muted); font-size: 11px; font-weight: normal; }
+  .stat-val { color: var(--accent-color); font-size: 15px; font-weight: 900; }
+  .stat-sub { color: var(--text-muted); font-size: 11px; font-weight: bold; }
 
   .settings-drawer {
     position: absolute; top: 52px; left: 0; width: 100%;
     max-height: calc(100dvh - 56px);
     overflow-y: auto;
-    background: var(--drawer-bg); backdrop-filter: blur(10px);
-    border-bottom: 2px solid #38bdf8; padding: 14px 18px;
+    background: var(--drawer-bg);
+    border-bottom: 2px solid var(--accent-color); padding: 14px 18px;
     display: none; flex-direction: column; gap: 14px; z-index: 25;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
   }
   .settings-drawer.open { display: flex; }
   .drawer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 
   .keyconfig-box {
-    background: var(--box-bg); border: 1px solid var(--box-border);
+    background: var(--box-bg); border: 1.5px solid var(--box-border);
     border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px;
   }
   .keyconfig-header {
@@ -234,27 +234,27 @@
   }
   .keyconfig-grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; }
   .kc-item {
-    background: var(--card-bg); border: 1px solid var(--box-border);
+    background: var(--card-bg); border: 1.5px solid var(--box-border);
     border-radius: 8px; padding: 5px; display: flex; flex-direction: column; align-items: center; gap: 5px;
     transition: opacity 0.15s;
   }
   .kc-item.inactive-lane {
-    opacity: 0.35;
+    opacity: 0.32;
     pointer-events: none;
   }
   .kc-label {
-    font-size: 11px; font-weight: bold; padding: 2px 4px; border-radius: 6px;
-    color: #1e293b; width: 100%; text-align: center; border: 1px solid rgba(0,0,0,0.12);
+    font-size: 11px; font-weight: 900; padding: 2px 4px; border-radius: 6px;
+    color: #0f172a; width: 100%; text-align: center; border: 1.5px solid rgba(0,0,0,0.25);
   }
   .kc-btn {
-    width: 100%; padding: 5px 2px; font-size: 11px; font-weight: bold;
-    border: 1px solid var(--btn-menu-border); border-radius: 6px;
+    width: 100%; padding: 5px 2px; font-size: 11px; font-weight: 800;
+    border: 1.5px solid var(--btn-menu-border); border-radius: 6px;
     background: var(--btn-menu-bg); color: var(--btn-menu-text);
     cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .kc-btn:hover { background: var(--btn-menu-hover); }
   .kc-btn.listening {
-    background: #f43f5e; border-color: #f43f5e; color: #fff; animation: pulse 0.9s infinite;
+    background: #dc2626; border-color: #dc2626; color: #fff; animation: pulse 0.9s infinite;
   }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
 
@@ -265,20 +265,20 @@
   canvas {
     width: 100%; height: 100%; display: block;
     background: var(--canvas-bg); border: 2px solid var(--canvas-border);
-    border-radius: 12px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     touch-action: none;
   }
 
   #resultOverlay {
     position: absolute; inset: 4px; background: var(--overlay-bg);
-    backdrop-filter: blur(8px); display: none; flex-direction: column;
+    display: none; flex-direction: column;
     justify-content: flex-start; align-items: center; padding: 16px 12px;
     border-radius: 12px; z-index: 15; overflow-y: auto;
   }
-  #resultOverlay h2 { color: var(--accent-color); font-size: clamp(18px, 3vw, 26px); margin: 0 0 10px 0; text-align: center; }
+  #resultOverlay h2 { color: var(--accent-color); font-size: clamp(18px, 3vw, 26px); font-weight: 900; margin: 0 0 10px 0; text-align: center; }
   .summary-row {
     display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px;
-    font-size: 14px; font-weight: bold; margin-bottom: 12px;
+    font-size: 14px; font-weight: 800; margin-bottom: 12px;
     background: var(--summary-bg); padding: 10px 18px; border-radius: 12px;
     border: 2px solid var(--summary-border); color: var(--text-main);
   }
@@ -296,32 +296,32 @@
     background: var(--card-bg); border: 2px solid var(--card-border);
     border-radius: 10px; padding: 8px 4px; text-align: center;
     display: flex; flex-direction: column; align-items: center; gap: 4px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
   .lane-card.weak-alert { border-color: var(--weak-border); background: var(--weak-bg); }
   .lane-title {
-    font-size: 12px; font-weight: bold; padding: 2px 4px; border-radius: 6px;
-    color: #1e293b; width: 100%; border: 1px solid rgba(0,0,0,0.1);
+    font-size: 12px; font-weight: 900; padding: 2px 4px; border-radius: 6px;
+    color: #0f172a; width: 100%; border: 1.5px solid rgba(0,0,0,0.22);
   }
   .rank-badge { font-size: 24px; font-weight: 900; line-height: 1.1; margin: 2px 0; }
-  .rank-S { color: #f59e0b; text-shadow: 0 2px 8px rgba(245, 158, 11, 0.3); }
-  .rank-A { color: #10b981; }
-  .rank-B { color: #0ea5e9; }
-  .rank-C { color: #f43f5e; }
-  .rank-none { color: #94a3b8; }
+  .rank-S { color: #d97706; text-shadow: 0 1px 4px rgba(217, 119, 6, 0.35); }
+  .rank-A { color: #059669; }
+  .rank-B { color: #0284c7; }
+  .rank-C { color: #dc2626; }
+  .rank-none { color: #64748b; }
 
-  .lane-metric { font-size: 11px; color: var(--pill-text); line-height: 1.35; }
+  .lane-metric { font-size: 11px; color: var(--pill-text); line-height: 1.35; font-weight: bold; }
   .lane-note {
-    font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
     background: var(--note-bg); color: var(--note-text);
   }
 
   .analysis-box {
-    background: var(--box-bg); border-left: 5px solid var(--accent-color);
-    border-top: 1px solid var(--card-border); border-right: 1px solid var(--card-border);
-    border-bottom: 1px solid var(--card-border); padding: 10px 14px;
+    background: var(--box-bg); border-left: 6px solid var(--accent-color);
+    border-top: 1.5px solid var(--card-border); border-right: 1.5px solid var(--card-border);
+    border-bottom: 1.5px solid var(--card-border); padding: 10px 14px;
     border-radius: 8px; max-width: 1240px; width: 100%; font-size: 13px;
-    line-height: 1.55; margin-bottom: 14px; color: var(--text-main);
+    line-height: 1.55; margin-bottom: 14px; color: var(--text-main); font-weight: bold;
   }
   .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-bottom: 8px; }
 
@@ -364,23 +364,23 @@
         撃破: <span id="hitCount" class="stat-val">0</span><span class="stat-sub">/<span id="totalCount">0</span></span>
       </div>
       <div class="stat-pill">
-        空打: <span id="misfireCount" class="stat-val" style="color:#f43f5e;">0</span>
+        空打: <span id="misfireCount" class="stat-val" style="color:#dc2626;">0</span>
       </div>
     </div>
   </div>
 
   <div id="settingsDrawer" class="settings-drawer">
     <div class="drawer-row">
-      <label style="font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+      <label style="font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
         敵速度: <strong id="speedVal" style="color:var(--accent-color); min-width: 32px;">180</strong>
         <input type="range" id="speedSlider" min="50" max="700" step="25" value="180" style="width: 140px;">
       </label>
 
-      <label style="font-size: 13px; font-weight: bold; cursor: pointer;">
+      <label style="font-size: 13px; font-weight: 800; cursor: pointer;">
         <input type="checkbox" id="bgmToggle" checked> BGM
       </label>
 
-      <label style="font-size: 13px; font-weight: bold; cursor: pointer;">
+      <label style="font-size: 13px; font-weight: 800; cursor: pointer;">
         <input type="checkbox" id="darkModeToggle"> 🌙 ダーク
       </label>
 
@@ -412,7 +412,7 @@
         </div>
         <div>全体撃破率: <span id="resRate" class="stat-val">0</span> %</div>
         <div>全体平均反応: <span id="resReaction" class="stat-val">0</span> 秒</div>
-        <div>総空打ち回数: <span id="resMisfires" class="stat-val" style="color:#f43f5e;">0</span> 回</div>
+        <div>総空打ち回数: <span id="resMisfires" class="stat-val" style="color:#dc2626;">0</span> 回</div>
       </div>
 
       <div id="laneEvalGrid" class="lane-eval-grid"></div>
@@ -731,7 +731,7 @@
       item.className = `dropdown-item ${st.fileName === currentStageFileName ? 'active' : ''}`;
       item.innerHTML = `
         <div style="min-width:0;">
-          <div style="font-weight:bold; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.title}</div>
+          <div style="font-weight:800; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.title}</div>
           <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.fileName === 'default' ? '標準内蔵ステージ' : st.fileName}</div>
         </div>
         <span class="dropdown-badge">${activeCount}体 / ${st.durationSec}秒</span>
@@ -766,16 +766,17 @@
     }
   })();
 
+  // くっきり・高コントラストなビビッドカラー定義
   const LANES = [
-    { color: '#ffffff', stroke: '#94a3b8', laneTint: 'rgba(148, 163, 184, 0.08)', posName: '左白' },
-    { color: '#fde047', stroke: '#ca8a04', laneTint: 'rgba(250, 204, 21, 0.10)',  posName: '左黄' },
-    { color: '#4ade80', stroke: '#16a34a', laneTint: 'rgba(74, 222, 128, 0.10)',  posName: '左緑' },
-    { color: '#38bdf8', stroke: '#0284c7', laneTint: 'rgba(56, 189, 248, 0.10)',  posName: '左青' },
-    { color: '#fb7185', stroke: '#e11d48', laneTint: 'rgba(251, 113, 133, 0.10)', posName: '中央赤' },
-    { color: '#38bdf8', stroke: '#0284c7', laneTint: 'rgba(56, 189, 248, 0.10)',  posName: '右青' },
-    { color: '#4ade80', stroke: '#16a34a', laneTint: 'rgba(74, 222, 128, 0.10)',  posName: '右緑' },
-    { color: '#fde047', stroke: '#ca8a04', laneTint: 'rgba(250, 204, 21, 0.10)',  posName: '右黄' },
-    { color: '#ffffff', stroke: '#94a3b8', laneTint: 'rgba(148, 163, 184, 0.08)', posName: '右白' }
+    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '左白' },
+    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '左黄' },
+    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '左緑' },
+    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '左青' },
+    { color: '#ef4444', stroke: '#7f1d1d', laneTint: 'rgba(239, 68, 68, 0.16)',   posName: '中央赤' },
+    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '右青' },
+    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '右緑' },
+    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '右黄' },
+    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '右白' }
   ];
 
   const DEFAULT_BINDINGS = [
@@ -1101,7 +1102,6 @@
     const laneStats = [];
 
     LANES.forEach((laneInfo, idx) => {
-      // 5ボタンモード時は黄色・青色レーンを評価画面にもCSVにも含めない
       if (!isLaneEnabled(idx)) return;
 
       const laneEnemies = enemies.filter(e => e.lane === idx);
@@ -1167,7 +1167,7 @@
         <div class="lane-metric">
           撃破: <strong>${hits}</strong> / ${total}<br>
           反応: <strong>${avgSecStr}</strong><br>
-          空打: <strong style="color:${misfires > 0 ? '#f43f5e' : 'inherit'}">${misfires}</strong> 回
+          空打: <strong style="color:${misfires > 0 ? '#dc2626' : 'inherit'}">${misfires}</strong> 回
         </div>
         <div class="lane-note">${noteText}</div>
       `;
@@ -1259,9 +1259,6 @@
     misfireCountEl.textContent = totalMisfires;
   }
 
-  // ==========================================
-  // マルチタッチ＆マウス直接操作
-  // ==========================================
   function getLaneFromClientX(clientX) {
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
@@ -1320,9 +1317,6 @@
     touchPressed = new Array(9).fill(false);
   });
 
-  // ==========================================
-  // キーボード入力
-  // ==========================================
   window.addEventListener('keydown', (e) => {
     if (e.repeat) return;
 
@@ -1367,9 +1361,6 @@
     });
   });
 
-  // ==========================================
-  // ゲームパッド（9ボタンコントローラー）入力
-  // ==========================================
   let prevPadButtons = {};
   function pollGamepads() {
     const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
@@ -1432,8 +1423,8 @@
         x: laneIndex * LANE_WIDTH + LANE_WIDTH / 2,
         y: CANNON_Y - 24,
         text: '空打ち',
-        color: isDarkMode ? '#fb7185' : '#e11d48',
-        alpha: 0.85
+        color: isDarkMode ? '#fb7185' : '#dc2626',
+        alpha: 0.9
       });
     } else {
       playSE('shoot');
@@ -1449,16 +1440,14 @@
 
   function drawDisabledLaneOverlay(x, width, height) {
     ctx.save();
-    // 休止レーンの背景トーン
-    ctx.fillStyle = isDarkMode ? 'rgba(15, 23, 42, 0.62)' : 'rgba(148, 163, 184, 0.22)';
+    ctx.fillStyle = isDarkMode ? 'rgba(5, 8, 17, 0.72)' : 'rgba(148, 163, 184, 0.34)';
     ctx.fillRect(x, 0, width, height);
 
-    // 斜線ハッチングで「使用しないレーン」を視覚化
     ctx.beginPath();
     ctx.rect(x, 0, width, height);
     ctx.clip();
 
-    ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.16)';
+    ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.22)';
     ctx.lineWidth = 2;
     const step = 18;
     for (let offset = -height; offset < width + height; offset += step) {
@@ -1467,18 +1456,17 @@
     }
     ctx.stroke();
 
-    // 下部ボタン位置に収納された休止プレートを描画
     const pad = Math.min(18, width * 0.12);
     const btnHeight = canvas.width < 768 ? 52 : 44;
-    ctx.fillStyle = isDarkMode ? 'rgba(30, 41, 59, 0.7)' : 'rgba(226, 232, 240, 0.75)';
-    ctx.strokeStyle = isDarkMode ? 'rgba(100, 116, 139, 0.4)' : 'rgba(148, 163, 184, 0.5)';
-    ctx.lineWidth = 1.5;
+    ctx.fillStyle = isDarkMode ? 'rgba(30, 41, 59, 0.78)' : 'rgba(203, 213, 225, 0.85)';
+    ctx.strokeStyle = isDarkMode ? 'rgba(100, 116, 139, 0.55)' : 'rgba(100, 116, 139, 0.65)';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(x + pad, CANNON_Y + 8, width - pad * 2, btnHeight - 8, 8);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = isDarkMode ? 'rgba(148, 163, 184, 0.5)' : 'rgba(100, 116, 139, 0.65)';
+    ctx.fillStyle = isDarkMode ? 'rgba(203, 213, 225, 0.65)' : 'rgba(51, 65, 85, 0.8)';
     ctx.font = `bold ${width < 60 ? 10 : 12}px sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1503,8 +1491,8 @@
 
       if (!enabled) {
         drawDisabledLaneOverlay(x, LANE_WIDTH, canvas.height);
-        ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.08)' : 'rgba(148, 163, 184, 0.25)';
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.45)';
+        ctx.lineWidth = 2;
         ctx.strokeRect(x, 0, LANE_WIDTH, canvas.height);
         continue;
       }
@@ -1512,45 +1500,48 @@
       const isPressed = keyPressed[i] || touchPressed[i];
 
       if (isPressed) {
-        ctx.fillStyle = isDarkMode ? 'rgba(56, 189, 248, 0.22)' : 'rgba(14, 165, 233, 0.25)';
+        ctx.fillStyle = isDarkMode ? 'rgba(56, 189, 248, 0.30)' : 'rgba(2, 132, 199, 0.28)';
       } else {
-        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.02)' : LANES[i].laneTint;
+        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.03)' : LANES[i].laneTint;
       }
       ctx.fillRect(x, 0, LANE_WIDTH, canvas.height);
 
-      ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.10)' : 'rgba(148, 163, 184, 0.28)';
-      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.45)';
+      ctx.lineWidth = 2;
       ctx.strokeRect(x, 0, LANE_WIDTH, canvas.height);
 
       if (cannonRecoil[i] > 0) cannonRecoil[i] = Math.max(0, cannonRecoil[i] - 60 * dt);
       const recoilY = cannonRecoil[i];
 
+      // 砲台（くっきり太枠）
       ctx.fillStyle = LANES[i].color;
-      ctx.strokeStyle = isDarkMode ? '#0f172a' : LANES[i].stroke;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = isDarkMode ? '#000000' : LANES[i].stroke;
+      ctx.lineWidth = 2.5;
       ctx.fillRect(centerX - 8, CANNON_Y - 14 + recoilY, 16, 20);
       ctx.strokeRect(centerX - 8, CANNON_Y - 14 + recoilY, 16, 20);
 
+      // 下部ボタン（くっきり太枠＆高コントラスト）
       const pad = Math.min(18, LANE_WIDTH * 0.12);
       ctx.fillStyle = isPressed ? '#38bdf8' : LANES[i].color;
-      ctx.strokeStyle = isDarkMode ? '#0f172a' : LANES[i].stroke;
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = isDarkMode ? '#000000' : LANES[i].stroke;
+      ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.roundRect(x + pad, CANNON_Y + 4 + recoilY, LANE_WIDTH - pad * 2, btnHeight, 10);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = isDarkMode ? '#0f172a' : LANES[i].stroke;
-      ctx.globalAlpha = 0.28;
+      ctx.fillStyle = isDarkMode ? '#000000' : LANES[i].stroke;
+      ctx.globalAlpha = 0.32;
       ctx.beginPath();
       ctx.roundRect(x + pad + 6, CANNON_Y + 18 + recoilY, Math.max(8, LANE_WIDTH - (pad + 6) * 2), 12, 6);
       ctx.fill();
       ctx.globalAlpha = 1.0;
     }
 
-    ctx.strokeStyle = isDarkMode ? 'rgba(244, 63, 94, 0.65)' : 'rgba(225, 29, 72, 0.55)';
+    // 防衛ライン（くっきり高視認）
+    ctx.strokeStyle = isDarkMode ? '#fb7185' : '#dc2626';
     ctx.setLineDash([12, 8]);
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.moveTo(0, DEFENSE_LINE_Y);
     ctx.lineTo(canvas.width, DEFENSE_LINE_Y);
@@ -1592,7 +1583,7 @@
               x: b.x,
               y: hitTarget.y,
               text: 'PUSH!',
-              color: isDarkMode ? '#38bdf8' : '#0284c7',
+              color: isDarkMode ? '#38bdf8' : '#0369a1',
               alpha: 1.0
             });
           } else {
@@ -1634,7 +1625,7 @@
               x: b.x,
               y: hitTarget.y + 18,
               text: `+${speedBonus}`,
-              color: isDarkMode ? '#facc15' : '#d97706',
+              color: isDarkMode ? '#facc15' : '#b45309',
               alpha: 1.0
             });
           }
@@ -1646,11 +1637,11 @@
         if (!b.active) continue;
         ctx.save();
         ctx.fillStyle = LANES[b.lane].color;
-        ctx.strokeStyle = isDarkMode ? '#0f172a' : LANES[b.lane].stroke;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = isDarkMode ? '#000000' : LANES[b.lane].stroke;
+        ctx.lineWidth = 2.5;
         if (isDarkMode) {
           ctx.shadowColor = LANES[b.lane].color;
-          ctx.shadowBlur = 12;
+          ctx.shadowBlur = 14;
         }
         ctx.beginPath();
         ctx.roundRect(b.x - 5, b.y - 14, 10, 28, 5);
@@ -1688,8 +1679,8 @@
             x: e.lane * LANE_WIDTH + LANE_WIDTH / 2,
             y: DEFENSE_LINE_Y,
             text: 'MISS',
-            color: isDarkMode ? '#94a3b8' : '#64748b',
-            alpha: 0.9
+            color: isDarkMode ? '#cbd5e1' : '#334155',
+            alpha: 0.95
           });
           continue;
         }
@@ -1700,7 +1691,7 @@
 
         ctx.save();
         if (!isDarkMode) {
-          ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+          ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
           ctx.shadowBlur = 8;
           ctx.shadowOffsetY = 4;
         }
@@ -1711,16 +1702,16 @@
         ctx.restore();
 
         if (e.hp === 2) {
-          ctx.strokeStyle = isDarkMode ? '#f43f5e' : '#e11d48';
-          ctx.lineWidth = Math.max(3, radius * 0.16);
+          ctx.strokeStyle = isDarkMode ? '#fb7185' : '#dc2626';
+          ctx.lineWidth = Math.max(4, radius * 0.18);
           ctx.stroke();
           ctx.fillStyle = '#0f172a';
-          ctx.font = `bold ${Math.max(13, Math.round(radius * 0.85))}px sans-serif`;
+          ctx.font = `900 ${Math.max(13, Math.round(radius * 0.85))}px sans-serif`;
           ctx.textAlign = 'center';
           ctx.fillText('2', cx, e.y + Math.round(radius * 0.3));
         } else {
-          ctx.strokeStyle = isDarkMode ? '#0f172a' : LANES[e.lane].stroke;
-          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = isDarkMode ? '#000000' : LANES[e.lane].stroke;
+          ctx.lineWidth = 3;
           ctx.stroke();
         }
       }
@@ -1764,21 +1755,21 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = isDarkMode ? '#0f172a' : '#ffffff';
+        ctx.lineWidth = 7;
+        ctx.strokeStyle = isDarkMode ? '#000000' : '#ffffff';
         ctx.strokeText(jp.label, 0, 0);
 
         const grad = ctx.createLinearGradient(0, -14, 0, 14);
         if (jp.type === 'cool') {
           grad.addColorStop(0, '#facc15');
-          grad.addColorStop(0.5, '#f472b6');
-          grad.addColorStop(1, '#a78bfa');
+          grad.addColorStop(0.5, '#ec4899');
+          grad.addColorStop(1, '#8b5cf6');
         } else if (jp.type === 'great') {
-          grad.addColorStop(0, '#fb923c');
-          grad.addColorStop(1, '#f43f5e');
+          grad.addColorStop(0, '#f97316');
+          grad.addColorStop(1, '#dc2626');
         } else {
-          grad.addColorStop(0, '#38bdf8');
-          grad.addColorStop(1, '#34d399');
+          grad.addColorStop(0, '#0284c7');
+          grad.addColorStop(1, '#10b981');
         }
         ctx.fillStyle = grad;
         ctx.fillText(jp.label, 0, 0);
@@ -1791,12 +1782,12 @@
       ctx.save();
       ctx.globalAlpha = ef.alpha;
       ctx.fillStyle = ef.color;
-      ctx.font = `bold ${canvas.width < 768 ? 14 : 18}px sans-serif`;
+      ctx.font = `900 ${canvas.width < 768 ? 14 : 18}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(ef.text, ef.x, ef.y - 10 - (1 - ef.alpha) * 24);
 
       ctx.strokeStyle = ef.color;
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(ef.x, ef.y - 18, 14 + (1 - ef.alpha) * 26, 0, Math.PI * 2);
       ctx.stroke();
