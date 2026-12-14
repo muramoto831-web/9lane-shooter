@@ -419,6 +419,7 @@
       <div id="analysisBox" class="analysis-box"></div>
 
       <div class="result-actions">
+        <a href="report.html" id="openReportBtn" class="btn btn-folder" style="font-size: 14px; padding: 9px 20px; text-decoration: none;">📄 詳細レポート・PDF印刷</a>
         <button id="exportCsvBtn" class="btn btn-csv" style="font-size: 14px; padding: 9px 20px;">📊 結果をCSV保存</button>
         <button id="retryBtn" class="btn btn-start" style="font-size: 14px; padding: 9px 26px;">もう一度プレイ</button>
       </div>
@@ -1179,7 +1180,8 @@
         hits,
         total,
         avgSec: avgMs !== null ? (avgMs / 1000).toFixed(2) : '',
-        misfires
+        misfires,
+        noteText
       });
     });
 
@@ -1216,6 +1218,17 @@
     }
 
     analysisEl.innerHTML = messages.join('<br>');
+    latestReportData.analysisHtml = analysisEl.innerHTML;
+
+    // 詳細レポート(report.html)用に最新データと履歴を保存
+    try {
+      localStorage.setItem('rehab_9lane_latest_report_v1', JSON.stringify(latestReportData));
+      const histRaw = localStorage.getItem('rehab_9lane_report_history_v1');
+      const histList = histRaw ? JSON.parse(histRaw) : [];
+      histList.unshift(latestReportData);
+      if (histList.length > 20) histList.length = 20;
+      localStorage.setItem('rehab_9lane_report_history_v1', JSON.stringify(histList));
+    } catch {}
   }
 
   exportCsvBtn.addEventListener('click', () => {

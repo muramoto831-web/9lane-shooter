@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-Lane 防衛トレーニング 詳細評価レポート</title>
+<style>
+  :root {
+    --bg-screen: #cbd5e1;
+    --paper-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #94a3b8;
+    --accent-color: #0369a1;
+    --accent-light: #e0f2fe;
+    --weak-bg: #ffe4e6;
+    --weak-border: #e11d48;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-screen);
+    color: var(--text-main);
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 画面操作用トップバー（印刷時は非表示） */
+  .action-bar {
+    width: 100%;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .bar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 800;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.15s;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-print { background: #0284c7; color: #ffffff; font-size: 14px; padding: 9px 20px; }
+  .btn-back { background: #475569; color: #ffffff; }
+  select.history-select {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #38bdf8;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    max-width: 280px;
+  }
+
+  /* A4横向き用紙プレビュー */
+  .paper-wrapper {
+    padding: 20px 12px 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .report-sheet {
+    width: 297mm;
+    min-height: 200mm;
+    background: var(--paper-bg);
+    padding: 12mm 14mm;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 8px;
+  }
+  .report-header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent-color);
+    letter-spacing: 0.5px;
+  }
+  .report-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: bold;
+    margin-top: 2px;
+  }
+  .meta-fields {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .meta-fields input {
+    border: none;
+    border-bottom: 1.5px solid #64748b;
+    padding: 2px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    width: 120px;
+    color: var(--text-main);
+    background: transparent;
+  }
+
+  /* 実施条件＆総合サマリー */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.3fr;
+    gap: 12px;
+  }
+  .panel-box {
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 12px;
+    background: #f8fafc;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--accent-color);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .cond-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .cond-table th {
+    text-align: left;
+    color: var(--text-muted);
+    width: 34%;
+    padding: 2px 4px;
+    font-weight: bold;
+  }
+  .cond-table td {
+    font-weight: 900;
+    padding: 2px 4px;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    height: calc(100% - 22px);
+  }
+  .kpi-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .kpi-label { font-size: 10px; color: var(--text-muted); font-weight: bold; }
+  .kpi-val { font-size: 18px; font-weight: 900; color: var(--accent-color); line-height: 1.2; margin: 2px 0; }
+  .kpi-sub { font-size: 10px; color: var(--text-muted); font-weight: bold; }
+
+  /* レーン別詳細テーブル＆視覚バー */
+  .table-section {
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: center;
+  }
+  .detail-table th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 900;
+    padding: 6px 4px;
+    border-bottom: 1.5px solid var(--border-color);
+    border-right: 1px solid #cbd5e1;
+  }
+  .detail-table td {
+    padding: 6px 6px;
+    border-bottom: 1px solid #cbd5e1;
+    border-right: 1px solid #e2e8f0;
+    font-weight: bold;
+  }
+  .detail-table tr:last-child td { border-bottom: none; }
+  .detail-table tr.row-weak { background: var(--weak-bg); }
+  .detail-table tr.row-disabled { background: #f1f5f9; color: #94a3b8; }
+
+  .color-chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 11px;
+    color: #0f172a;
+    border: 1.5px solid rgba(0,0,0,0.35);
+    min-width: 64px;
+  }
+
+  .rank-pill {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 900;
+    width: 26px;
+    height: 24px;
+    line-height: 24px;
+    border-radius: 6px;
+  }
+  .rank-S { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+  .rank-A { background: #d1fae5; color: #047857; border: 1px solid #10b981; }
+  .rank-B { background: #e0f2fe; color: #0369a1; border: 1px solid #0284c7; }
+  .rank-C, .rank-D { background: #ffe4e6; color: #be123c; border: 1px solid #f43f5e; }
+  .rank-none { color: #94a3b8; }
+
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* 自動分析＆臨床所見欄 */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    flex: 1;
+  }
+  .analysis-list {
+    font-size: 12px;
+    line-height: 1.55;
+    font-weight: bold;
+  }
+  .memo-area {
+    width: 100%;
+    height: calc(100% - 22px);
+    min-height: 58px;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: none;
+    background: #ffffff;
+    color: var(--text-main);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    font-weight: bold;
+  }
+
+  @media screen and (max-width: 1120px) {
+    .report-sheet {
+      width: 100%;
+      min-height: auto;
+      padding: 16px;
+    }
+    .overview-grid, .bottom-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* 印刷・PDF出力専用スタイル（A4横向き1枚にぴったり収める） */
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  @media print {
+    body {
+      background: #ffffff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .action-bar {
+      display: none !important;
+    }
+    .paper-wrapper {
+      padding: 0 !important;
+    }
+    .report-sheet {
+      width: 100% !important;
+      min-height: auto !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    .memo-area {
+      border: 1px solid #cbd5e1 !important;
+    }
+    .meta-fields input::placeholder,
+    .memo-area::placeholder {
+      color: transparent !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="action-bar">
+    <div class="bar-group">
+      <a href="index.html" class="btn btn-back">← ゲーム画面へ戻る</a>
+      <select id="historySelect" class="history-select" title="過去の履歴を選択"></select>
+    </div>
+    <div class="bar-group">
+      <span style="font-size:12px; color:#cbd5e1;">※印刷ダイアログで「PDFに保存」を選択できます</span>
+      <button id="printPdfBtn" class="btn btn-print">🖨 PDF保存 / 印刷</button>
+    </div>
+  </div>
+
+  <div class="paper-wrapper">
+    <div class="report-sheet" id="reportSheet">
+      <div class="report-header">
+        <div>
+          <h1>視覚探索・反応速度トレーニング 詳細評価レポート</h1>
+          <div class="report-sub">9-Lane Shooter Defender 訓練記録シート</div>
+        </div>
+        <div class="meta-fields">
+          <label>対象者ID/氏名: <input type="text" id="patientInput" placeholder="未入力"></label>
+          <label>担当: <input type="text" id="staffInput" placeholder="未入力" style="width:90px;"></label>
+        </div>
+      </div>
+
+      <div id="reportBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+<script>
+  const LATEST_REPORT_KEY = 'rehab_9lane_latest_report_v1';
+  const HISTORY_REPORT_KEY = 'rehab_9lane_report_history_v1';
+
+  const ALL_LANE_DEFS = [
+    { idx: 0, posName: '左白', color: '#ffffff', stroke: '#334155', area: '左外側' },
+    { idx: 1, posName: '左黄', color: '#facc15', stroke: '#854d0e', area: '左中間' },
+    { idx: 2, posName: '左緑', color: '#22c55e', stroke: '#14532d', area: '左内側' },
+    { idx: 3, posName: '左青', color: '#0ea5e9', stroke: '#0c4a6e', area: '左中央寄り' },
+    { idx: 4, posName: '中央赤', color: '#ef4444', stroke: '#7f1d1d', area: '正中（中央）' },
+    { idx: 5, posName: '右青', color: '#0ea5e9', stroke: '#0c4a6e', area: '右中央寄り' },
+    { idx: 6, posName: '右緑', color: '#22c55e', stroke: '#14532d', area: '右内側' },
+    { idx: 7, posName: '右黄', color: '#facc15', stroke: '#854d0e', area: '右中間' },
+    { idx: 8, posName: '右白', color: '#ffffff', stroke: '#334155', area: '右外側' }
+  ];
+
+  const historySelect = document.getElementById('historySelect');
+  const reportBody = document.getElementById('reportBody');
+  const printPdfBtn = document.getElementById('printPdfBtn');
+
+  printPdfBtn.addEventListener('click', () => {
+    window.print();
+  });
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_REPORT_KEY);
+      if (raw) {
+        const list = JSON.parse(raw);
+        if (Array.isArray(list) && list.length > 0) return list;
+      }
+      const single = localStorage.getItem(LATEST_REPORT_KEY);
+      if (single) return [JSON.parse(single)];
+    } catch {}
+    return [];
+  }
+
+  function renderReport(data) {
+    if (!data) {
+      reportBody.innerHTML = `
+        <div class="empty-state">
+          まだ評価データがありません。<br>
+          ゲームを完了してから「📄 詳細レポート・PDF印刷」を押してください。
+        </div>`;
+      return;
+    }
+
+    const is5Btn = data.modeLabel && data.modeLabel.includes('5ボタン');
+    const laneMap = new Map();
+    (data.laneStats || []).forEach(ls => laneMap.set(ls.posName, ls));
+
+    // 左右空間バランス集計（左: 0-3, 中央: 4, 右: 5-8）
+    let leftHits = 0, leftTotal = 0, leftReactSum = 0, leftReactCnt = 0;
+    let rightHits = 0, rightTotal = 0, rightReactSum = 0, rightReactCnt = 0;
+
+    ALL_LANE_DEFS.forEach(def => {
+      const st = laneMap.get(def.posName);
+      if (!st) return;
+      if (def.idx <= 3) {
+        leftHits += st.hits;
+        leftTotal += st.total;
+        if (st.avgSec !== '' && st.hits > 0) {
+          leftReactSum += Number(st.avgSec) * st.hits;
+          leftReactCnt += st.hits;
+        }
+      } else if (def.idx >= 5) {
+        rightHits += st.hits;
+        rightTotal += st.total;
+        if (st.avgSec !== '' && st.hits > 0) {
+          rightReactSum += Number(st.avgSec) * st.hits;
+          rightReactCnt += st.hits;
+        }
+      }
+    });
+
+    const leftRateStr = leftTotal > 0 ? `${Math.round((leftHits / leftTotal) * 100)}% (${leftHits}/${leftTotal})` : '--';
+    const rightRateStr = rightTotal > 0 ? `${Math.round((rightHits / rightTotal) * 100)}% (${rightHits}/${rightTotal})` : '--';
+    const leftAvgSec = leftReactCnt > 0 ? `${(leftReactSum / leftReactCnt).toFixed(2)}秒` : '--';
+    const rightAvgSec = rightReactCnt > 0 ? `${(rightReactSum / rightReactCnt).toFixed(2)}秒` : '--';
+
+    // テーブル行生成
+    let rowsHtml = '';
+    ALL_LANE_DEFS.forEach(def => {
+      const st = laneMap.get(def.posName);
+      if (!st) {
+        if (is5Btn) return; // 5ボタンモード時は黄色・青色を非表示
+        return;
+      }
+
+      const hitPct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : null;
+      const isWeak = (st.rank === 'C' || st.rank === 'D') || (st.total === 0 && st.misfires > 0);
+      const rankClass = st.rank === '-' ? 'rank-none' : `rank-${st.rank}`;
+      const barColor = hitPct === null ? '#cbd5e1' : (hitPct === 100 ? '#10b981' : (hitPct >= 50 ? '#f59e0b' : '#ef4444'));
+
+      rowsHtml += `
+        <tr class="${isWeak ? 'row-weak' : ''}">
+          <td>
+            <span class="color-chip" style="background:${def.color}; border-color:${def.stroke};">${def.posName}</span>
+          </td>
+          <td style="font-size:11px; color:#475569;">${def.area}</td>
+          <td><span class="rank-pill ${rankClass}">${st.rank}</span></td>
+          <td>${st.hits} / ${st.total}</td>
+          <td style="width:140px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div class="bar-track"><div class="bar-fill" style="width:${hitPct ?? 0}%; background:${barColor};"></div></div>
+              <span style="min-width:34px; font-size:11px;">${hitPct !== null ? hitPct + '%' : '--'}</span>
+            </div>
+          </td>
+          <td>${st.avgSec !== '' ? st.avgSec + ' 秒' : '--'}</td>
+          <td style="color:${st.misfires > 0 ? '#dc2626' : 'inherit'};">${st.misfires} 回</td>
+          <td style="font-size:11px;">${st.noteText || ''}</td>
+        </tr>
+      `;
+    });
+
+    reportBody.innerHTML = `
+      <div class="overview-grid">
+        <div class="panel-box">
+          <div class="panel-title">📋 実施条件・左右空間比較</div>
+          <table class="cond-table">
+            <tr><th>実施日時</th><td>${data.timestamp}</td></tr>
+            <tr><th>使用モード</th><td>${data.modeLabel || '9ボタン'} ／ ステージ: ${data.stageName}（速度 ${data.enemySpeed}）</td></tr>
+            <tr><th>左側空間 (L)</th><td>撃破率 ${leftRateStr} ／ 平均反応 ${leftAvgSec}</td></tr>
+            <tr><th>右側空間 (R)</th><td>撃破率 ${rightRateStr} ／ 平均反応 ${rightAvgSec}</td></tr>
+          </table>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title">📊 総合パフォーマンス指標</div>
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-label">総合スコア</div>
+              <div class="kpi-val">${Number(data.score).toLocaleString()}</div>
+              <div class="kpi-sub">/ ${Number(data.maxPossibleScore).toLocaleString()} 点</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">全体撃破率</div>
+              <div class="kpi-val">${data.rate}%</div>
+              <div class="kpi-sub">正答達成率</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">全体平均反応</div>
+              <div class="kpi-val">${data.avgSecAll}s</div>
+              <div class="kpi-sub">出現〜撃破</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">総空打ち回数</div>
+              <div class="kpi-val" style="color:${data.totalMisfires > 0 ? '#dc2626' : '#059669'};">${data.totalMisfires}</div>
+              <div class="kpi-sub">衝動・誤反応</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-section">
+        <table class="detail-table">
+          <thead>
+            <tr>
+              <th>ボタン位置</th>
+              <th>空間領域</th>
+              <th>判定</th>
+              <th>撃破 / 出現</th>
+              <th>レーン別撃破率</th>
+              <th>平均反応時間</th>
+              <th>空打ち</th>
+              <th>評価コメント</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="panel-box">
+          <div class="panel-title">🔍 自動傾向分析サマリー</div>
+          <div class="analysis-list">${data.analysisHtml || ''}</div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-title">✍️ 訓練所見・フィードバックメモ（自由記入）</div>
+          <textarea class="memo-area" placeholder="例：左外側（白）への探索にやや遅延あり。声かけ後は正答率向上。"></textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  const historyList = loadHistory();
+  if (historyList.length > 0) {
+    historyList.forEach((item, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = `${idx === 0 ? '【最新】' : ''}${item.timestamp} - ${item.stageName} (${item.rate}%)`;
+      historySelect.appendChild(opt);
+    });
+    historySelect.addEventListener('change', (e) => {
+      renderReport(historyList[Number(e.target.value)]);
+    });
+    renderReport(historyList[0]);
+  } else {
+    historySelect.style.display = 'none';
+    renderReport(null);
+  }
+</script>
+</body>
+</html>

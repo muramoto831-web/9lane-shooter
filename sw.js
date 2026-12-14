@@ -1,8 +1,9 @@
-const CACHE_NAME = '9lane-shooter-v1';
+const CACHE_NAME = '9lane-shooter-v2';
 const ASSETS = [
   './',
   './index.html',
   './editor.html',
+  './report.html',
   './manifest.json'
 ];
 
