@@ -9,48 +9,92 @@
 <link rel="apple-touch-icon" href="./icon.png">
 <title>9-Lane Shooter 譜面エディタ</title>
 <style>
-  :root {
-    --bg-body: #cbd5e1;
+  :root, body.theme-pop {
+    --bg-body: #d4e3f5;
     --text-main: #0f172a;
     --text-muted: #475569;
-    --toolbar-bg: #ffffff;
-    --toolbar-border: #94a3b8;
-    --panel-bg: #f1f5f9;
-    --panel-border: #94a3b8;
-    --btn-menu-bg: #e2e8f0;
+    --toolbar-bg: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
+    --toolbar-border: #60a5fa;
+    --panel-bg: #e8f1fb;
+    --panel-border: #93c5fd;
+    --btn-menu-bg: #e2ecf8;
     --btn-menu-text: #0f172a;
-    --btn-menu-border: #94a3b8;
-    --btn-menu-hover: #cbd5e1;
+    --btn-menu-border: #93c5fd;
+    --btn-menu-hover: #cfe0f5;
     --input-bg: #ffffff;
-    --input-border: #64748b;
-    --accent-color: #0369a1;
-    --canvas-bg: #f8fafc;
-    --canvas-border: #64748b;
+    --input-border: #60a5fa;
+    --accent-color: #0284c7;
+    --canvas-bg: #dce6f2;
+    --canvas-border: #3b82f6;
     --badge-bg: #e0f2fe;
-    --badge-border: #0284c7;
+    --badge-border: #38bdf8;
     --modal-bg: #ffffff;
   }
 
-  body.dark-mode {
-    --bg-body: #050811;
-    --text-main: #ffffff;
+  body.theme-clean {
+    --bg-body: #cbd5e1;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --toolbar-bg: #f8fafc;
+    --toolbar-border: #64748b;
+    --panel-bg: #e2e8f0;
+    --panel-border: #94a3b8;
+    --btn-menu-bg: #e2e8f0;
+    --btn-menu-text: #0f172a;
+    --btn-menu-border: #64748b;
+    --btn-menu-hover: #cbd5e1;
+    --input-bg: #ffffff;
+    --input-border: #64748b;
+    --accent-color: #0f766e;
+    --canvas-bg: #cfd8e3;
+    --canvas-border: #475569;
+    --badge-bg: #f1f5f9;
+    --badge-border: #64748b;
+    --modal-bg: #f8fafc;
+  }
+
+  body.theme-dark {
+    --bg-body: #090f1d;
+    --text-main: #f8fafc;
     --text-muted: #cbd5e1;
-    --toolbar-bg: #0f172a;
+    --toolbar-bg: #111827;
     --toolbar-border: #475569;
     --panel-bg: #1e293b;
     --panel-border: #475569;
     --btn-menu-bg: #1e293b;
-    --btn-menu-text: #ffffff;
+    --btn-menu-text: #f8fafc;
     --btn-menu-border: #64748b;
     --btn-menu-hover: #334155;
     --input-bg: #0f172a;
     --input-border: #64748b;
     --accent-color: #38bdf8;
-    --canvas-bg: #090d16;
+    --canvas-bg: #0b1220;
     --canvas-border: #475569;
     --badge-bg: #1e293b;
     --badge-border: #38bdf8;
-    --modal-bg: #0f172a;
+    --modal-bg: #111827;
+  }
+
+  body.theme-cyber {
+    --bg-body: #040712;
+    --text-main: #e0f2fe;
+    --text-muted: #7dd3fc;
+    --toolbar-bg: linear-gradient(180deg, #0b132b 0%, #070b1a 100%);
+    --toolbar-border: #06b6d4;
+    --panel-bg: #091124;
+    --panel-border: #0891b2;
+    --btn-menu-bg: #0f1c3a;
+    --btn-menu-text: #e0f2fe;
+    --btn-menu-border: #06b6d4;
+    --btn-menu-hover: #162952;
+    --input-bg: #050914;
+    --input-border: #06b6d4;
+    --accent-color: #22d3ee;
+    --canvas-bg: #050814;
+    --canvas-border: #06b6d4;
+    --badge-bg: #0c1933;
+    --badge-border: #22d3ee;
+    --modal-bg: #091124;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,30 +112,29 @@
   }
 
   .toolbar {
-    min-height: 52px;
+    min-height: 48px;
     background: var(--toolbar-bg);
-    padding: 6px 12px;
+    padding: 5px 10px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px;
+    gap: 6px;
     border-bottom: 2px solid var(--toolbar-border);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     z-index: 10;
   }
-  .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .title-badge { font-size: 15px; font-weight: 900; color: var(--accent-color); margin-right: 4px; }
+  .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .title-badge { font-size: 14px; font-weight: 900; color: var(--accent-color); margin-right: 2px; }
 
   .btn {
-    padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
     border: none; border-radius: 999px; transition: all 0.12s ease;
     display: inline-flex; align-items: center; gap: 4px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.16);
     white-space: nowrap;
   }
-  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
   .btn-primary { background: #0284c7; color: #fff; }
   .btn-save { background: #059669; color: #fff; }
-  .btn-mode-5 { background: #059669; color: #fff; }
-  .btn-mode-9 { background: #4f46e5; color: #fff; }
   .btn-folder { background: #7c3aed; color: #fff; }
   .btn-folder.linked { background: #059669; color: #fff; }
   .btn-danger { background: #dc2626; color: #fff; }
@@ -99,26 +142,27 @@
     background: var(--btn-menu-bg); color: var(--btn-menu-text);
     border: 1.5px solid var(--btn-menu-border);
   }
-  .btn-menu:hover { background: var(--btn-menu-hover); }
+  .btn-menu:hover:not(:disabled) { background: var(--btn-menu-hover); }
   .btn-link { background: #475569; color: #fff; text-decoration: none; }
 
   .control-pill {
     background: var(--badge-bg); border: 1.5px solid var(--badge-border);
-    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
-    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap;
   }
   select, input[type="number"], input[type="text"] {
     background: var(--input-bg); color: var(--text-main);
     border: 1.5px solid var(--input-border); border-radius: 6px;
-    padding: 3px 6px; font-size: 12px; font-weight: 800;
+    padding: 2px 5px; font-size: 11px; font-weight: 800;
   }
 
-  .guide-bar {
+  .sub-toolbar {
     background: var(--panel-bg); border-bottom: 1.5px solid var(--panel-border);
-    padding: 4px 12px; font-size: 11px; color: var(--text-muted); font-weight: bold;
+    padding: 4px 10px; font-size: 11px; color: var(--text-muted); font-weight: bold;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
   }
-  .guide-bar strong { color: var(--text-main); }
+  .sub-toolbar strong { color: var(--text-main); }
 
   .editor-workspace {
     flex: 1; padding: 6px; display: flex; position: relative; overflow: hidden; min-height: 0;
@@ -126,7 +170,7 @@
   canvas {
     width: 100%; height: 100%; display: block;
     background: var(--canvas-bg); border: 2px solid var(--canvas-border);
-    border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     cursor: crosshair; touch-action: none;
   }
 
@@ -138,8 +182,8 @@
   .modal-card {
     background: var(--modal-bg); color: var(--text-main);
     border: 2px solid var(--toolbar-border); border-radius: 16px;
-    padding: 18px 20px; width: 92%; max-width: 500px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    padding: 18px 20px; width: 92%; max-width: 520px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.38);
     display: flex; flex-direction: column; gap: 12px;
   }
   .modal-card h3 { margin: 0; font-size: 17px; color: var(--accent-color); font-weight: 900; }
@@ -153,26 +197,28 @@
   .stage-item {
     background: var(--badge-bg); border: 1.5px solid var(--panel-border);
     border-radius: 10px; padding: 9px 12px; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
     transition: 0.15s;
   }
   .stage-item:hover { border-color: var(--accent-color); transform: translateX(2px); }
   .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 </style>
 </head>
-<body>
+<body class="theme-pop">
 
   <div class="toolbar">
     <div class="tool-group">
       <span class="title-badge">🛠 エディタ</span>
       <button id="previewBtn" class="btn btn-primary">▶ 試聴</button>
-      <button id="modeToggleBtn" class="btn btn-mode-9">🎛 9ボタン</button>
+      <button id="undoBtn" class="btn btn-menu" title="元に戻す (Ctrl+Z)" disabled>↶ 戻す</button>
+      <button id="redoBtn" class="btn btn-menu" title="やり直す (Ctrl+Y)" disabled>↷ 進む</button>
 
       <div class="control-pill">
         <span>敵:</span>
         <select id="enemyTypeSelect">
-          <option value="1">通常 (HP1)</option>
-          <option value="2">装甲 (HP2)</option>
+          <option value="normal1">通常 (HP1)</option>
+          <option value="normal2">装甲 (HP2)</option>
+          <option value="dummy">🚫 ダミー (打たない)</option>
           <option value="delete">🗑 削除モード</option>
         </select>
       </div>
@@ -180,6 +226,7 @@
       <div class="control-pill">
         <span>間隔:</span>
         <select id="snapSelect">
+          <option value="100">0.10s</option>
           <option value="250">0.25s</option>
           <option value="500" selected>0.50s</option>
           <option value="1000">1.00s</option>
@@ -187,16 +234,21 @@
       </div>
 
       <div class="control-pill">
+        <span>拡大:</span>
+        <select id="zoomSelect">
+          <option value="1">1x</option>
+          <option value="2">2x</option>
+          <option value="4">4x</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
         <span>長さ:</span>
-        <input type="number" id="durationInput" min="10" max="180" step="5" value="30" style="width: 52px;">秒
+        <input type="number" id="durationInput" min="10" max="180" step="5" value="30" style="width: 48px;">秒
       </div>
     </div>
 
     <div class="tool-group">
-      <label class="control-pill" style="cursor: pointer;">
-        <input type="checkbox" id="darkModeToggle"> 🌙
-      </label>
-
       <button id="linkFolderBtn" class="btn btn-folder">📁 保存先フォルダ指定</button>
       <button id="openLoadModalBtn" class="btn btn-menu">📂 開く</button>
       <button id="openSaveModalBtn" class="btn btn-save">💾 保存</button>
@@ -205,15 +257,60 @@
     </div>
   </div>
 
-  <div class="guide-bar">
-    <div>
-      <strong>タップ/左クリック:</strong> 配置・HP切替 ｜ 
-      <strong>右クリック/削除モード:</strong> 削除 ｜ 
-      <strong>上下ドラッグ/ホイール:</strong> スクロール
+  <div class="sub-toolbar">
+    <div class="tool-group">
+      <div class="control-pill">
+        <span>モード:</span>
+        <select id="modeSelect">
+          <option value="9">9ボタン</option>
+          <option value="front5">手前5ボタン (白緑赤)</option>
+          <option value="mid5">真ん中5ボタン (緑青赤)</option>
+          <option value="lr4">左右4ボタン (白緑)</option>
+          <option value="3">3ボタン (白赤)</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <span>幅:</span>
+        <select id="layoutSelect">
+          <option value="popn">ポップン風</option>
+          <option value="even">均等</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <span>デザイン:</span>
+        <select id="themeSelect">
+          <option value="pop">ポップ＆クリア</option>
+          <option value="clean">クリーン・リハビリ</option>
+          <option value="dark">シンプル・ダーク</option>
+          <option value="cyber">サイバー・ネオン</option>
+        </select>
+      </div>
+
+      <div class="control-pill">
+        <span>見た目:</span>
+        <select id="skinSelect">
+          <option value="char">キャラ風</option>
+          <option value="target">ターゲット風</option>
+        </select>
+      </div>
+
+      <div class="control-pill" title="ゲーム画面の敵速度と連動し、ダミー後ろの警告帯の長さを自動計算します">
+        <span>⚠ 基準速度:</span>
+        <input type="number" id="warnSpeedInput" min="50" max="700" step="25" value="180" style="width: 50px;">
+        <span id="warnSecLabel" style="color:#dc2626; font-weight:900;">(3.0s)</span>
+      </div>
+
+      <label class="control-pill" style="cursor:pointer;">
+        <input type="checkbox" id="metronomeToggle" checked> メトロノーム
+      </label>
     </div>
-    <div>
+
+    <div class="tool-group" style="color:var(--text-muted);">
       <span id="folderStatusWrap">保存先: <strong id="folderStatusLabel" style="color:#d97706;">未指定</strong> ／ </span>
       配置数: <strong id="noteCount" style="color:var(--accent-color); font-size:13px;">0</strong> 体
+      <span id="dummyCountWrap" style="display:none;">(うちダミー <strong id="dummyCount" style="color:#dc2626;">0</strong>)</span>
     </div>
   </div>
 
@@ -258,13 +355,23 @@
   const ctx = canvas.getContext('2d');
 
   const previewBtn = document.getElementById('previewBtn');
-  const modeToggleBtn = document.getElementById('modeToggleBtn');
+  const undoBtn = document.getElementById('undoBtn');
+  const redoBtn = document.getElementById('redoBtn');
+  const modeSelect = document.getElementById('modeSelect');
+  const layoutSelect = document.getElementById('layoutSelect');
+  const themeSelect = document.getElementById('themeSelect');
+  const skinSelect = document.getElementById('skinSelect');
+  const warnSpeedInput = document.getElementById('warnSpeedInput');
+  const warnSecLabel = document.getElementById('warnSecLabel');
+  const metronomeToggle = document.getElementById('metronomeToggle');
   const enemyTypeSelect = document.getElementById('enemyTypeSelect');
   const snapSelect = document.getElementById('snapSelect');
+  const zoomSelect = document.getElementById('zoomSelect');
   const durationInput = document.getElementById('durationInput');
-  const darkModeToggle = document.getElementById('darkModeToggle');
   const clearAllBtn = document.getElementById('clearAllBtn');
   const noteCountEl = document.getElementById('noteCount');
+  const dummyCountWrap = document.getElementById('dummyCountWrap');
+  const dummyCountEl = document.getElementById('dummyCount');
   const linkFolderBtn = document.getElementById('linkFolderBtn');
   const folderStatusLabel = document.getElementById('folderStatusLabel');
   const folderStatusWrap = document.getElementById('folderStatusWrap');
@@ -291,38 +398,167 @@
   }
 
   // ==========================================
-  // 5ボタン / 9ボタン モード同期
+  // 共通設定キー（index.html と完全同期）
   // ==========================================
   const MODE_STORAGE_KEY = 'rehab_9lane_button_mode_v1';
-  const FIVE_BUTTON_LANES = new Set([0, 2, 4, 6, 8]);
-  let buttonMode = localStorage.getItem(MODE_STORAGE_KEY) === '5' ? '5' : '9';
+  const THEME_STORAGE_KEY = 'rehab_9lane_theme_v1';
+  const LEGACY_DARK_KEY = 'rehab_9lane_darkmode_v1';
+  const SKIN_STORAGE_KEY = 'rehab_9lane_enemy_skin_v1';
+  const LAYOUT_STORAGE_KEY = 'rehab_9lane_lane_layout_v1';
+  const SPEED_STORAGE_KEY = 'rehab_9lane_enemy_speed_v1';
+  const DEFENSE_DIST_KEY = 'rehab_9lane_defense_dist_v1';
+  const LIBRARY_STORAGE_KEY = 'rehab_9lane_stage_library_v1';
+
+  const BUTTON_MODES = {
+    '9':      { label: '9ボタン',                lanes: new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]) },
+    'front5': { label: '手前5ボタン(白緑赤)',    lanes: new Set([0, 2, 4, 6, 8]) },
+    'mid5':   { label: '真ん中5ボタン(緑青赤)',  lanes: new Set([2, 3, 4, 5, 6]) },
+    'lr4':    { label: '左右4ボタン(白緑)',      lanes: new Set([0, 2, 6, 8]) },
+    '3':      { label: '3ボタン(白赤)',          lanes: new Set([0, 4, 8]) }
+  };
+
+  function normalizeButtonMode(raw) {
+    if (raw === '5') return 'front5';
+    return BUTTON_MODES[raw] ? raw : '9';
+  }
+
+  function loadInitialTheme() {
+    const t = localStorage.getItem(THEME_STORAGE_KEY);
+    if (t && ['pop', 'clean', 'dark', 'cyber'].includes(t)) return t;
+    if (localStorage.getItem(LEGACY_DARK_KEY) === 'true') return 'dark';
+    return 'pop';
+  }
+
+  let buttonMode = normalizeButtonMode(localStorage.getItem(MODE_STORAGE_KEY));
+  let currentTheme = loadInitialTheme();
+  let enemySkin = localStorage.getItem(SKIN_STORAGE_KEY) === 'target' ? 'target' : 'char';
+  let laneLayout = localStorage.getItem(LAYOUT_STORAGE_KEY) === 'even' ? 'even' : 'popn';
+  let warnSpeed = Math.max(50, Math.min(700, Number(localStorage.getItem(SPEED_STORAGE_KEY)) || 180));
+  let estimatedDefenseDist = Math.max(200, Math.min(1400, Number(localStorage.getItem(DEFENSE_DIST_KEY)) || 540));
+
+  function isDarkTheme() {
+    return currentTheme === 'dark' || currentTheme === 'cyber';
+  }
 
   function isLaneEnabled(laneIndex) {
-    if (buttonMode === '9') return true;
-    return FIVE_BUTTON_LANES.has(laneIndex);
+    return BUTTON_MODES[buttonMode].lanes.has(laneIndex);
   }
 
-  function updateModeBtnUI() {
-    if (buttonMode === '5') {
-      modeToggleBtn.textContent = '🎛 5ボタン(白緑赤)';
-      modeToggleBtn.classList.remove('btn-mode-9');
-      modeToggleBtn.classList.add('btn-mode-5');
-    } else {
-      modeToggleBtn.textContent = '🎛 9ボタン';
-      modeToggleBtn.classList.remove('btn-mode-5');
-      modeToggleBtn.classList.add('btn-mode-9');
+  function getWarnDurationMs() {
+    return Math.round((estimatedDefenseDist / warnSpeed) * 1000);
+  }
+
+  function updateWarnLabel() {
+    warnSecLabel.textContent = `(${(getWarnDurationMs() / 1000).toFixed(1)}s)`;
+  }
+
+  // ポップン風・非等幅レーン計算
+  const POPN_WEIGHTS = [1.2, 0.85, 1.2, 0.85, 1.2, 0.85, 1.2, 0.85, 1.2];
+  const LOWER_LANES = new Set([0, 2, 4, 6, 8]);
+
+  function getLaneRects(startX, totalWidth) {
+    const weights = laneLayout === 'popn' ? POPN_WEIGHTS : [1, 1, 1, 1, 1, 1, 1, 1, 1];
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const rects = [];
+    let x = startX;
+    for (let i = 0; i < 9; i++) {
+      const w = (weights[i] / sum) * totalWidth;
+      rects.push({ x, w, cx: x + w / 2, isLower: LOWER_LANES.has(i) });
+      x += w;
     }
-    draw();
+    return rects;
   }
 
-  modeToggleBtn.addEventListener('click', () => {
-    buttonMode = buttonMode === '9' ? '5' : '9';
+  function findLaneAtX(mx, rects) {
+    for (let i = 0; i < rects.length; i++) {
+      if (mx >= rects[i].x && mx < rects[i].x + rects[i].w) return i;
+    }
+    return -1;
+  }
+
+  function applyTheme(theme, shouldDraw = true) {
+    currentTheme = ['pop', 'clean', 'dark', 'cyber'].includes(theme) ? theme : 'pop';
+    themeSelect.value = currentTheme;
+    document.body.classList.remove('theme-pop', 'theme-clean', 'theme-dark', 'theme-cyber');
+    document.body.classList.add(`theme-${currentTheme}`);
+    if (shouldDraw && typeof notes !== 'undefined' && typeof LEFT_MARGIN !== 'undefined') {
+      draw();
+    }
+  }
+
+  modeSelect.value = buttonMode;
+  layoutSelect.value = laneLayout;
+  skinSelect.value = enemySkin;
+  warnSpeedInput.value = warnSpeed;
+  updateWarnLabel();
+  applyTheme(currentTheme, false);
+
+  modeSelect.addEventListener('change', (e) => {
+    buttonMode = normalizeButtonMode(e.target.value);
     try { localStorage.setItem(MODE_STORAGE_KEY, buttonMode); } catch {}
-    updateModeBtnUI();
+    draw();
+  });
+
+  layoutSelect.addEventListener('change', (e) => {
+    laneLayout = e.target.value === 'even' ? 'even' : 'popn';
+    try { localStorage.setItem(LAYOUT_STORAGE_KEY, laneLayout); } catch {}
+    draw();
+  });
+
+  themeSelect.addEventListener('change', (e) => {
+    applyTheme(e.target.value);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+      localStorage.setItem(LEGACY_DARK_KEY, String(isDarkTheme()));
+    } catch {}
+  });
+
+  skinSelect.addEventListener('change', (e) => {
+    enemySkin = e.target.value === 'target' ? 'target' : 'char';
+    try { localStorage.setItem(SKIN_STORAGE_KEY, enemySkin); } catch {}
+    draw();
+  });
+
+  warnSpeedInput.addEventListener('input', (e) => {
+    const val = Math.max(50, Math.min(700, Number(e.target.value) || 180));
+    warnSpeed = val;
+    try { localStorage.setItem(SPEED_STORAGE_KEY, String(warnSpeed)); } catch {}
+    updateWarnLabel();
+    draw();
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_STORAGE_KEY) applyTheme(e.newValue);
+    if (e.key === MODE_STORAGE_KEY) {
+      buttonMode = normalizeButtonMode(e.newValue);
+      modeSelect.value = buttonMode;
+      draw();
+    }
+    if (e.key === LAYOUT_STORAGE_KEY) {
+      laneLayout = e.newValue === 'even' ? 'even' : 'popn';
+      layoutSelect.value = laneLayout;
+      draw();
+    }
+    if (e.key === SKIN_STORAGE_KEY) {
+      enemySkin = e.newValue === 'target' ? 'target' : 'char';
+      skinSelect.value = enemySkin;
+      draw();
+    }
+    if (e.key === SPEED_STORAGE_KEY) {
+      warnSpeed = Math.max(50, Math.min(700, Number(e.newValue) || 180));
+      warnSpeedInput.value = warnSpeed;
+      updateWarnLabel();
+      draw();
+    }
+    if (e.key === DEFENSE_DIST_KEY) {
+      estimatedDefenseDist = Math.max(200, Math.min(1400, Number(e.newValue) || 540));
+      updateWarnLabel();
+      draw();
+    }
   });
 
   // ==========================================
-  // IndexedDB によるフォルダハンドル永続保存
+  // IndexedDB フォルダハンドル永続保存
   // ==========================================
   const DB_NAME = 'rehab_9lane_fs_db';
   const STORE_NAME = 'handles';
@@ -371,7 +607,7 @@
       folderStatusLabel.textContent = `${handle.name}(要許可)`;
       folderStatusLabel.style.color = '#d97706';
     } else {
-      linkFolderBtn.textContent = '📁 「json譜面」指定';
+      linkFolderBtn.textContent = '📁 保存先フォルダ指定';
       linkFolderBtn.classList.remove('linked');
       folderStatusLabel.textContent = '未指定';
       folderStatusLabel.style.color = '#d97706';
@@ -380,11 +616,7 @@
 
   async function ensureFolderPermission(askUserIfNeeded = true) {
     if (!supportsFS) return null;
-
-    if (!dirHandle) {
-      dirHandle = await loadDirHandleFromDB();
-    }
-
+    if (!dirHandle) dirHandle = await loadDirHandleFromDB();
     if (dirHandle) {
       const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
       if (perm === 'granted') {
@@ -399,7 +631,6 @@
         }
       }
     }
-
     if (askUserIfNeeded) {
       try {
         dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
@@ -430,36 +661,21 @@
       dirHandle = saved;
       const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
       updateFolderStatusUI(dirHandle, perm === 'granted');
-      if (perm === 'granted') {
-        await syncLibraryFromFolder(dirHandle);
-      }
+      if (perm === 'granted') await syncLibraryFromFolder(dirHandle);
     }
   })();
 
-  // ダークモード同期
-  const THEME_STORAGE_KEY = 'rehab_9lane_darkmode_v1';
-  let isDarkMode = localStorage.getItem(THEME_STORAGE_KEY) === 'true';
-
-  function applyTheme(dark) {
-    isDarkMode = dark;
-    darkModeToggle.checked = dark;
-    document.body.classList.toggle('dark-mode', dark);
-    draw();
-  }
-  darkModeToggle.addEventListener('change', (e) => {
-    applyTheme(e.target.checked);
-    try { localStorage.setItem(THEME_STORAGE_KEY, String(e.target.checked)); } catch {}
-  });
-  window.addEventListener('storage', (e) => {
-    if (e.key === THEME_STORAGE_KEY) applyTheme(e.newValue === 'true');
-    if (e.key === MODE_STORAGE_KEY) {
-      buttonMode = e.newValue === '5' ? '5' : '9';
-      updateModeBtnUI();
-    }
-  });
-
   // 共通譜面ライブラリ
-  const LIBRARY_STORAGE_KEY = 'rehab_9lane_stage_library_v1';
+  function normalizeNote(item) {
+    const isDummy = item.type === 'dummy';
+    const note = {
+      spawnTime: Math.max(0, Math.round(Number(item.spawnTime) || 0)),
+      lane: Math.max(0, Math.min(8, Number(item.lane) || 0)),
+      hp: isDummy ? 1 : (Number(item.hp) === 2 ? 2 : 1)
+    };
+    if (isDummy) note.type = 'dummy';
+    return note;
+  }
 
   function loadLibrary() {
     try {
@@ -490,11 +706,7 @@
           const text = await file.text();
           const parsed = JSON.parse(text);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            const cleanPattern = parsed.map(item => ({
-              spawnTime: Number(item.spawnTime) || 0,
-              lane: Math.max(0, Math.min(8, Number(item.lane) || 0)),
-              hp: Number(item.hp) === 2 ? 2 : 1
-            }));
+            const cleanPattern = parsed.map(normalizeNote);
             const titleFromName = name.replace(/\.json$/i, '').replace(/_\d+体_\d+秒$/, '');
             const maxSec = Math.ceil(Math.max(...cleanPattern.map(n => n.spawnTime)) / 1000);
             const itemObj = {
@@ -514,19 +726,28 @@
     return folderItems;
   }
 
-  // くっきり・高コントラストなビビッドカラー定義
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  // レーン配色
   const LANES = [
-    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '左白' },
-    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '左黄' },
-    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '左緑' },
-    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '左青' },
-    { color: '#ef4444', stroke: '#7f1d1d', laneTint: 'rgba(239, 68, 68, 0.16)',   posName: '中央赤' },
-    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '右青' },
-    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '右緑' },
-    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '右黄' },
-    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '右白' }
+    { color: '#ffffff', stroke: '#334155', darkColor: '#f1f5f9', laneTintLight: 'rgba(255, 255, 255, 0.42)', laneTintClean: 'rgba(255, 255, 255, 0.30)', laneTintDark: 'rgba(241, 245, 249, 0.08)', posName: '左白' },
+    { color: '#facc15', stroke: '#854d0e', darkColor: '#fde047', laneTintLight: 'rgba(250, 204, 21, 0.22)',  laneTintClean: 'rgba(250, 204, 21, 0.14)',  laneTintDark: 'rgba(250, 204, 21, 0.08)',  posName: '左黄' },
+    { color: '#22c55e', stroke: '#14532d', darkColor: '#4ade80', laneTintLight: 'rgba(34, 197, 94, 0.20)',   laneTintClean: 'rgba(34, 197, 94, 0.13)',   laneTintDark: 'rgba(34, 197, 94, 0.08)',   posName: '左緑' },
+    { color: '#0ea5e9', stroke: '#0c4a6e', darkColor: '#38bdf8', laneTintLight: 'rgba(14, 165, 233, 0.20)',  laneTintClean: 'rgba(14, 165, 233, 0.13)',  laneTintDark: 'rgba(56, 189, 248, 0.09)',  posName: '左青' },
+    { color: '#ef4444', stroke: '#7f1d1d', darkColor: '#f87171', laneTintLight: 'rgba(239, 68, 68, 0.22)',   laneTintClean: 'rgba(239, 68, 68, 0.15)',   laneTintDark: 'rgba(248, 113, 113, 0.11)', posName: '中央赤' },
+    { color: '#0ea5e9', stroke: '#0c4a6e', darkColor: '#38bdf8', laneTintLight: 'rgba(14, 165, 233, 0.20)',  laneTintClean: 'rgba(14, 165, 233, 0.13)',  laneTintDark: 'rgba(56, 189, 248, 0.09)',  posName: '右青' },
+    { color: '#22c55e', stroke: '#14532d', darkColor: '#4ade80', laneTintLight: 'rgba(34, 197, 94, 0.20)',   laneTintClean: 'rgba(34, 197, 94, 0.13)',   laneTintDark: 'rgba(34, 197, 94, 0.08)',   posName: '右緑' },
+    { color: '#facc15', stroke: '#854d0e', darkColor: '#fde047', laneTintLight: 'rgba(250, 204, 21, 0.22)',  laneTintClean: 'rgba(250, 204, 21, 0.14)',  laneTintDark: 'rgba(250, 204, 21, 0.08)',  posName: '右黄' },
+    { color: '#ffffff', stroke: '#334155', darkColor: '#f1f5f9', laneTintLight: 'rgba(255, 255, 255, 0.42)', laneTintClean: 'rgba(255, 255, 255, 0.30)', laneTintDark: 'rgba(241, 245, 249, 0.08)', posName: '右白' }
   ];
 
+  // ==========================================
+  // 譜面データ & Undo / Redo 履歴
+  // ==========================================
   let currentTitle = '新規ステージ';
   let notes = [
     { spawnTime: 500,  lane: 4, hp: 1 },
@@ -536,6 +757,63 @@
     { spawnTime: 5000, lane: 6, hp: 2 }
   ];
 
+  const MAX_HISTORY = 80;
+  let undoStack = [];
+  let redoStack = [];
+
+  function cloneNotes(list) {
+    return list.map(n => (n.type === 'dummy'
+      ? { spawnTime: n.spawnTime, lane: n.lane, hp: 1, type: 'dummy' }
+      : { spawnTime: n.spawnTime, lane: n.lane, hp: n.hp }));
+  }
+
+  function updateUndoRedoUI() {
+    undoBtn.disabled = undoStack.length === 0;
+    redoBtn.disabled = redoStack.length === 0;
+  }
+
+  function pushUndoSnapshot() {
+    undoStack.push(cloneNotes(notes));
+    if (undoStack.length > MAX_HISTORY) undoStack.shift();
+    redoStack = [];
+    updateUndoRedoUI();
+  }
+
+  function undo() {
+    if (undoStack.length === 0) return;
+    redoStack.push(cloneNotes(notes));
+    notes = undoStack.pop();
+    updateUndoRedoUI();
+    updateNoteCount();
+    draw();
+  }
+
+  function redo() {
+    if (redoStack.length === 0) return;
+    undoStack.push(cloneNotes(notes));
+    notes = redoStack.pop();
+    updateUndoRedoUI();
+    updateNoteCount();
+    draw();
+  }
+
+  undoBtn.addEventListener('click', undo);
+  redoBtn.addEventListener('click', redo);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+      e.preventDefault();
+      undo();
+    } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+      e.preventDefault();
+      redo();
+    }
+  });
+
+  // ==========================================
+  // 保存 / 読込モーダル
+  // ==========================================
   function buildAutoFileName(baseTitle) {
     const cleanTitle = (baseTitle || '新規ステージ').trim().replace(/[\\/:*?"<>|]/g, '_');
     const count = notes.length;
@@ -571,7 +849,7 @@
 
   confirmSaveBtn.addEventListener('click', async () => {
     const title = (stageTitleInput.value || '新規ステージ').trim();
-    const sorted = [...notes].sort((a, b) => a.spawnTime - b.spawnTime || a.lane - b.lane);
+    const sorted = cloneNotes(notes).sort((a, b) => a.spawnTime - b.spawnTime || a.lane - b.lane);
     const fileName = buildAutoFileName(title);
     const maxSec = Math.ceil(Math.max(...sorted.map(n => n.spawnTime)) / 1000);
     const jsonStr = JSON.stringify(sorted, null, 2);
@@ -612,13 +890,9 @@
     let items = [];
     if (dirHandle) {
       const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
-      if (perm === 'granted') {
-        items = await syncLibraryFromFolder(dirHandle);
-      }
+      if (perm === 'granted') items = await syncLibraryFromFolder(dirHandle);
     }
-    if (items.length === 0) {
-      items = loadLibrary();
-    }
+    if (items.length === 0) items = loadLibrary();
 
     savedStageList.innerHTML = '';
     if (items.length === 0) {
@@ -634,8 +908,8 @@
       div.className = 'stage-item';
       div.innerHTML = `
         <div style="min-width:0;">
-          <div style="font-weight:800; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.title}</div>
-          <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.fileName}</div>
+          <div style="font-weight:800; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.title)}</div>
+          <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.fileName)}</div>
         </div>
         <div>
           <span style="background:var(--accent-color); color:#fff; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; white-space:nowrap;">
@@ -644,7 +918,8 @@
         </div>
       `;
       div.addEventListener('click', () => {
-        notes = JSON.parse(JSON.stringify(item.pattern));
+        pushUndoSnapshot();
+        notes = item.pattern.map(normalizeNote);
         currentTitle = item.title;
         if (item.durationSec + 5 > Number(durationInput.value)) {
           durationInput.value = Math.ceil((item.durationSec + 5) / 5) * 5;
@@ -665,107 +940,200 @@
 
   modalLinkFolderBtn.addEventListener('click', async () => {
     const handle = await ensureFolderPermission(true);
-    if (handle) {
-      await renderSavedStageList();
-    }
+    if (handle) await renderSavedStageList();
   });
 
   closeLoadModalBtn.addEventListener('click', () => loadModal.classList.remove('open'));
 
-  let LEFT_MARGIN = 52;
-  const HEADER_HEIGHT = 38;
-  const PX_PER_SEC = 130;
+  // ==========================================
+  // タイムライン座標 & ズーム制御
+  // ==========================================
+  let LEFT_MARGIN = 58;
+  const HEADER_HEIGHT = 42;
+  const BASE_PX_PER_SEC = 130;
+
+  function getPxPerSec() {
+    return BASE_PX_PER_SEC * (Number(zoomSelect.value) || 1);
+  }
 
   let scrollY = 0;
+  let hoverInfo = null; // { lane, snappedMs, mx, my }
   let isPreviewing = false;
   let previewStartTime = 0;
   let previewCurrentMs = 0;
   let playedNoteSet = new Set();
+  let lastMetroStep = -1;
 
+  // 音割れ防止付き Web Audio 試聴
   let audioCtx = null;
-  function playPreviewTick(hp) {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  let masterGain = null;
+  let lastTickTime = 0;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const comp = audioCtx.createDynamicsCompressor();
+      comp.threshold.setValueAtTime(-16, audioCtx.currentTime);
+      comp.knee.setValueAtTime(12, audioCtx.currentTime);
+      comp.ratio.setValueAtTime(8, audioCtx.currentTime);
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.65, audioCtx.currentTime);
+      masterGain.connect(comp);
+      comp.connect(audioCtx.destination);
+    }
     if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playPreviewTick(note) {
+    ensureAudio();
+    const now = Math.max(audioCtx.currentTime, lastTickTime + 0.008);
+    lastTickTime = now;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    if (note.type === 'dummy') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    } else if (note.hp === 2) {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(660, now);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    }
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.12);
+  }
+
+  function playMetronomeTick(isWholeSec) {
+    ensureAudio();
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = hp === 2 ? 'square' : 'triangle';
-    osc.frequency.setValueAtTime(hp === 2 ? 440 : 660, now);
-    gain.gain.setValueAtTime(0.12, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(isWholeSec ? 1050 : 780, now);
+    gain.gain.setValueAtTime(isWholeSec ? 0.07 : 0.035, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(masterGain);
     osc.start(now);
-    osc.stop(now + 0.1);
+    osc.stop(now + 0.05);
   }
 
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     canvas.width = Math.max(300, Math.floor(rect.width));
     canvas.height = Math.max(240, Math.floor(rect.height));
-    LEFT_MARGIN = canvas.width < 600 ? 44 : 60;
+    LEFT_MARGIN = canvas.width < 600 ? 48 : 64;
+    scrollY = Math.min(scrollY, getMaxScroll());
     draw();
   }
   window.addEventListener('resize', resizeCanvas);
 
   function getMaxScroll() {
     const totalSec = Math.max(10, Number(durationInput.value) || 30);
-    const totalHeight = totalSec * PX_PER_SEC;
+    const totalHeight = totalSec * getPxPerSec();
     const viewHeight = canvas.height - HEADER_HEIGHT;
-    return Math.max(0, totalHeight - viewHeight + 60);
+    return Math.max(0, totalHeight - viewHeight + 80);
   }
 
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    scrollY = Math.max(0, Math.min(getMaxScroll(), scrollY + e.deltaY * 0.8));
-    draw();
-  }, { passive: false });
-
   function timeToY(ms) {
-    const sec = ms / 1000;
-    return canvas.height - 26 - (sec * PX_PER_SEC) + scrollY;
+    return canvas.height - 28 - (ms / 1000) * getPxPerSec() + scrollY;
   }
 
   function yToTime(y) {
-    const rawSec = (canvas.height - 26 + scrollY - y) / PX_PER_SEC;
+    const rawSec = (canvas.height - 28 + scrollY - y) / getPxPerSec();
     return Math.max(0, rawSec * 1000);
   }
 
+  zoomSelect.addEventListener('change', () => {
+    scrollY = Math.min(scrollY, getMaxScroll());
+    draw();
+  });
+
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    scrollY = Math.max(0, Math.min(getMaxScroll(), scrollY + e.deltaY * 0.85));
+    draw();
+  }, { passive: false });
+
+  // ホバーガイド更新
+  canvas.addEventListener('mousemove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    if (mx < LEFT_MARGIN || my < HEADER_HEIGHT) {
+      if (hoverInfo) { hoverInfo = null; draw(); }
+      return;
+    }
+    const laneRects = getLaneRects(LEFT_MARGIN, canvas.width - LEFT_MARGIN);
+    const lane = findLaneAtX(mx, laneRects);
+    if (lane === -1 || !isLaneEnabled(lane)) {
+      if (hoverInfo) { hoverInfo = null; draw(); }
+      return;
+    }
+    const snapMs = Number(snapSelect.value);
+    const totalMs = Math.max(10, Number(durationInput.value) || 30) * 1000;
+    const snappedMs = Math.max(0, Math.min(totalMs, Math.round(yToTime(my) / snapMs) * snapMs));
+    hoverInfo = { lane, snappedMs, mx, my };
+    draw();
+  });
+
+  canvas.addEventListener('mouseleave', () => {
+    if (hoverInfo) { hoverInfo = null; draw(); }
+  });
+
   function handleCanvasTap(mx, my, isRightClick) {
     if (mx < LEFT_MARGIN || my < HEADER_HEIGHT) return;
-
-    const laneWidth = (canvas.width - LEFT_MARGIN) / 9;
-    const lane = Math.floor((mx - LEFT_MARGIN) / laneWidth);
-    if (lane < 0 || lane > 8) return;
-    if (!isLaneEnabled(lane)) return;
+    const laneRects = getLaneRects(LEFT_MARGIN, canvas.width - LEFT_MARGIN);
+    const lane = findLaneAtX(mx, laneRects);
+    if (lane === -1 || !isLaneEnabled(lane)) return;
 
     const snapMs = Number(snapSelect.value);
+    const totalMs = Math.max(10, Number(durationInput.value) || 30) * 1000;
     const clickedMs = yToTime(my);
-    const snappedMs = Math.round(clickedMs / snapMs) * snapMs;
+    const snappedMs = Math.max(0, Math.min(totalMs, Math.round(clickedMs / snapMs) * snapMs));
 
     const hitIdx = notes.findIndex(n => n.lane === lane && Math.abs(n.spawnTime - snappedMs) < snapMs * 0.45);
     const mode = enemyTypeSelect.value;
 
     if (isRightClick || mode === 'delete') {
       if (hitIdx !== -1) {
+        pushUndoSnapshot();
         notes.splice(hitIdx, 1);
         updateNoteCount();
         draw();
       }
-    } else {
-      if (hitIdx !== -1) {
-        notes[hitIdx].hp = notes[hitIdx].hp === 1 ? 2 : 1;
-      } else {
-        notes.push({
-          spawnTime: snappedMs,
-          lane,
-          hp: Number(mode)
-        });
-        notes.sort((a, b) => a.spawnTime - b.spawnTime || a.lane - b.lane);
-      }
-      updateNoteCount();
-      draw();
+      return;
     }
+
+    pushUndoSnapshot();
+    if (hitIdx !== -1) {
+      // 既存ノーツをタップ: HP1 → HP2 → ダミー → HP1 と循環切替
+      const cur = notes[hitIdx];
+      if (cur.type === 'dummy') {
+        notes[hitIdx] = { spawnTime: cur.spawnTime, lane: cur.lane, hp: 1 };
+      } else if (cur.hp === 1) {
+        notes[hitIdx] = { spawnTime: cur.spawnTime, lane: cur.lane, hp: 2 };
+      } else {
+        notes[hitIdx] = { spawnTime: cur.spawnTime, lane: cur.lane, hp: 1, type: 'dummy' };
+      }
+    } else {
+      const newNote = mode === 'dummy'
+        ? { spawnTime: snappedMs, lane, hp: 1, type: 'dummy' }
+        : { spawnTime: snappedMs, lane, hp: mode === 'normal2' ? 2 : 1 };
+      notes.push(newNote);
+      notes.sort((a, b) => a.spawnTime - b.spawnTime || a.lane - b.lane);
+    }
+    updateNoteCount();
+    draw();
   }
 
   canvas.addEventListener('mousedown', (e) => {
@@ -774,13 +1142,11 @@
   });
 
   let touchStartY = 0;
-  let touchStartX = 0;
   let touchMoved = false;
 
   canvas.addEventListener('touchstart', (e) => {
     e.preventDefault();
     if (e.touches.length === 1) {
-      touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
       touchMoved = false;
     }
@@ -814,17 +1180,26 @@
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
   function updateNoteCount() {
+    const dummyCnt = notes.filter(n => n.type === 'dummy').length;
     noteCountEl.textContent = notes.length;
+    if (dummyCnt > 0) {
+      dummyCountWrap.style.display = 'inline';
+      dummyCountEl.textContent = dummyCnt;
+    } else {
+      dummyCountWrap.style.display = 'none';
+    }
   }
 
   previewBtn.addEventListener('click', () => {
     if (isPreviewing) {
       stopPreview();
     } else {
+      ensureAudio();
       isPreviewing = true;
       previewStartTime = performance.now();
       previewCurrentMs = 0;
       playedNoteSet.clear();
+      lastMetroStep = -1;
       previewBtn.textContent = '■ 停止';
       previewBtn.classList.remove('btn-primary');
       previewBtn.classList.add('btn-danger');
@@ -845,30 +1220,37 @@
     previewCurrentMs = now - previewStartTime;
     const maxMs = (Number(durationInput.value) || 30) * 1000;
 
-    const targetY = canvas.height - 26 - (previewCurrentMs / 1000) * PX_PER_SEC;
+    const targetY = canvas.height - 28 - (previewCurrentMs / 1000) * getPxPerSec();
     if (targetY < canvas.height * 0.35) {
       scrollY = Math.min(getMaxScroll(), (canvas.height * 0.35) - targetY);
+    }
+
+    if (metronomeToggle.checked) {
+      const metroStep = Math.floor(previewCurrentMs / 500);
+      if (metroStep > lastMetroStep && previewCurrentMs <= maxMs) {
+        lastMetroStep = metroStep;
+        playMetronomeTick(metroStep % 2 === 0);
+      }
     }
 
     notes.forEach((n, idx) => {
       if (!isLaneEnabled(n.lane)) return;
       if (!playedNoteSet.has(idx) && previewCurrentMs >= n.spawnTime) {
         playedNoteSet.add(idx);
-        playPreviewTick(n.hp);
+        playPreviewTick(n);
       }
     });
 
     draw();
 
-    if (previewCurrentMs >= maxMs) {
-      stopPreview();
-    } else {
-      requestAnimationFrame(previewLoop);
-    }
+    if (previewCurrentMs >= maxMs) stopPreview();
+    else requestAnimationFrame(previewLoop);
   }
 
   clearAllBtn.addEventListener('click', () => {
+    if (notes.length === 0) return;
     if (confirm('配置した敵をすべて消去しますか？')) {
+      pushUndoSnapshot();
       notes = [];
       currentTitle = '新規ステージ';
       updateNoteCount();
@@ -883,109 +1265,428 @@
 
   snapSelect.addEventListener('change', draw);
 
+  // ==========================================
+  // 敵アイコン描画（キャラ風 / ターゲット風）
+  // ==========================================
+  function drawHexagon(cx, cy, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI / 3) * i - Math.PI / 2;
+      const px = cx + r * Math.cos(angle);
+      const py = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function drawOctagon(cx, cy, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI / 4) * i + Math.PI / 8;
+      const px = cx + r * Math.cos(angle);
+      const py = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function drawNoteGlyph(cx, cy, radius, laneIdx, hp, isDummy, alpha = 1) {
+    const laneInfo = LANES[laneIdx];
+    const fillCol = isDarkTheme() ? laneInfo.darkColor : laneInfo.color;
+    const strokeCol = isDarkTheme() ? '#020617' : laneInfo.stroke;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    if (!isDarkTheme()) {
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 2;
+    }
+
+    if (isDummy) {
+      // ダミー（打たない）：形状と✕で一目で区別
+      if (enemySkin === 'char') {
+        ctx.fillStyle = '#fdf2f8';
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 0.98, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+
+        // 天使の輪
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - radius * 0.95, radius * 0.52, radius * 0.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 優しい笑顔 ^ ^
+        ctx.strokeStyle = '#be123c';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(cx - radius * 0.3, cy - radius * 0.05, radius * 0.16, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + radius * 0.3, cy - radius * 0.05, radius * 0.16, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy + radius * 0.2, radius * 0.22, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+
+        // 小さな赤✕バッジ
+        const bx = cx + radius * 0.65;
+        const by = cy - radius * 0.62;
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(bx, by, Math.max(5.5, radius * 0.36), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        const cr = Math.max(2.6, radius * 0.18);
+        ctx.beginPath();
+        ctx.moveTo(bx - cr, by - cr); ctx.lineTo(bx + cr, by + cr);
+        ctx.moveTo(bx + cr, by - cr); ctx.lineTo(bx - cr, by + cr);
+        ctx.stroke();
+      } else {
+        drawOctagon(cx, cy, radius * 1.02);
+        ctx.fillStyle = isDarkTheme() ? '#3b0764' : '#ffe4e6';
+        ctx.fill();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        const cr = radius * 0.44;
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = Math.max(2.5, radius * 0.22);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - cr, cy - cr); ctx.lineTo(cx + cr, cy + cr);
+        ctx.moveTo(cx + cr, cy - cr); ctx.lineTo(cx - cr, cy + cr);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (enemySkin === 'char') {
+      // キャラ風通常 / 装甲HP2
+      if (hp === 2) {
+        drawHexagon(cx, cy, radius * 1.15);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.strokeStyle = isDarkTheme() ? '#fb7185' : '#dc2626';
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        // ヘルメット帯
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+        ctx.fillRect(cx - radius * 0.68, cy - radius * 0.42, radius * 1.36, radius * 0.28);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `900 ${Math.max(10, Math.round(radius * 0.92))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('2', cx, cy + radius * 0.2);
+      } else {
+        // 丸ボディ + 小さなツノ/耳
+        ctx.fillStyle = fillCol;
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(cx - radius * 0.56, cy - radius * 0.68, radius * 0.26, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + radius * 0.56, cy - radius * 0.68, radius * 0.26, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.shadowColor = 'transparent';
+
+        // ちょっとキリっとした目
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(cx - radius * 0.34, cy - radius * 0.08, Math.max(1.8, radius * 0.14), 0, Math.PI * 2);
+        ctx.arc(cx + radius * 0.34, cy - radius * 0.08, Math.max(1.8, radius * 0.14), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - radius * 0.22, cy + radius * 0.34);
+        ctx.lineTo(cx + radius * 0.22, cy + radius * 0.34);
+        ctx.stroke();
+      }
+    } else {
+      // ターゲット風（幾何学）
+      if (hp === 2) {
+        drawHexagon(cx, cy, radius * 1.15);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.strokeStyle = isDarkTheme() ? '#fb7185' : '#dc2626';
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `900 ${Math.max(10, Math.round(radius * 0.92))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('2', cx, cy + 1);
+      } else {
+        ctx.fillStyle = fillCol;
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 0.56, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // ==========================================
+  // メイン描画
+  // ==========================================
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const laneAreaWidth = canvas.width - LEFT_MARGIN;
-    const laneWidth = laneAreaWidth / 9;
+    const laneRects = getLaneRects(LEFT_MARGIN, laneAreaWidth);
     const totalSec = Math.max(10, Number(durationInput.value) || 30);
-    const snapSec = Number(snapSelect.value) / 1000;
+    const totalMs = totalSec * 1000;
+    const snapMs = Number(snapSelect.value);
+    const dark = isDarkTheme();
 
+    // 1. レーン背景
     for (let i = 0; i < 9; i++) {
-      const x = LEFT_MARGIN + i * laneWidth;
+      const r = laneRects[i];
       const enabled = isLaneEnabled(i);
 
       if (enabled) {
-        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.03)' : LANES[i].laneTint;
-        ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+        if (currentTheme === 'pop') ctx.fillStyle = LANES[i].laneTintLight;
+        else if (currentTheme === 'clean') ctx.fillStyle = LANES[i].laneTintClean;
+        else ctx.fillStyle = LANES[i].laneTintDark;
+        ctx.fillRect(r.x, HEADER_HEIGHT, r.w, canvas.height - HEADER_HEIGHT);
+
+        if (i === 4) {
+          ctx.fillStyle = dark ? 'rgba(248, 113, 113, 0.06)' : 'rgba(239, 68, 68, 0.07)';
+          ctx.fillRect(r.x, HEADER_HEIGHT, r.w, canvas.height - HEADER_HEIGHT);
+        }
       } else {
         ctx.save();
-        ctx.fillStyle = isDarkMode ? 'rgba(5, 8, 17, 0.75)' : 'rgba(148, 163, 184, 0.36)';
-        ctx.fillRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+        ctx.fillStyle = dark ? 'rgba(2, 6, 23, 0.72)' : 'rgba(100, 116, 139, 0.34)';
+        ctx.fillRect(r.x, HEADER_HEIGHT, r.w, canvas.height - HEADER_HEIGHT);
         ctx.beginPath();
-        ctx.rect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+        ctx.rect(r.x, HEADER_HEIGHT, r.w, canvas.height - HEADER_HEIGHT);
         ctx.clip();
-        ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.24)';
+        ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.24)';
         ctx.lineWidth = 2;
-        for (let offset = -canvas.height; offset < laneWidth + canvas.height; offset += 16) {
-          ctx.moveTo(x + offset, HEADER_HEIGHT);
-          ctx.lineTo(x + offset - canvas.height, canvas.height);
+        for (let offset = -canvas.height; offset < r.w + canvas.height; offset += 16) {
+          ctx.moveTo(r.x + offset, HEADER_HEIGHT);
+          ctx.lineTo(r.x + offset - canvas.height, canvas.height);
         }
         ctx.stroke();
         ctx.restore();
       }
 
-      ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x, HEADER_HEIGHT, laneWidth, canvas.height - HEADER_HEIGHT);
+      ctx.strokeStyle = (i === 4 && enabled)
+        ? (dark ? 'rgba(248, 113, 113, 0.55)' : 'rgba(220, 38, 38, 0.5)')
+        : (currentTheme === 'cyber' ? 'rgba(34, 211, 238, 0.25)' : (dark ? 'rgba(148, 163, 184, 0.24)' : 'rgba(71, 85, 105, 0.4)'));
+      ctx.lineWidth = i === 4 ? 2.2 : 1.4;
+      ctx.strokeRect(r.x, HEADER_HEIGHT, r.w, canvas.height - HEADER_HEIGHT);
     }
 
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-
-    for (let t = 0; t <= totalSec; t = Math.round((t + snapSec) * 1000) / 1000) {
-      const y = timeToY(t * 1000);
-      if (y < HEADER_HEIGHT - 10 || y > canvas.height + 10) continue;
-
-      const isWholeSec = Math.abs(t - Math.round(t)) < 0.001;
-
-      ctx.beginPath();
-      ctx.moveTo(LEFT_MARGIN, y);
-      ctx.lineTo(canvas.width, y);
-      if (isWholeSec) {
-        ctx.strokeStyle = isDarkMode ? 'rgba(56, 189, 248, 0.45)' : 'rgba(3, 105, 161, 0.45)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.fillStyle = isDarkMode ? '#cbd5e1' : '#334155';
-        ctx.fillText(`${t.toFixed(1)}s`, LEFT_MARGIN - 6, y);
-      } else {
-        ctx.strokeStyle = isDarkMode ? 'rgba(255, 255, 255, 0.08)' : 'rgba(100, 116, 139, 0.22)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-
+    // 2. ダミーの警告帯（ダミー配置後 warnDurationMs の間、同レーンに注意表示）
+    const warnMs = getWarnDurationMs();
+    const dummyZones = [];
     for (const n of notes) {
-      const y = timeToY(n.spawnTime);
-      if (y < HEADER_HEIGHT - 20 || y > canvas.height + 20) continue;
+      if (n.type !== 'dummy') continue;
+      if (!isLaneEnabled(n.lane)) continue;
+      const startMs = n.spawnTime;
+      const endMs = n.spawnTime + warnMs;
+      dummyZones.push({ lane: n.lane, startMs, endMs });
 
-      const enabled = isLaneEnabled(n.lane);
-      const cx = LEFT_MARGIN + n.lane * laneWidth + laneWidth / 2;
-      const baseR = Math.max(10, Math.min(16, laneWidth * 0.34));
-      const radius = n.hp === 2 ? baseR * 1.2 : baseR;
+      const r = laneRects[n.lane];
+      const yStart = timeToY(startMs);
+      const yEnd = timeToY(endMs);
+      const top = Math.min(yStart, yEnd);
+      const bot = Math.max(yStart, yEnd);
+      if (bot < HEADER_HEIGHT || top > canvas.height) continue;
+
+      const drawTop = Math.max(HEADER_HEIGHT, top);
+      const drawH = Math.min(canvas.height, bot) - drawTop;
+      if (drawH <= 0) continue;
 
       ctx.save();
-      if (!enabled) {
-        ctx.globalAlpha = 0.25;
-      } else if (!isDarkMode) {
-        ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
-        ctx.shadowBlur = 6;
-        ctx.shadowOffsetY = 3;
-      }
-      ctx.fillStyle = LANES[n.lane].color;
       ctx.beginPath();
-      ctx.arc(cx, y, radius, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.rect(r.x + 1, drawTop, r.w - 2, drawH);
+      ctx.clip();
 
-      if (n.hp === 2) {
-        ctx.strokeStyle = isDarkMode ? '#fb7185' : '#dc2626';
-        ctx.lineWidth = 3.5;
+      ctx.fillStyle = dark ? 'rgba(239, 68, 68, 0.24)' : 'rgba(239, 68, 68, 0.19)';
+      ctx.fillRect(r.x + 1, drawTop, r.w - 2, drawH);
+
+      ctx.strokeStyle = dark ? 'rgba(251, 113, 133, 0.42)' : 'rgba(220, 38, 38, 0.34)';
+      ctx.lineWidth = 2;
+      for (let off = -drawH - r.w; off < drawH + r.w; off += 14) {
+        ctx.beginPath();
+        ctx.moveTo(r.x + off, drawTop);
+        ctx.lineTo(r.x + off + drawH, drawTop + drawH);
         ctx.stroke();
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '900 12px sans-serif';
+      }
+
+      // 境界線（警戒帯の終端）
+      if (yEnd >= HEADER_HEIGHT && yEnd <= canvas.height) {
+        ctx.strokeStyle = dark ? '#fb7185' : '#dc2626';
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(r.x + 2, yEnd);
+        ctx.lineTo(r.x + r.w - 2, yEnd);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      if (drawH >= 28) {
+        ctx.fillStyle = dark ? '#fecdd3' : '#991b1b';
+        ctx.font = '900 10px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('2', cx, y + 1);
-      } else {
-        ctx.strokeStyle = isDarkMode ? '#000000' : LANES[n.lane].stroke;
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
+        ctx.fillText(`⚠ ${(warnMs / 1000).toFixed(1)}s`, r.cx, drawTop + Math.min(20, drawH / 2));
       }
       ctx.restore();
     }
 
+    // 3. 階層グリッド線（1.0s 太線 / 0.5s 中線 / 0.1s・0.25s 細線）
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    const gridStepMs = snapMs;
+
+    for (let tMs = 0; tMs <= totalMs; tMs += gridStepMs) {
+      const y = timeToY(tMs);
+      if (y < HEADER_HEIGHT - 10 || y > canvas.height + 10) continue;
+
+      const isWhole = (tMs % 1000) === 0;
+      const isHalf = !isWhole && (tMs % 500) === 0;
+
+      ctx.beginPath();
+      ctx.moveTo(LEFT_MARGIN, y);
+      ctx.lineTo(canvas.width, y);
+      if (isWhole) {
+        ctx.strokeStyle = currentTheme === 'cyber'
+          ? 'rgba(34, 211, 238, 0.55)'
+          : (dark ? 'rgba(56, 189, 248, 0.5)' : 'rgba(3, 105, 161, 0.52)');
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([]);
+        ctx.stroke();
+        ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+        ctx.font = '900 11px sans-serif';
+        ctx.fillText(`${(tMs / 1000).toFixed(1)}s`, LEFT_MARGIN - 6, y);
+      } else if (isHalf) {
+        ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.34)' : 'rgba(51, 65, 85, 0.34)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([]);
+        ctx.stroke();
+        ctx.fillStyle = dark ? '#94a3b8' : '#475569';
+        ctx.font = 'bold 10px sans-serif';
+        ctx.fillText(`${(tMs / 1000).toFixed(1)}s`, LEFT_MARGIN - 6, y);
+      } else {
+        ctx.strokeStyle = dark ? 'rgba(255, 255, 255, 0.11)' : 'rgba(71, 85, 105, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // ズーム時は 0.1s ラベルも薄く表示
+        if (getPxPerSec() >= 380 && gridStepMs === 100) {
+          ctx.fillStyle = dark ? 'rgba(203, 213, 225, 0.58)' : 'rgba(71, 85, 105, 0.62)';
+          ctx.font = '9px sans-serif';
+          ctx.fillText(`${(tMs / 1000).toFixed(1)}`, LEFT_MARGIN - 6, y);
+        }
+      }
+    }
+
+    // 4. ホバー位置ゴースト表示
+    if (hoverInfo && !isPreviewing) {
+      const r = laneRects[hoverInfo.lane];
+      const hy = timeToY(hoverInfo.snappedMs);
+      if (hy >= HEADER_HEIGHT && hy <= canvas.height) {
+        const baseR = Math.max(9, Math.min(15, r.w * 0.33));
+        const mode = enemyTypeSelect.value;
+
+        ctx.save();
+        ctx.strokeStyle = currentTheme === 'cyber' ? '#22d3ee' : (currentTheme === 'clean' ? '#0f766e' : (dark ? '#38bdf8' : '#0284c7'));
+        ctx.fillStyle = dark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(2, 132, 199, 0.12)';
+        ctx.fillRect(r.x, hy - 2, r.w, 4);
+        ctx.restore();
+
+        if (mode !== 'delete') {
+          drawNoteGlyph(
+            r.cx, hy, baseR,
+            hoverInfo.lane,
+            mode === 'normal2' ? 2 : 1,
+            mode === 'dummy',
+            0.48
+          );
+        }
+
+        // 秒数・レーン名ツールチップ
+        const tipText = `${(hoverInfo.snappedMs / 1000).toFixed(2)}s / ${LANES[hoverInfo.lane].posName}`;
+        ctx.save();
+        ctx.font = '800 11px sans-serif';
+        const tw = ctx.measureText(tipText).width + 12;
+        const tx = Math.min(canvas.width - tw - 4, Math.max(LEFT_MARGIN + 4, r.cx - tw / 2));
+        const ty = Math.max(HEADER_HEIGHT + 4, hy - baseR - 24);
+        ctx.fillStyle = dark ? 'rgba(15, 23, 42, 0.92)' : 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tw, 18, 5);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tipText, tx + tw / 2, ty + 9);
+        ctx.restore();
+      }
+    }
+
+    // 5. ノーツ描画
+    for (const n of notes) {
+      const y = timeToY(n.spawnTime);
+      if (y < HEADER_HEIGHT - 22 || y > canvas.height + 22) continue;
+
+      const enabled = isLaneEnabled(n.lane);
+      const r = laneRects[n.lane];
+      const baseR = Math.max(9, Math.min(15, r.w * 0.33));
+      const isDummy = n.type === 'dummy';
+
+      // ダミーの警告帯内に置かれている通常敵に注意リング
+      const inDummyZone = !isDummy && dummyZones.some(
+        z => z.lane === n.lane && n.spawnTime >= z.startMs && n.spawnTime <= z.endMs
+      );
+      if (inDummyZone && enabled) {
+        ctx.save();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([4, 2]);
+        ctx.beginPath();
+        ctx.arc(r.cx, y, baseR + 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      }
+
+      drawNoteGlyph(r.cx, y, baseR, n.lane, n.hp, isDummy, enabled ? 1 : 0.24);
+    }
+
+    // 6. 試聴再生ライン
     if (isPreviewing) {
       const py = timeToY(previewCurrentMs);
       ctx.strokeStyle = '#dc2626';
@@ -996,49 +1697,48 @@
       ctx.stroke();
     }
 
-    ctx.fillStyle = isDarkMode ? '#0f172a' : '#ffffff';
+    // 7. 固定ヘッダー（ポップン風ボタンラベル）
+    ctx.fillStyle = currentTheme === 'cyber' ? '#081024' : (dark ? '#0f172a' : '#f8fafc');
     ctx.fillRect(0, 0, canvas.width, HEADER_HEIGHT);
-    ctx.strokeStyle = isDarkMode ? '#475569' : '#64748b';
+    ctx.strokeStyle = currentTheme === 'cyber' ? '#06b6d4' : (dark ? '#475569' : '#64748b');
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, HEADER_HEIGHT);
     ctx.lineTo(canvas.width, HEADER_HEIGHT);
     ctx.stroke();
 
-    ctx.fillStyle = isDarkMode ? '#cbd5e1' : '#334155';
+    ctx.fillStyle = dark ? '#cbd5e1' : '#334155';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('時間', LEFT_MARGIN / 2, HEADER_HEIGHT / 2);
 
     for (let i = 0; i < 9; i++) {
-      const x = LEFT_MARGIN + i * laneWidth;
-      const pad = Math.min(6, laneWidth * 0.1);
+      const r = laneRects[i];
+      const pad = Math.min(5, r.w * 0.08);
       const enabled = isLaneEnabled(i);
+      const btnY = (laneLayout === 'popn' && !r.isLower) ? 4 : (laneLayout === 'popn' ? 8 : 6);
+      const btnH = HEADER_HEIGHT - 12;
 
       ctx.save();
-      if (!enabled) ctx.globalAlpha = 0.35;
-      ctx.fillStyle = LANES[i].color;
+      if (!enabled) ctx.globalAlpha = 0.34;
+      ctx.fillStyle = dark ? LANES[i].darkColor : LANES[i].color;
       ctx.strokeStyle = LANES[i].stroke;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(x + pad, 5, laneWidth - pad * 2, HEADER_HEIGHT - 10, 5);
+      ctx.roundRect(r.x + pad, btnY, Math.max(8, r.w - pad * 2), btnH, 6);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#0f172a';
-      ctx.font = `900 ${canvas.width < 600 ? 10 : 12}px sans-serif`;
-      ctx.fillText(
-        !enabled ? '休止' : (canvas.width < 520 ? LANES[i].posName.slice(-1) : LANES[i].posName),
-        x + laneWidth / 2,
-        HEADER_HEIGHT / 2
-      );
+      ctx.font = `900 ${canvas.width < 640 ? 9 : 11}px sans-serif`;
+      const label = !enabled ? '休止' : (r.w < 54 ? LANES[i].posName.slice(-1) : LANES[i].posName);
+      ctx.fillText(label, r.cx, btnY + btnH / 2);
       ctx.restore();
     }
   }
 
-  applyTheme(isDarkMode);
-  updateModeBtnUI();
+  updateUndoRedoUI();
   updateNoteCount();
   resizeCanvas();
 </script>

@@ -175,7 +175,7 @@
 
   .kpi-row {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
     gap: 8px;
     height: calc(100% - 22px);
   }
@@ -406,6 +406,12 @@
     return [];
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
   function renderReport(data) {
     if (!data) {
       reportBody.innerHTML = `
@@ -416,7 +422,7 @@
       return;
     }
 
-    const is5Btn = data.modeLabel && data.modeLabel.includes('5ボタン');
+    const hasDummy = (data.dummyTotal || 0) > 0 || (data.dummyShotTotal || 0) > 0;
     const laneMap = new Map();
     (data.laneStats || []).forEach(ls => laneMap.set(ls.posName, ls));
 
@@ -449,17 +455,15 @@
     const leftAvgSec = leftReactCnt > 0 ? `${(leftReactSum / leftReactCnt).toFixed(2)}秒` : '--';
     const rightAvgSec = rightReactCnt > 0 ? `${(rightReactSum / rightReactCnt).toFixed(2)}秒` : '--';
 
-    // テーブル行生成
+    // 有効レーンのみテーブル行生成（全5ボタンモード自動対応）
     let rowsHtml = '';
     ALL_LANE_DEFS.forEach(def => {
       const st = laneMap.get(def.posName);
-      if (!st) {
-        if (is5Btn) return; // 5ボタンモード時は黄色・青色を非表示
-        return;
-      }
+      if (!st) return;
 
       const hitPct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : null;
-      const isWeak = (st.rank === 'C' || st.rank === 'D') || (st.total === 0 && st.misfires > 0);
+      const dummyNg = st.dummyShots || 0;
+      const isWeak = (st.rank === 'C' || st.rank === 'D') || (st.total === 0 && st.misfires > 0) || dummyNg > 0;
       const rankClass = st.rank === '-' ? 'rank-none' : `rank-${st.rank}`;
       const barColor = hitPct === null ? '#cbd5e1' : (hitPct === 100 ? '#10b981' : (hitPct >= 50 ? '#f59e0b' : '#ef4444'));
 
@@ -479,18 +483,33 @@
           </td>
           <td>${st.avgSec !== '' ? st.avgSec + ' 秒' : '--'}</td>
           <td style="color:${st.misfires > 0 ? '#dc2626' : 'inherit'};">${st.misfires} 回</td>
-          <td style="font-size:11px;">${st.noteText || ''}</td>
+          ${hasDummy ? `<td style="color:${dummyNg > 0 ? '#e11d48' : 'inherit'};">${dummyNg} 回</td>` : ''}
+          <td style="font-size:11px;">${escapeHtml(st.noteText || '')}</td>
         </tr>
       `;
     });
+
+    const maxComboCard = data.maxCombo !== undefined ? `
+      <div class="kpi-card">
+        <div class="kpi-label">最大コンボ</div>
+        <div class="kpi-val" style="color:#d97706;">${data.maxCombo}</div>
+        <div class="kpi-sub">連続撃破</div>
+      </div>` : '';
+
+    const dummyCard = hasDummy ? `
+      <div class="kpi-card">
+        <div class="kpi-label">ダミー誤射</div>
+        <div class="kpi-val" style="color:${(data.dummyShotTotal || 0) > 0 ? '#e11d48' : '#059669'};">${data.dummyShotTotal || 0}/${data.dummyTotal || 0}</div>
+        <div class="kpi-sub">抑制エラー</div>
+      </div>` : '';
 
     reportBody.innerHTML = `
       <div class="overview-grid">
         <div class="panel-box">
           <div class="panel-title">📋 実施条件・左右空間比較</div>
           <table class="cond-table">
-            <tr><th>実施日時</th><td>${data.timestamp}</td></tr>
-            <tr><th>使用モード</th><td>${data.modeLabel || '9ボタン'} ／ ステージ: ${data.stageName}（速度 ${data.enemySpeed}）</td></tr>
+            <tr><th>実施日時</th><td>${escapeHtml(data.timestamp)}</td></tr>
+            <tr><th>使用モード</th><td>${escapeHtml(data.modeLabel || '9ボタン')} ／ ステージ: ${escapeHtml(data.stageName)}（速度 ${data.enemySpeed}）</td></tr>
             <tr><th>左側空間 (L)</th><td>撃破率 ${leftRateStr} ／ 平均反応 ${leftAvgSec}</td></tr>
             <tr><th>右側空間 (R)</th><td>撃破率 ${rightRateStr} ／ 平均反応 ${rightAvgSec}</td></tr>
           </table>
@@ -509,6 +528,7 @@
               <div class="kpi-val">${data.rate}%</div>
               <div class="kpi-sub">正答達成率</div>
             </div>
+            ${maxComboCard}
             <div class="kpi-card">
               <div class="kpi-label">全体平均反応</div>
               <div class="kpi-val">${data.avgSecAll}s</div>
@@ -519,6 +539,7 @@
               <div class="kpi-val" style="color:${data.totalMisfires > 0 ? '#dc2626' : '#059669'};">${data.totalMisfires}</div>
               <div class="kpi-sub">衝動・誤反応</div>
             </div>
+            ${dummyCard}
           </div>
         </div>
       </div>
@@ -534,6 +555,7 @@
               <th>レーン別撃破率</th>
               <th>平均反応時間</th>
               <th>空打ち</th>
+              ${hasDummy ? '<th>ダミー誤射</th>' : ''}
               <th>評価コメント</th>
             </tr>
           </thead>

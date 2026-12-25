@@ -6,72 +6,134 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="9-Lane防衛">
-<meta name="theme-color" content="#0369a1">
+<meta name="theme-color" content="#0284c7">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230369a1'/%3E%3Crect x='14' y='74' width='18' height='36' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='74' width='18' height='36' rx='4' fill='%23facc15'/%3E%3Crect x='55' y='74' width='18' height='36' rx='4' fill='%23ef4444'/%3E%3Crect x='75' y='74' width='18' height='36' rx='4' fill='%2322c55e'/%3E%3Crect x='96' y='74' width='18' height='36' rx='4' fill='%230ea5e9'/%3E%3Ccircle cx='64' cy='38' r='16' fill='%23ef4444' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230284c7'/%3E%3Crect x='14' y='74' width='18' height='36' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='74' width='18' height='36' rx='4' fill='%23facc15'/%3E%3Crect x='55' y='74' width='18' height='36' rx='4' fill='%23ef4444'/%3E%3Crect x='75' y='74' width='18' height='36' rx='4' fill='%2322c55e'/%3E%3Crect x='96' y='74' width='18' height='36' rx='4' fill='%230ea5e9'/%3E%3Ccircle cx='64' cy='38' r='16' fill='%23ef4444' stroke='%23ffffff' stroke-width='4'/%3E%3C/svg%3E">
 <title>9-Lane Shooter Defender</title>
 <style>
-  :root {
-    --bg-body: #cbd5e1;
+  :root, body.theme-pop {
+    --bg-body: #d4e3f5;
     --text-main: #0f172a;
     --text-muted: #475569;
-    --topbar-bg: #ffffff;
-    --topbar-border: #94a3b8;
-    --pill-bg: #f1f5f9;
-    --pill-border: #94a3b8;
+    --topbar-bg: linear-gradient(180deg, #ffffff 0%, #f1f6fc 100%);
+    --topbar-border: #60a5fa;
+    --pill-bg: #e8f1fb;
+    --pill-border: #93c5fd;
     --pill-text: #1e293b;
-    --accent-color: #0369a1;
-    --btn-menu-bg: #e2e8f0;
+    --accent-color: #0284c7;
+    --btn-menu-bg: #e2ecf8;
     --btn-menu-text: #0f172a;
-    --btn-menu-border: #94a3b8;
-    --btn-menu-hover: #cbd5e1;
-    --drawer-bg: #ffffff;
-    --box-bg: #f1f5f9;
-    --box-border: #94a3b8;
+    --btn-menu-border: #93c5fd;
+    --btn-menu-hover: #cfe0f5;
+    --drawer-bg: #f8fbff;
+    --box-bg: #ebf3fc;
+    --box-border: #93c5fd;
     --card-bg: #ffffff;
-    --card-border: #94a3b8;
-    --canvas-bg: #f8fafc;
-    --canvas-border: #64748b;
-    --overlay-bg: rgba(248, 250, 252, 0.97);
+    --card-border: #93c5fd;
+    --canvas-bg: #dce6f2;
+    --canvas-border: #3b82f6;
+    --overlay-bg: rgba(241, 246, 252, 0.97);
     --summary-bg: #e0f2fe;
     --summary-border: #0284c7;
     --weak-bg: #ffe4e6;
     --weak-border: #e11d48;
-    --note-bg: #e2e8f0;
+    --note-bg: #e2ecf8;
     --note-text: #0f172a;
     --select-bg: #ffffff;
   }
 
-  body.dark-mode {
-    --bg-body: #050811;
-    --text-main: #ffffff;
+  body.theme-clean {
+    --bg-body: #cbd5e1;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --topbar-bg: #f8fafc;
+    --topbar-border: #64748b;
+    --pill-bg: #e2e8f0;
+    --pill-border: #64748b;
+    --pill-text: #0f172a;
+    --accent-color: #0f766e;
+    --btn-menu-bg: #e2e8f0;
+    --btn-menu-text: #0f172a;
+    --btn-menu-border: #64748b;
+    --btn-menu-hover: #cbd5e1;
+    --drawer-bg: #f8fafc;
+    --box-bg: #e2e8f0;
+    --box-border: #94a3b8;
+    --card-bg: #ffffff;
+    --card-border: #64748b;
+    --canvas-bg: #cfd8e3;
+    --canvas-border: #475569;
+    --overlay-bg: rgba(241, 245, 249, 0.97);
+    --summary-bg: #ccfbf1;
+    --summary-border: #0f766e;
+    --weak-bg: #ffe4e6;
+    --weak-border: #e11d48;
+    --note-bg: #cbd5e1;
+    --note-text: #0f172a;
+    --select-bg: #ffffff;
+  }
+
+  body.theme-dark {
+    --bg-body: #090f1d;
+    --text-main: #f8fafc;
     --text-muted: #cbd5e1;
-    --topbar-bg: #0f172a;
+    --topbar-bg: #111827;
     --topbar-border: #475569;
     --pill-bg: #1e293b;
     --pill-border: #475569;
     --pill-text: #f1f5f9;
     --accent-color: #38bdf8;
     --btn-menu-bg: #1e293b;
-    --btn-menu-text: #ffffff;
+    --btn-menu-text: #f8fafc;
     --btn-menu-border: #64748b;
     --btn-menu-hover: #334155;
-    --drawer-bg: #0f172a;
+    --drawer-bg: #111827;
     --box-bg: #1e293b;
     --box-border: #475569;
     --card-bg: #1e293b;
     --card-border: #475569;
-    --canvas-bg: #090d16;
+    --canvas-bg: #0b1220;
     --canvas-border: #475569;
-    --overlay-bg: rgba(9, 13, 22, 0.97);
+    --overlay-bg: rgba(11, 18, 32, 0.97);
     --summary-bg: #1e293b;
     --summary-border: #38bdf8;
     --weak-bg: rgba(225, 29, 72, 0.24);
     --weak-border: #fb7185;
     --note-bg: #334155;
-    --note-text: #ffffff;
+    --note-text: #f8fafc;
     --select-bg: #1e293b;
+  }
+
+  body.theme-cyber {
+    --bg-body: #040712;
+    --text-main: #e0f2fe;
+    --text-muted: #7dd3fc;
+    --topbar-bg: linear-gradient(180deg, #0b132b 0%, #070b1a 100%);
+    --topbar-border: #06b6d4;
+    --pill-bg: #0c1933;
+    --pill-border: #0891b2;
+    --pill-text: #e0f2fe;
+    --accent-color: #22d3ee;
+    --btn-menu-bg: #0f1c3a;
+    --btn-menu-text: #e0f2fe;
+    --btn-menu-border: #06b6d4;
+    --btn-menu-hover: #162952;
+    --drawer-bg: #091124;
+    --box-bg: #0c1933;
+    --box-border: #0891b2;
+    --card-bg: #0f1c3a;
+    --card-border: #0891b2;
+    --canvas-bg: #050814;
+    --canvas-border: #06b6d4;
+    --overlay-bg: rgba(5, 8, 20, 0.96);
+    --summary-bg: #0c1933;
+    --summary-border: #22d3ee;
+    --weak-bg: rgba(244, 63, 94, 0.24);
+    --weak-border: #fb7185;
+    --note-bg: #162952;
+    --note-text: #e0f2fe;
+    --select-bg: #0c1933;
   }
 
   * {
@@ -102,7 +164,7 @@
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 6px;
     border-bottom: 2px solid var(--topbar-border);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14); flex-shrink: 0; z-index: 20;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14); flex-shrink: 0; z-index: 20;
   }
   .bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
@@ -123,16 +185,21 @@
     border: 1.5px solid var(--btn-menu-border);
   }
   .btn-menu:hover { background: var(--btn-menu-hover); }
-  .btn-mode-5 {
-    background: #059669; color: #ffffff;
-  }
-  .btn-mode-9 {
-    background: #4f46e5; color: #ffffff;
-  }
   .btn-folder { background: #7c3aed; color: #ffffff; }
   .btn-folder.linked { background: #059669; color: #ffffff; }
   .btn-csv { background: #d97706; color: #ffffff; }
   .btn-link { background: #475569; color: #ffffff; text-decoration: none; }
+
+  .mode-select-pill {
+    background: var(--select-bg);
+    color: var(--text-main);
+    border: 2px solid var(--accent-color);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
 
   .stage-dropdown-wrapper {
     position: relative;
@@ -205,11 +272,11 @@
 
   .stat-pill {
     background: var(--pill-bg); border: 1.5px solid var(--pill-border);
-    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
     color: var(--pill-text);
     white-space: nowrap;
   }
-  .stat-val { color: var(--accent-color); font-size: 15px; font-weight: 900; }
+  .stat-val { color: var(--accent-color); font-size: 14px; font-weight: 900; }
   .stat-sub { color: var(--text-muted); font-size: 11px; font-weight: bold; }
 
   .settings-drawer {
@@ -218,11 +285,16 @@
     overflow-y: auto;
     background: var(--drawer-bg);
     border-bottom: 2px solid var(--accent-color); padding: 14px 18px;
-    display: none; flex-direction: column; gap: 14px; z-index: 25;
+    display: none; flex-direction: column; gap: 12px; z-index: 25;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
   }
   .settings-drawer.open { display: flex; }
-  .drawer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .drawer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .drawer-select {
+    background: var(--select-bg); color: var(--text-main);
+    border: 1.5px solid var(--accent-color); border-radius: 8px;
+    padding: 4px 8px; font-size: 12px; font-weight: 800;
+  }
 
   .keyconfig-box {
     background: var(--box-bg); border: 1.5px solid var(--box-border);
@@ -265,7 +337,7 @@
   canvas {
     width: 100%; height: 100%; display: block;
     background: var(--canvas-bg); border: 2px solid var(--canvas-border);
-    border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
     touch-action: none;
   }
 
@@ -277,7 +349,7 @@
   }
   #resultOverlay h2 { color: var(--accent-color); font-size: clamp(18px, 3vw, 26px); font-weight: 900; margin: 0 0 10px 0; text-align: center; }
   .summary-row {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px;
     font-size: 14px; font-weight: 800; margin-bottom: 12px;
     background: var(--summary-bg); padding: 10px 18px; border-radius: 12px;
     border: 2px solid var(--summary-border); color: var(--text-main);
@@ -288,10 +360,10 @@
     display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px;
     width: 100%; max-width: 1240px; margin-bottom: 12px;
   }
-  .lane-eval-grid.grid-5 {
-    grid-template-columns: repeat(5, 1fr);
-    max-width: 780px;
-  }
+  .lane-eval-grid.grid-5 { grid-template-columns: repeat(5, 1fr); max-width: 780px; }
+  .lane-eval-grid.grid-4 { grid-template-columns: repeat(4, 1fr); max-width: 640px; }
+  .lane-eval-grid.grid-3 { grid-template-columns: repeat(3, 1fr); max-width: 500px; }
+
   .lane-card {
     background: var(--card-bg); border: 2px solid var(--card-border);
     border-radius: 10px; padding: 8px 4px; text-align: center;
@@ -332,12 +404,11 @@
     .stat-pill { padding: 2px 7px; font-size: 11px; }
     .stat-val { font-size: 13px; }
     .keyconfig-grid { grid-template-columns: repeat(3, 1fr); }
-    .lane-eval-grid { grid-template-columns: repeat(3, 1fr); }
-    .lane-eval-grid.grid-5 { grid-template-columns: repeat(3, 1fr); }
+    .lane-eval-grid, .lane-eval-grid.grid-5, .lane-eval-grid.grid-4 { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
-<body>
+<body class="theme-pop">
 
   <div class="top-bar">
     <div class="bar-group">
@@ -352,7 +423,14 @@
         <div id="stageDropdownMenu" class="stage-dropdown-menu"></div>
       </div>
 
-      <button id="modeToggleBtn" class="btn btn-mode-9" title="9ボタンと5ボタン（白・緑・赤のみ）を切り替えます">🎛 9ボタン</button>
+      <select id="modeSelect" class="mode-select-pill" title="使用するボタンモードを選択">
+        <option value="9">🎛 9ボタン</option>
+        <option value="front5">🎛 手前5ボタン (白緑赤)</option>
+        <option value="mid5">🎛 真ん中5ボタン (緑青赤)</option>
+        <option value="lr4">🎛 左右4ボタン (白緑)</option>
+        <option value="3">🎛 3ボタン (白赤)</option>
+      </select>
+
       <button id="toggleMenuBtn" class="btn btn-menu">⚙ 設定</button>
     </div>
 
@@ -364,7 +442,13 @@
         撃破: <span id="hitCount" class="stat-val">0</span><span class="stat-sub">/<span id="totalCount">0</span></span>
       </div>
       <div class="stat-pill">
+        コンボ: <span id="comboCount" class="stat-val" style="color:#d97706;">0</span>
+      </div>
+      <div class="stat-pill">
         空打: <span id="misfireCount" class="stat-val" style="color:#dc2626;">0</span>
+      </div>
+      <div class="stat-pill" id="dummyShotPill" style="display:none;">
+        誤射: <span id="dummyShotCount" class="stat-val" style="color:#e11d48;">0</span>
       </div>
     </div>
   </div>
@@ -373,15 +457,43 @@
     <div class="drawer-row">
       <label style="font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
         敵速度: <strong id="speedVal" style="color:var(--accent-color); min-width: 32px;">180</strong>
-        <input type="range" id="speedSlider" min="50" max="700" step="25" value="180" style="width: 140px;">
+        <input type="range" id="speedSlider" min="50" max="700" step="25" value="180" style="width: 130px;">
+      </label>
+
+      <label style="font-size: 12px; font-weight: 800; display:flex; align-items:center; gap:5px;">
+        デザイン:
+        <select id="themeSelect" class="drawer-select">
+          <option value="pop">ポップ＆クリア</option>
+          <option value="clean">クリーン・リハビリ</option>
+          <option value="dark">シンプル・ダーク</option>
+          <option value="cyber">サイバー・ネオン</option>
+        </select>
+      </label>
+
+      <label style="font-size: 12px; font-weight: 800; display:flex; align-items:center; gap:5px;">
+        敵の見た目:
+        <select id="skinSelect" class="drawer-select">
+          <option value="char">キャラ風</option>
+          <option value="target">ターゲット風</option>
+        </select>
+      </label>
+
+      <label style="font-size: 12px; font-weight: 800; display:flex; align-items:center; gap:5px;">
+        レーン幅・位置:
+        <select id="layoutSelect" class="drawer-select">
+          <option value="popn">ポップン風 (上下段)</option>
+          <option value="even">均等</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="drawer-row">
+      <label style="font-size: 13px; font-weight: 800; cursor: pointer;">
+        <input type="checkbox" id="countdownToggle" checked> 開始カウントダウン (3・2・1)
       </label>
 
       <label style="font-size: 13px; font-weight: 800; cursor: pointer;">
         <input type="checkbox" id="bgmToggle" checked> BGM
-      </label>
-
-      <label style="font-size: 13px; font-weight: 800; cursor: pointer;">
-        <input type="checkbox" id="darkModeToggle"> 🌙 ダーク
       </label>
 
       <button id="linkFolderBtn" class="btn btn-folder">📁 「json譜面」フォルダ連携</button>
@@ -392,7 +504,7 @@
     <div class="keyconfig-box">
       <div class="keyconfig-header">
         <div>
-          <strong>🎮 キー・コントローラー設定（5ボタン時は白・緑・赤のみ有効）</strong>
+          <strong>🎮 キー・コントローラー設定（選択モードの有効ボタンのみ動作）</strong>
           <span id="kcHint" style="color:var(--text-muted); font-size:11px; margin-left:6px;">ボタン選択後にキーまたはコントローラー入力</span>
         </div>
         <button id="resetKeyBtn" class="btn btn-menu" style="padding: 3px 10px; font-size: 11px;">初期設定に戻す</button>
@@ -403,7 +515,7 @@
 
   <div class="stage-area" id="stageArea">
     <canvas id="gameCanvas"></canvas>
-    
+
     <div id="resultOverlay">
       <h2 id="resultTitle">🎉 防衛完了！トレーニング評価レポート</h2>
       <div class="summary-row">
@@ -411,8 +523,10 @@
           総合スコア: <span id="resScore" class="stat-val">0</span><span class="score-max"> / <span id="resMaxScore">0</span> 点</span>
         </div>
         <div>全体撃破率: <span id="resRate" class="stat-val">0</span> %</div>
+        <div>最大コンボ: <span id="resMaxCombo" class="stat-val" style="color:#d97706;">0</span></div>
         <div>全体平均反応: <span id="resReaction" class="stat-val">0</span> 秒</div>
-        <div>総空打ち回数: <span id="resMisfires" class="stat-val" style="color:#dc2626;">0</span> 回</div>
+        <div>総空打ち: <span id="resMisfires" class="stat-val" style="color:#dc2626;">0</span> 回</div>
+        <div id="resDummyWrap" style="display:none;">ダミー誤射: <span id="resDummyShots" class="stat-val" style="color:#e11d48;">0</span>/<span id="resDummyTotal">0</span> 回</div>
       </div>
 
       <div id="laneEvalGrid" class="lane-eval-grid"></div>
@@ -453,18 +567,25 @@
   const stopBtn = document.getElementById('stopBtn');
   const retryBtn = document.getElementById('retryBtn');
   const exportCsvBtn = document.getElementById('exportCsvBtn');
-  const modeToggleBtn = document.getElementById('modeToggleBtn');
+  const modeSelect = document.getElementById('modeSelect');
   const toggleMenuBtn = document.getElementById('toggleMenuBtn');
   const settingsDrawer = document.getElementById('settingsDrawer');
   const speedSlider = document.getElementById('speedSlider');
   const speedVal = document.getElementById('speedVal');
+  const themeSelect = document.getElementById('themeSelect');
+  const skinSelect = document.getElementById('skinSelect');
+  const layoutSelect = document.getElementById('layoutSelect');
+  const countdownToggle = document.getElementById('countdownToggle');
   const bgmToggle = document.getElementById('bgmToggle');
-  const darkModeToggle = document.getElementById('darkModeToggle');
+
   const scoreEl = document.getElementById('score');
   const maxScoreTopEl = document.getElementById('maxScoreTop');
   const hitCountEl = document.getElementById('hitCount');
   const totalCountEl = document.getElementById('totalCount');
+  const comboCountEl = document.getElementById('comboCount');
   const misfireCountEl = document.getElementById('misfireCount');
+  const dummyShotPill = document.getElementById('dummyShotPill');
+  const dummyShotCountEl = document.getElementById('dummyShotCount');
   const resultOverlay = document.getElementById('resultOverlay');
   const keyconfigGrid = document.getElementById('keyconfigGrid');
   const resetKeyBtn = document.getElementById('resetKeyBtn');
@@ -476,51 +597,191 @@
   const stageDropdownMenu = document.getElementById('stageDropdownMenu');
 
   // ==========================================
-  // 5ボタン / 9ボタン モード管理（0:左白, 2:左緑, 4:中央赤, 6:右緑, 8:右白）
+  // 共通設定キー（editor.html と完全同期）
   // ==========================================
   const MODE_STORAGE_KEY = 'rehab_9lane_button_mode_v1';
-  const FIVE_BUTTON_LANES = new Set([0, 2, 4, 6, 8]);
-  let buttonMode = localStorage.getItem(MODE_STORAGE_KEY) === '5' ? '5' : '9';
+  const THEME_STORAGE_KEY = 'rehab_9lane_theme_v1';
+  const LEGACY_DARK_KEY = 'rehab_9lane_darkmode_v1';
+  const SKIN_STORAGE_KEY = 'rehab_9lane_enemy_skin_v1';
+  const LAYOUT_STORAGE_KEY = 'rehab_9lane_lane_layout_v1';
+  const SPEED_STORAGE_KEY = 'rehab_9lane_enemy_speed_v1';
+  const COUNTDOWN_STORAGE_KEY = 'rehab_9lane_countdown_v1';
+  const DEFENSE_DIST_KEY = 'rehab_9lane_defense_dist_v1';
+  const LIBRARY_STORAGE_KEY = 'rehab_9lane_stage_library_v1';
+
+  const BUTTON_MODES = {
+    '9':      { label: '9ボタン',                gridClass: '',        lanes: new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]) },
+    'front5': { label: '手前5ボタン(白緑赤)',    gridClass: 'grid-5',  lanes: new Set([0, 2, 4, 6, 8]) },
+    'mid5':   { label: '真ん中5ボタン(緑青赤)',  gridClass: 'grid-5',  lanes: new Set([2, 3, 4, 5, 6]) },
+    'lr4':    { label: '左右4ボタン(白緑)',      gridClass: 'grid-4',  lanes: new Set([0, 2, 6, 8]) },
+    '3':      { label: '3ボタン(白赤)',          gridClass: 'grid-3',  lanes: new Set([0, 4, 8]) }
+  };
+
+  function normalizeButtonMode(raw) {
+    if (raw === '5') return 'front5';
+    return BUTTON_MODES[raw] ? raw : '9';
+  }
+
+  function loadInitialTheme() {
+    const t = localStorage.getItem(THEME_STORAGE_KEY);
+    if (t && ['pop', 'clean', 'dark', 'cyber'].includes(t)) return t;
+    if (localStorage.getItem(LEGACY_DARK_KEY) === 'true') return 'dark';
+    return 'pop';
+  }
+
+  let buttonMode = normalizeButtonMode(localStorage.getItem(MODE_STORAGE_KEY));
+  let currentTheme = loadInitialTheme();
+  let enemySkin = localStorage.getItem(SKIN_STORAGE_KEY) === 'target' ? 'target' : 'char';
+  let laneLayout = localStorage.getItem(LAYOUT_STORAGE_KEY) === 'even' ? 'even' : 'popn';
+  let countdownEnabled = localStorage.getItem(COUNTDOWN_STORAGE_KEY) !== 'false';
+  let enemySpeed = Math.max(50, Math.min(700, Number(localStorage.getItem(SPEED_STORAGE_KEY)) || 180));
+
+  function isDarkTheme() {
+    return currentTheme === 'dark' || currentTheme === 'cyber';
+  }
 
   function isLaneEnabled(laneIndex) {
-    if (buttonMode === '9') return true;
-    return FIVE_BUTTON_LANES.has(laneIndex);
+    return BUTTON_MODES[buttonMode].lanes.has(laneIndex);
   }
 
   function getActivePattern(rawPattern) {
-    if (buttonMode === '9') return rawPattern;
-    return rawPattern.filter(item => FIVE_BUTTON_LANES.has(item.lane));
+    return rawPattern.filter(item => isLaneEnabled(item.lane));
   }
 
-  function updateModeUI() {
-    if (buttonMode === '5') {
-      modeToggleBtn.textContent = '🎛 5ボタン(白緑赤)';
-      modeToggleBtn.classList.remove('btn-mode-9');
-      modeToggleBtn.classList.add('btn-mode-5');
-    } else {
-      modeToggleBtn.textContent = '🎛 9ボタン';
-      modeToggleBtn.classList.remove('btn-mode-5');
-      modeToggleBtn.classList.add('btn-mode-9');
+  function getTargetEnemies(pattern) {
+    return pattern.filter(item => item.type !== 'dummy');
+  }
+
+  function getDummyCount(pattern) {
+    return pattern.filter(item => item.type === 'dummy').length;
+  }
+
+  function calcMaxScore(pattern) {
+    return getTargetEnemies(pattern).reduce((sum, item) => sum + ((item.hp || 1) >= 2 ? 250 : 200), 0);
+  }
+
+  // ポップン風・非等幅レーン計算
+  const POPN_WEIGHTS = [1.2, 0.85, 1.2, 0.85, 1.2, 0.85, 1.2, 0.85, 1.2];
+  const LOWER_LANES = new Set([0, 2, 4, 6, 8]);
+
+  function getLaneRects(totalWidth) {
+    const weights = laneLayout === 'popn' ? POPN_WEIGHTS : [1, 1, 1, 1, 1, 1, 1, 1, 1];
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const rects = [];
+    let x = 0;
+    for (let i = 0; i < 9; i++) {
+      const w = (weights[i] / sum) * totalWidth;
+      rects.push({ x, w, cx: x + w / 2, isLower: LOWER_LANES.has(i) });
+      x += w;
     }
-    const activePat = getActivePattern(currentPattern);
-    selectedStageLabel.textContent = `📋 ${currentStageName} (${activePat.length}体)`;
-    maxScoreTopEl.textContent = calcMaxScore(activePat).toLocaleString();
-    totalCountEl.textContent = activePat.length;
-    renderKeyConfigUI();
-    renderStageDropdown();
+    return rects;
   }
 
-  modeToggleBtn.addEventListener('click', () => {
-    buttonMode = buttonMode === '9' ? '5' : '9';
+  function findLaneAtX(mx, rects) {
+    for (let i = 0; i < rects.length; i++) {
+      if (mx >= rects[i].x && mx < rects[i].x + rects[i].w) return i;
+    }
+    return Math.max(0, Math.min(8, rects.length - 1));
+  }
+
+  function applyTheme(theme) {
+    currentTheme = ['pop', 'clean', 'dark', 'cyber'].includes(theme) ? theme : 'pop';
+    themeSelect.value = currentTheme;
+    document.body.classList.remove('theme-pop', 'theme-clean', 'theme-dark', 'theme-cyber');
+    document.body.classList.add(`theme-${currentTheme}`);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function normalizeNote(item) {
+    const isDummy = item.type === 'dummy';
+    const note = {
+      spawnTime: Math.max(0, Math.round(Number(item.spawnTime) || 0)),
+      lane: Math.max(0, Math.min(8, Number(item.lane) || 0)),
+      hp: isDummy ? 1 : (Number(item.hp) === 2 ? 2 : 1)
+    };
+    if (isDummy) note.type = 'dummy';
+    return note;
+  }
+
+  // UI初期反映
+  modeSelect.value = buttonMode;
+  skinSelect.value = enemySkin;
+  layoutSelect.value = laneLayout;
+  countdownToggle.checked = countdownEnabled;
+  speedSlider.value = enemySpeed;
+  speedVal.textContent = enemySpeed;
+  applyTheme(currentTheme);
+
+  themeSelect.addEventListener('change', (e) => {
+    applyTheme(e.target.value);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+      localStorage.setItem(LEGACY_DARK_KEY, String(isDarkTheme()));
+    } catch {}
+  });
+
+  skinSelect.addEventListener('change', (e) => {
+    enemySkin = e.target.value === 'target' ? 'target' : 'char';
+    try { localStorage.setItem(SKIN_STORAGE_KEY, enemySkin); } catch {}
+  });
+
+  layoutSelect.addEventListener('change', (e) => {
+    laneLayout = e.target.value === 'even' ? 'even' : 'popn';
+    try { localStorage.setItem(LAYOUT_STORAGE_KEY, laneLayout); } catch {}
+    resizeCanvas();
+  });
+
+  countdownToggle.addEventListener('change', (e) => {
+    countdownEnabled = e.target.checked;
+    try { localStorage.setItem(COUNTDOWN_STORAGE_KEY, String(countdownEnabled)); } catch {}
+  });
+
+  speedSlider.addEventListener('input', (e) => {
+    enemySpeed = Math.max(50, Math.min(700, Number(e.target.value) || 180));
+    speedVal.textContent = enemySpeed;
+    try { localStorage.setItem(SPEED_STORAGE_KEY, String(enemySpeed)); } catch {}
+  });
+
+  modeSelect.addEventListener('change', (e) => {
+    buttonMode = normalizeButtonMode(e.target.value);
     try { localStorage.setItem(MODE_STORAGE_KEY, buttonMode); } catch {}
-    if (isPlaying) stopGame(false);
+    if (isPlaying || isCountingDown) stopGame(false);
     resultOverlay.style.display = 'none';
     updateModeUI();
-    modeToggleBtn.blur();
+    modeSelect.blur();
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_STORAGE_KEY) applyTheme(e.newValue);
+    if (e.key === LIBRARY_STORAGE_KEY) renderStageDropdown();
+    if (e.key === MODE_STORAGE_KEY) {
+      buttonMode = normalizeButtonMode(e.newValue);
+      modeSelect.value = buttonMode;
+      updateModeUI();
+    }
+    if (e.key === SKIN_STORAGE_KEY) {
+      enemySkin = e.newValue === 'target' ? 'target' : 'char';
+      skinSelect.value = enemySkin;
+    }
+    if (e.key === LAYOUT_STORAGE_KEY) {
+      laneLayout = e.newValue === 'even' ? 'even' : 'popn';
+      layoutSelect.value = laneLayout;
+      resizeCanvas();
+    }
+    if (e.key === SPEED_STORAGE_KEY) {
+      enemySpeed = Math.max(50, Math.min(700, Number(e.newValue) || 180));
+      speedSlider.value = enemySpeed;
+      speedVal.textContent = enemySpeed;
+    }
   });
 
   // ==========================================
-  // IndexedDB フォルダハンドル共有（PC Chrome/Edge用）
+  // IndexedDB フォルダハンドル共有
   // ==========================================
   const DB_NAME = 'rehab_9lane_fs_db';
   const STORE_NAME = 'handles';
@@ -580,11 +841,7 @@
           const text = await file.text();
           const parsed = JSON.parse(text);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            const cleanPattern = parsed.map(item => ({
-              spawnTime: Number(item.spawnTime) || 0,
-              lane: Math.max(0, Math.min(8, Number(item.lane) || 0)),
-              hp: Number(item.hp) === 2 ? 2 : 1
-            }));
+            const cleanPattern = parsed.map(normalizeNote);
             const titleFromName = name.replace(/\.json$/i, '').replace(/_\d+体_\d+秒$/, '');
             const maxSec = Math.ceil(Math.max(...cleanPattern.map(n => n.spawnTime)) / 1000);
             const itemObj = {
@@ -625,51 +882,23 @@
     } catch {}
   });
 
-  // ダークモード同期
-  const THEME_STORAGE_KEY = 'rehab_9lane_darkmode_v1';
-  let isDarkMode = localStorage.getItem(THEME_STORAGE_KEY) === 'true';
-  darkModeToggle.checked = isDarkMode;
-  if (isDarkMode) document.body.classList.add('dark-mode');
-
-  darkModeToggle.addEventListener('change', (e) => {
-    isDarkMode = e.target.checked;
-    document.body.classList.toggle('dark-mode', isDarkMode);
-    try { localStorage.setItem(THEME_STORAGE_KEY, String(isDarkMode)); } catch {}
-  });
-  window.addEventListener('storage', (e) => {
-    if (e.key === THEME_STORAGE_KEY) {
-      isDarkMode = e.newValue === 'true';
-      darkModeToggle.checked = isDarkMode;
-      document.body.classList.toggle('dark-mode', isDarkMode);
-    }
-    if (e.key === LIBRARY_STORAGE_KEY) {
-      renderStageDropdown();
-    }
-    if (e.key === MODE_STORAGE_KEY) {
-      buttonMode = e.newValue === '5' ? '5' : '9';
-      updateModeUI();
-    }
-  });
-
   // ==========================================
   // 共通譜面ライブラリ＆ドロップダウン制御
   // ==========================================
-  const LIBRARY_STORAGE_KEY = 'rehab_9lane_stage_library_v1';
-
   const DEFAULT_STAGE = {
     title: 'デフォルト',
     fileName: 'default',
     count: 10,
     durationSec: 12,
     pattern: [
-      { spawnTime: 500,  lane: 4, hp: 1 },
-      { spawnTime: 1800, lane: 3, hp: 1 },
-      { spawnTime: 3000, lane: 5, hp: 1 },
-      { spawnTime: 4200, lane: 2, hp: 2 },
-      { spawnTime: 6000, lane: 6, hp: 2 },
-      { spawnTime: 7800, lane: 1, hp: 1 },
-      { spawnTime: 8600, lane: 7, hp: 1 },
-      { spawnTime: 9400, lane: 0, hp: 1 },
+      { spawnTime: 500,   lane: 4, hp: 1 },
+      { spawnTime: 1800,  lane: 3, hp: 1 },
+      { spawnTime: 3000,  lane: 5, hp: 1 },
+      { spawnTime: 4200,  lane: 2, hp: 2 },
+      { spawnTime: 6000,  lane: 6, hp: 2 },
+      { spawnTime: 7800,  lane: 1, hp: 1 },
+      { spawnTime: 8600,  lane: 7, hp: 1 },
+      { spawnTime: 9400,  lane: 0, hp: 1 },
       { spawnTime: 10200, lane: 8, hp: 1 },
       { spawnTime: 11500, lane: 4, hp: 2 }
     ]
@@ -698,44 +927,56 @@
     try { localStorage.setItem(LIBRARY_STORAGE_KEY, JSON.stringify(lib)); } catch {}
   }
 
+  function updateModeUI() {
+    modeSelect.value = buttonMode;
+    const activePat = getActivePattern(currentPattern);
+    const targetCnt = getTargetEnemies(activePat).length;
+    const dummyCnt = getDummyCount(activePat);
+    selectedStageLabel.textContent = dummyCnt > 0
+      ? `📋 ${currentStageName} (${targetCnt}+ダミー${dummyCnt})`
+      : `📋 ${currentStageName} (${targetCnt}体)`;
+    maxScoreTopEl.textContent = calcMaxScore(activePat).toLocaleString();
+    totalCountEl.textContent = targetCnt;
+    dummyShotPill.style.display = dummyCnt > 0 ? 'inline-block' : 'none';
+    renderKeyConfigUI();
+    renderStageDropdown();
+  }
+
   function selectStage(stageObj) {
     currentStageName = stageObj.title;
     currentStageFileName = stageObj.fileName;
-    currentPattern = JSON.parse(JSON.stringify(stageObj.pattern));
-    const activePat = getActivePattern(currentPattern);
-    selectedStageLabel.textContent = `📋 ${stageObj.title} (${activePat.length}体)`;
-    maxScoreTopEl.textContent = calcMaxScore(activePat).toLocaleString();
-    totalCountEl.textContent = activePat.length;
-    if (isPlaying) stopGame(false);
+    currentPattern = stageObj.pattern.map(normalizeNote);
+    if (isPlaying || isCountingDown) stopGame(false);
     stageDropdownMenu.classList.remove('open');
-    renderStageDropdown();
+    updateModeUI();
   }
 
   async function renderStageDropdown() {
     let lib = [];
     if (dirHandle) {
       const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
-      if (perm === 'granted') {
-        lib = await syncLibraryFromFolder(dirHandle);
-      }
+      if (perm === 'granted') lib = await syncLibraryFromFolder(dirHandle);
     }
-    if (lib.length === 0) {
-      lib = loadLibrary();
-    }
+    if (lib.length === 0) lib = loadLibrary();
 
     const allStages = [DEFAULT_STAGE, ...lib];
     stageDropdownMenu.innerHTML = '';
 
     allStages.forEach((st) => {
-      const activeCount = getActivePattern(st.pattern).length;
+      const activePat = getActivePattern(st.pattern.map(normalizeNote));
+      const targetCnt = getTargetEnemies(activePat).length;
+      const dummyCnt = getDummyCount(activePat);
+      const badgeText = dummyCnt > 0
+        ? `敵${targetCnt}/ダ${dummyCnt}・${st.durationSec}秒`
+        : `${targetCnt}体 / ${st.durationSec}秒`;
       const item = document.createElement('div');
       item.className = `dropdown-item ${st.fileName === currentStageFileName ? 'active' : ''}`;
       item.innerHTML = `
         <div style="min-width:0;">
-          <div style="font-weight:800; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.title}</div>
-          <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.fileName === 'default' ? '標準内蔵ステージ' : st.fileName}</div>
+          <div style="font-weight:800; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(st.title)}</div>
+          <div style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${st.fileName === 'default' ? '標準内蔵ステージ' : escapeHtml(st.fileName)}</div>
         </div>
-        <span class="dropdown-badge">${activeCount}体 / ${st.durationSec}秒</span>
+        <span class="dropdown-badge">${badgeText}</span>
       `;
       item.addEventListener('click', () => selectStage(st));
       stageDropdownMenu.appendChild(item);
@@ -749,9 +990,7 @@
   });
 
   document.addEventListener('click', (e) => {
-    if (!stageDropdownWrapper.contains(e.target)) {
-      stageDropdownMenu.classList.remove('open');
-    }
+    if (!stageDropdownWrapper.contains(e.target)) stageDropdownMenu.classList.remove('open');
   });
 
   (async () => {
@@ -761,25 +1000,26 @@
       dirHandle = saved;
       const perm = await dirHandle.queryPermission({ mode: 'readwrite' });
       updateFolderBtnUI(dirHandle, perm === 'granted');
-      if (perm === 'granted') {
-        await renderStageDropdown();
-      }
+      if (perm === 'granted') await renderStageDropdown();
     }
   })();
 
-  // くっきり・高コントラストなビビッドカラー定義
+  // レーン配色（ライト背景でも白が映える高コントラスト設計）
   const LANES = [
-    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '左白' },
-    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '左黄' },
-    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '左緑' },
-    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '左青' },
-    { color: '#ef4444', stroke: '#7f1d1d', laneTint: 'rgba(239, 68, 68, 0.16)',   posName: '中央赤' },
-    { color: '#0ea5e9', stroke: '#0c4a6e', laneTint: 'rgba(14, 165, 233, 0.16)',  posName: '右青' },
-    { color: '#22c55e', stroke: '#14532d', laneTint: 'rgba(34, 197, 94, 0.16)',   posName: '右緑' },
-    { color: '#facc15', stroke: '#854d0e', laneTint: 'rgba(250, 204, 21, 0.16)',  posName: '右黄' },
-    { color: '#ffffff', stroke: '#334155', laneTint: 'rgba(148, 163, 184, 0.14)', posName: '右白' }
+    { color: '#ffffff', glow: '#e2e8f0', stroke: '#334155', darkColor: '#f8fafc', laneTintPop: 'rgba(255,255,255,0.44)', laneTintClean: 'rgba(255,255,255,0.34)', laneTintDark: 'rgba(241,245,249,0.08)', beamColor: 'rgba(255,255,255,0.38)', posName: '左白' },
+    { color: '#facc15', glow: '#fef08a', stroke: '#854d0e', darkColor: '#fde047', laneTintPop: 'rgba(250,204,21,0.22)',  laneTintClean: 'rgba(250,204,21,0.14)',  laneTintDark: 'rgba(250,204,21,0.08)',  beamColor: 'rgba(250,204,21,0.34)',  posName: '左黄' },
+    { color: '#22c55e', glow: '#86efac', stroke: '#14532d', darkColor: '#4ade80', laneTintPop: 'rgba(34,197,94,0.20)',   laneTintClean: 'rgba(34,197,94,0.13)',   laneTintDark: 'rgba(34,197,94,0.08)',   beamColor: 'rgba(34,197,94,0.32)',   posName: '左緑' },
+    { color: '#0ea5e9', glow: '#7dd3fc', stroke: '#0c4a6e', darkColor: '#38bdf8', laneTintPop: 'rgba(14,165,233,0.20)',  laneTintClean: 'rgba(14,165,233,0.13)',  laneTintDark: 'rgba(56,189,248,0.09)',  beamColor: 'rgba(14,165,233,0.34)',  posName: '左青' },
+    { color: '#ef4444', glow: '#fca5a5', stroke: '#7f1d1d', darkColor: '#f87171', laneTintPop: 'rgba(239,68,68,0.23)',   laneTintClean: 'rgba(239,68,68,0.16)',   laneTintDark: 'rgba(248,113,113,0.11)', beamColor: 'rgba(239,68,68,0.36)',   posName: '中央赤' },
+    { color: '#0ea5e9', glow: '#7dd3fc', stroke: '#0c4a6e', darkColor: '#38bdf8', laneTintPop: 'rgba(14,165,233,0.20)',  laneTintClean: 'rgba(14,165,233,0.13)',  laneTintDark: 'rgba(56,189,248,0.09)',  beamColor: 'rgba(14,165,233,0.34)',  posName: '右青' },
+    { color: '#22c55e', glow: '#86efac', stroke: '#14532d', darkColor: '#4ade80', laneTintPop: 'rgba(34,197,94,0.20)',   laneTintClean: 'rgba(34,197,94,0.13)',   laneTintDark: 'rgba(34,197,94,0.08)',   beamColor: 'rgba(34,197,94,0.32)',   posName: '右緑' },
+    { color: '#facc15', glow: '#fef08a', stroke: '#854d0e', darkColor: '#fde047', laneTintPop: 'rgba(250,204,21,0.22)',  laneTintClean: 'rgba(250,204,21,0.14)',  laneTintDark: 'rgba(250,204,21,0.08)',  beamColor: 'rgba(250,204,21,0.34)',  posName: '右黄' },
+    { color: '#ffffff', glow: '#e2e8f0', stroke: '#334155', darkColor: '#f8fafc', laneTintPop: 'rgba(255,255,255,0.44)', laneTintClean: 'rgba(255,255,255,0.34)', laneTintDark: 'rgba(241,245,249,0.08)', beamColor: 'rgba(255,255,255,0.38)', posName: '右白' }
   ];
 
+  // ==========================================
+  // キー・コントローラー設定
+  // ==========================================
   const DEFAULT_BINDINGS = [
     { type: 'key', code: 'KeyZ', label: 'KeyZ' },
     { type: 'key', code: 'KeyS', label: 'KeyS' },
@@ -825,7 +1065,7 @@
 
       item.innerHTML = `
         <div class="kc-label" style="background:${lane.color}; border-color:${lane.stroke}">${lane.posName}</div>
-        <button type="button" class="${btnClass}" data-lane="${idx}" title="${bind.label}">${btnText}</button>
+        <button type="button" class="${btnClass}" data-lane="${idx}" title="${escapeHtml(bind.label)}">${escapeHtml(btnText)}</button>
       `;
       keyconfigGrid.appendChild(item);
     });
@@ -858,31 +1098,55 @@
     toggleMenuBtn.blur();
   });
 
-  let LANE_WIDTH = 140;
+  // ==========================================
+  // キャンバス寸法・ゲーム状態
+  // ==========================================
   let CANNON_Y = 600;
   let DEFENSE_LINE_Y = 560;
+  let BTN_HEIGHT = 44;
+  let UPPER_SHIFT = 16;
   const BULLET_SPEED = 1300;
+  const PROGRESS_BAR_H = 8;
 
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     canvas.width = Math.max(300, Math.floor(rect.width));
     canvas.height = Math.max(240, Math.floor(rect.height));
-    LANE_WIDTH = canvas.width / 9;
-    const buttonHeight = canvas.width < 768 ? 56 : 48;
-    CANNON_Y = canvas.height - (buttonHeight + 16);
-    DEFENSE_LINE_Y = CANNON_Y - 28;
+    BTN_HEIGHT = canvas.width < 768 ? 50 : 44;
+    UPPER_SHIFT = laneLayout === 'popn' ? (canvas.width < 768 ? 16 : 20) : 0;
+    CANNON_Y = canvas.height - (BTN_HEIGHT + 16 + UPPER_SHIFT);
+    DEFENSE_LINE_Y = CANNON_Y - 30;
+    // エディタのダミー警告帯に実測距離を共有
+    try { localStorage.setItem(DEFENSE_DIST_KEY, String(Math.round(DEFENSE_LINE_Y + 45))); } catch {}
   }
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  let enemySpeed = Number(speedSlider.value);
   let score = 0;
   let maxPossibleScore = 0;
+  let targetTotalCount = 0;
   let defeatedEnemies = 0;
+  let resolvedEntities = 0;
+  let dummyTotalCount = 0;
+  let dummyShotCount = 0;
+  let dummyAvoidedCount = 0;
   let totalMisfires = 0;
   let laneMisfires = new Array(9).fill(0);
+  let laneDummyShots = new Array(9).fill(0);
+  let combo = 0;
+  let maxCombo = 0;
+  let comboPopScale = 1;
   let reactionTimes = [];
+
   let isPlaying = false;
+  let isCountingDown = false;
+  let countdownStartTime = 0;
+  let lastCountdownNum = 4;
+  let goBannerTimer = 0;
+  let defenseFlashAlpha = 0;
+  let laneFlashAlpha = new Array(9).fill(0);
+  let laneDangerFlash = new Array(9).fill(0);
+
   let startTime = 0;
   let lastFrameTime = 0;
   let latestReportData = null;
@@ -890,17 +1154,17 @@
   let enemies = [];
   let bullets = [];
   let effects = [];
+  let particles = [];
   let judgePopups = [];
   let keyPressed = new Array(9).fill(false);
   let touchPressed = new Array(9).fill(false);
   let cannonRecoil = new Array(9).fill(0);
 
-  function calcMaxScore(pattern) {
-    return pattern.reduce((sum, item) => sum + ((item.hp || 1) >= 2 ? 250 : 200), 0);
-  }
-
   updateModeUI();
 
+  // ==========================================
+  // Audio（SE・BGM・カウントダウン音）
+  // ==========================================
   let audioCtx = null;
   let bgmTimer = null;
   let bgmStep = 0;
@@ -925,58 +1189,79 @@
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
 
-    if (type === 'shoot') {
+    if (type === 'countdown') {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.start(now); osc.stop(now + 0.15);
+    } else if (type === 'go') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(783.99, now);
+      osc.frequency.setValueAtTime(1046.5, now + 0.08);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now); osc.stop(now + 0.26);
+    } else if (type === 'shoot') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(920, now);
       osc.frequency.exponentialRampToValueAtTime(320, now + 0.07);
       gain.gain.setValueAtTime(0.07, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-      osc.start(now);
-      osc.stop(now + 0.07);
+      osc.start(now); osc.stop(now + 0.07);
     } else if (type === 'misfire') {
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      osc.connect(gain); gain.connect(audioCtx.destination);
       osc.type = 'sine';
       osc.frequency.setValueAtTime(160, now);
       osc.frequency.exponentialRampToValueAtTime(110, now + 0.1);
       gain.gain.setValueAtTime(0.12, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      osc.start(now);
-      osc.stop(now + 0.11);
+      osc.start(now); osc.stop(now + 0.11);
+    } else if (type === 'dummy_ng') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(185, now);
+      osc.frequency.linearRampToValueAtTime(115, now + 0.24);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now); osc.stop(now + 0.27);
     } else if (type === 'knockback') {
       playVoiceOrSE('knockback', () => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        osc.connect(gain); gain.connect(audioCtx.destination);
         osc.type = 'square';
         osc.frequency.setValueAtTime(280, now);
         osc.frequency.exponentialRampToValueAtTime(480, now + 0.11);
-        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.setValueAtTime(0.14, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        osc.start(now);
-        osc.stop(now + 0.12);
+        osc.start(now); osc.stop(now + 0.12);
       });
     } else if (type === 'cool' || type === 'great' || type === 'good') {
       playVoiceOrSE(type, () => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        osc.connect(gain); gain.connect(audioCtx.destination);
         osc.type = 'triangle';
         const baseFreq = type === 'cool' ? 659.25 : (type === 'great' ? 587.33 : 523.25);
         osc.frequency.setValueAtTime(baseFreq, now);
         osc.frequency.exponentialRampToValueAtTime(baseFreq * 2, now + 0.14);
-        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-        osc.start(now);
-        osc.stop(now + 0.15);
+        osc.start(now); osc.stop(now + 0.15);
       });
     }
   }
@@ -993,12 +1278,10 @@
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(notes[bgmStep % notes.length], now);
-      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.setValueAtTime(0.045, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.24);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.24);
       bgmStep++;
     }, 460);
   }
@@ -1012,15 +1295,23 @@
     else stopBGM();
   });
 
-  speedSlider.addEventListener('input', (e) => {
-    enemySpeed = Number(e.target.value);
-    speedVal.textContent = enemySpeed;
-  });
+  // ==========================================
+  // スタート・ストップ・カウントダウン
+  // ==========================================
+  function beginActivePlay(now) {
+    isCountingDown = false;
+    isPlaying = true;
+    startTime = now;
+    lastFrameTime = now;
+    goBannerTimer = 0.55;
+    playSE('go');
+    startBGM();
+  }
 
   function startGame() {
-    const activePattern = getActivePattern(currentPattern);
+    const activePattern = getActivePattern(currentPattern).map(normalizeNote);
     if (activePattern.length === 0) {
-      alert('現在のモード（白・緑・赤のみ）で出現する敵が0体です。9ボタンモードに切り替えるか、白・緑・赤レーンに敵を配置してください。');
+      alert(`現在のモード（${BUTTON_MODES[buttonMode].label}）で出現する敵が0体です。別のボタンモードに切り替えるか、有効レーンに敵を配置してください。`);
       return;
     }
 
@@ -1030,22 +1321,35 @@
     settingsDrawer.classList.remove('open');
     stageDropdownMenu.classList.remove('open');
     resultOverlay.style.display = 'none';
-    
+
     score = 0;
     maxPossibleScore = calcMaxScore(activePattern);
+    targetTotalCount = getTargetEnemies(activePattern).length;
+    dummyTotalCount = getDummyCount(activePattern);
     defeatedEnemies = 0;
+    resolvedEntities = 0;
+    dummyShotCount = 0;
+    dummyAvoidedCount = 0;
     totalMisfires = 0;
     laneMisfires = new Array(9).fill(0);
+    laneDummyShots = new Array(9).fill(0);
+    combo = 0;
+    maxCombo = 0;
+    comboPopScale = 1;
     reactionTimes = [];
     bullets = [];
     effects = [];
+    particles = [];
     judgePopups = [];
+    defenseFlashAlpha = 0;
+    laneDangerFlash = new Array(9).fill(0);
 
     enemies = activePattern.map(item => ({
       spawnTime: item.spawnTime,
       lane: item.lane,
-      maxHp: item.hp || 1,
-      hp: item.hp || 1,
+      type: item.type === 'dummy' ? 'dummy' : 'normal',
+      maxHp: item.type === 'dummy' ? 1 : (item.hp || 1),
+      hp: item.type === 'dummy' ? 1 : (item.hp || 1),
       y: -35,
       spawned: false,
       active: true,
@@ -1055,17 +1359,26 @@
     }));
 
     updateUI();
-    startTime = performance.now();
-    lastFrameTime = startTime;
-    isPlaying = true;
     startBtn.disabled = true;
     stopBtn.disabled = false;
     startBtn.blur();
-    startBGM();
+
+    const now = performance.now();
+    lastFrameTime = now;
+    if (countdownEnabled) {
+      isCountingDown = true;
+      isPlaying = false;
+      countdownStartTime = now;
+      lastCountdownNum = 4;
+    } else {
+      beginActivePlay(now);
+    }
   }
 
   function stopGame(showResult) {
     isPlaying = false;
+    isCountingDown = false;
+    goBannerTimer = 0;
     stopBGM();
     startBtn.disabled = false;
     stopBtn.disabled = true;
@@ -1076,44 +1389,73 @@
     }
   }
 
+  function spawnBurstParticles(x, y, color, count) {
+    if (currentTheme === 'clean') count = Math.min(4, count); // リハビリテーマは控えめに
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = 80 + Math.random() * (currentTheme === 'cyber' ? 220 : 160);
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        size: 3 + Math.random() * 4,
+        color,
+        life: 0.42 + Math.random() * 0.2,
+        maxLife: 0.62,
+        star: currentTheme === 'pop' && i % 2 === 0
+      });
+    }
+  }
+
   function renderResultReport() {
-    const rate = enemies.length > 0 ? Math.round((defeatedEnemies / enemies.length) * 100) : 0;
+    const targetList = enemies.filter(e => e.type !== 'dummy');
+    const rate = targetList.length > 0 ? Math.round((defeatedEnemies / targetList.length) * 100) : 0;
     const avgMsAll = reactionTimes.length > 0
       ? reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length
       : 0;
 
-    document.getElementById('resultTitle').textContent = buttonMode === '5'
-      ? '🎉 防衛完了！評価レポート（5ボタン：白・緑・赤モード）'
-      : '🎉 防衛完了！トレーニング評価レポート';
-
+    const modeInfo = BUTTON_MODES[buttonMode];
+    document.getElementById('resultTitle').textContent = `🎉 防衛完了！評価レポート（${modeInfo.label}）`;
     document.getElementById('resScore').textContent = score.toLocaleString();
     document.getElementById('resMaxScore').textContent = maxPossibleScore.toLocaleString();
     document.getElementById('resRate').textContent = rate;
+    document.getElementById('resMaxCombo').textContent = maxCombo;
     document.getElementById('resReaction').textContent = (avgMsAll / 1000).toFixed(2);
     document.getElementById('resMisfires').textContent = totalMisfires;
+
+    const resDummyWrap = document.getElementById('resDummyWrap');
+    if (dummyTotalCount > 0) {
+      resDummyWrap.style.display = 'block';
+      document.getElementById('resDummyShots').textContent = dummyShotCount;
+      document.getElementById('resDummyTotal').textContent = dummyTotalCount;
+    } else {
+      resDummyWrap.style.display = 'none';
+    }
 
     const travelTimeMs = (DEFENSE_LINE_Y / enemySpeed) * 1000;
     const gridEl = document.getElementById('laneEvalGrid');
     gridEl.innerHTML = '';
-    gridEl.className = buttonMode === '5' ? 'lane-eval-grid grid-5' : 'lane-eval-grid';
+    gridEl.className = `lane-eval-grid ${modeInfo.gridClass}`.trim();
 
     const weakLanes = [];
     const slowLanes = [];
     const misfireLanes = [];
+    const dummyNgLanes = [];
     const laneStats = [];
 
     LANES.forEach((laneInfo, idx) => {
       if (!isLaneEnabled(idx)) return;
 
-      const laneEnemies = enemies.filter(e => e.lane === idx);
-      const total = laneEnemies.length;
-      const defeatedList = laneEnemies.filter(e => e.defeated);
+      const laneTargets = enemies.filter(e => e.lane === idx && e.type !== 'dummy');
+      const total = laneTargets.length;
+      const defeatedList = laneTargets.filter(e => e.defeated);
       const hits = defeatedList.length;
       const hitRate = total > 0 ? hits / total : null;
       const avgMs = hits > 0
         ? defeatedList.reduce((sum, e) => sum + e.reactionMs, 0) / hits
         : null;
       const misfires = laneMisfires[idx];
+      const dummyNg = laneDummyShots[idx];
 
       let rank = '-';
       let rankClass = 'rank-none';
@@ -1122,41 +1464,31 @@
 
       if (total > 0) {
         if (hitRate === 1.0) {
-          if (avgMs <= travelTimeMs * 0.48 && misfires === 0) {
-            rank = 'S';
-            rankClass = 'rank-S';
-            noteText = '非常に俊敏';
-          } else if (avgMs <= travelTimeMs * 0.72) {
-            rank = 'A';
-            rankClass = 'rank-A';
-            noteText = misfires > 0 ? '良好(空打あり)' : '良好・安定';
+          if (avgMs <= travelTimeMs * 0.48 && misfires === 0 && dummyNg === 0) {
+            rank = 'S'; rankClass = 'rank-S'; noteText = '非常に俊敏';
+          } else if (avgMs <= travelTimeMs * 0.72 && dummyNg === 0) {
+            rank = 'A'; rankClass = 'rank-A'; noteText = misfires > 0 ? '良好(空打あり)' : '良好・安定';
+          } else if (dummyNg > 0) {
+            rank = 'B'; rankClass = 'rank-B'; noteText = '誤射あり'; isWeak = true;
           } else {
-            rank = 'B';
-            rankClass = 'rank-B';
-            noteText = 'やや反応遅め';
+            rank = 'B'; rankClass = 'rank-B'; noteText = 'やや反応遅め';
             slowLanes.push({ laneInfo, avgMs });
           }
         } else if (hitRate >= 0.5) {
-          rank = 'C';
-          rankClass = 'rank-C';
-          noteText = '見逃しあり';
-          isWeak = true;
+          rank = 'C'; rankClass = 'rank-C'; noteText = '見逃しあり'; isWeak = true;
           weakLanes.push({ laneInfo, hits, total });
         } else {
-          rank = 'D';
-          rankClass = 'rank-C';
-          noteText = '反応が鈍い';
-          isWeak = true;
+          rank = 'D'; rankClass = 'rank-C'; noteText = '反応が鈍い'; isWeak = true;
           weakLanes.push({ laneInfo, hits, total });
         }
+      } else if (dummyNg > 0) {
+        noteText = 'ダミー誤射'; isWeak = true;
       } else if (misfires > 0) {
-        noteText = '空打ちのみ';
-        isWeak = true;
+        noteText = '空打ちのみ'; isWeak = true;
       }
 
-      if (misfires >= 2) {
-        misfireLanes.push({ laneInfo, misfires });
-      }
+      if (misfires >= 2) misfireLanes.push({ laneInfo, misfires });
+      if (dummyNg > 0) dummyNgLanes.push({ laneInfo, dummyNg });
 
       const avgSecStr = avgMs !== null ? `${(avgMs / 1000).toFixed(2)}秒` : '--';
 
@@ -1169,32 +1501,40 @@
           撃破: <strong>${hits}</strong> / ${total}<br>
           反応: <strong>${avgSecStr}</strong><br>
           空打: <strong style="color:${misfires > 0 ? '#dc2626' : 'inherit'}">${misfires}</strong> 回
+          ${dummyTotalCount > 0 ? `<br>誤射: <strong style="color:${dummyNg > 0 ? '#e11d48' : 'inherit'}">${dummyNg}</strong> 回` : ''}
         </div>
         <div class="lane-note">${noteText}</div>
       `;
       gridEl.appendChild(card);
 
       laneStats.push({
+        idx,
         posName: laneInfo.posName,
         rank,
         hits,
         total,
         avgSec: avgMs !== null ? (avgMs / 1000).toFixed(2) : '',
         misfires,
+        dummyShots: dummyNg,
         noteText
       });
     });
 
     latestReportData = {
       timestamp: new Date().toLocaleString('ja-JP'),
-      modeLabel: buttonMode === '5' ? '5ボタン(白緑赤)' : '9ボタン',
+      modeKey: buttonMode,
+      modeLabel: modeInfo.label,
       stageName: currentStageName,
       enemySpeed,
       score,
       maxPossibleScore,
       rate,
+      maxCombo,
       avgSecAll: (avgMsAll / 1000).toFixed(2),
       totalMisfires,
+      dummyTotal: dummyTotalCount,
+      dummyShotTotal: dummyShotCount,
+      dummyAvoided: dummyAvoidedCount,
       laneStats
     };
 
@@ -1207,7 +1547,11 @@
     }
     if (slowLanes.length > 0) {
       const names = slowLanes.map(s => `【${s.laneInfo.posName}】(平均${(s.avgMs/1000).toFixed(2)}秒)`).join('、');
-      messages.push(`⏱ <strong>反応がやや鈍い箇所:</strong> ${names} はすべて撃破できましたが、他のボタンよりワンテンポ反応が遅れています。`);
+      messages.push(`⏱ <strong>反応がやや鈍い箇所:</strong> ${names} はすべて撃破できましたが、やや反応が遅めです。`);
+    }
+    if (dummyNgLanes.length > 0) {
+      const names = dummyNgLanes.map(s => `【${s.laneInfo.posName}】(${s.dummyNg}回)`).join('、');
+      messages.push(`🚫 <strong>ダミー誤射があった箇所:</strong> ${names} で打ってはいけない対象を撃っています。マークを確認して押下を抑える練習に最適です。`);
     }
     if (misfireLanes.length > 0) {
       const names = misfireLanes.map(s => `【${s.laneInfo.posName}】(${s.misfires}回)`).join('、');
@@ -1220,7 +1564,6 @@
     analysisEl.innerHTML = messages.join('<br>');
     latestReportData.analysisHtml = analysisEl.innerHTML;
 
-    // 詳細レポート(report.html)用に最新データと履歴を保存
     try {
       localStorage.setItem('rehab_9lane_latest_report_v1', JSON.stringify(latestReportData));
       const histRaw = localStorage.getItem('rehab_9lane_report_history_v1');
@@ -1236,17 +1579,22 @@
     const d = latestReportData;
 
     const headers = [
-      '実施日時', 'ボタンモード', 'ステージ名', '敵速度', '獲得スコア', '最大理論スコア', '全体撃破率(%)', '全体平均反応(秒)', '総空打ち回数'
+      '実施日時', 'ボタンモード', 'ステージ名', '敵速度', '獲得スコア', '最大理論スコア',
+      '全体撃破率(%)', '最大コンボ', '全体平均反応(秒)', '総空打ち回数', 'ダミー出現数', 'ダミー誤射回数'
     ];
     d.laneStats.forEach(ls => {
-      headers.push(`${ls.posName}_評価`, `${ls.posName}_撃破数`, `${ls.posName}_出現数`, `${ls.posName}_平均反応(秒)`, `${ls.posName}_空打ち`);
+      headers.push(
+        `${ls.posName}_評価`, `${ls.posName}_撃破数`, `${ls.posName}_出現数`,
+        `${ls.posName}_平均反応(秒)`, `${ls.posName}_空打ち`, `${ls.posName}_ダミー誤射`
+      );
     });
 
     const row = [
-      `"${d.timestamp}"`, `"${d.modeLabel}"`, `"${d.stageName}"`, d.enemySpeed, d.score, d.maxPossibleScore, d.rate, d.avgSecAll, d.totalMisfires
+      `"${d.timestamp}"`, `"${d.modeLabel}"`, `"${d.stageName}"`, d.enemySpeed, d.score, d.maxPossibleScore,
+      d.rate, d.maxCombo || 0, d.avgSecAll, d.totalMisfires, d.dummyTotal || 0, d.dummyShotTotal || 0
     ];
     d.laneStats.forEach(ls => {
-      row.push(ls.rank, ls.hits, ls.total, ls.avgSec, ls.misfires);
+      row.push(ls.rank, ls.hits, ls.total, ls.avgSec, ls.misfires, ls.dummyShots || 0);
     });
 
     const csvContent = '\uFEFF' + headers.join(',') + '\n' + row.join(',');
@@ -1255,7 +1603,7 @@
     const a = document.createElement('a');
     a.href = url;
     const dateStr = new Date().toISOString().slice(0, 10);
-    a.download = `rehab_result_${buttonMode}btn_${dateStr}.csv`;
+    a.download = `rehab_result_${buttonMode}_${dateStr}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   });
@@ -1268,24 +1616,27 @@
     scoreEl.textContent = score.toLocaleString();
     maxScoreTopEl.textContent = maxPossibleScore.toLocaleString();
     hitCountEl.textContent = defeatedEnemies;
-    totalCountEl.textContent = enemies.length;
+    totalCountEl.textContent = targetTotalCount;
+    comboCountEl.textContent = combo;
     misfireCountEl.textContent = totalMisfires;
+    dummyShotCountEl.textContent = dummyShotCount;
   }
 
+  // ==========================================
+  // タッチ・マウス・キーボード・ゲームパッド入力
+  // ==========================================
   function getLaneFromClientX(clientX) {
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
-    const lane = Math.floor((x / rect.width) * 9);
-    return Math.max(0, Math.min(8, lane));
+    const laneRects = getLaneRects(rect.width);
+    return findLaneAtX(x, laneRects);
   }
 
   function updateActiveTouches(touchList) {
     const nextTouchPressed = new Array(9).fill(false);
     for (let i = 0; i < touchList.length; i++) {
       const lane = getLaneFromClientX(touchList[i].clientX);
-      if (isLaneEnabled(lane)) {
-        nextTouchPressed[lane] = true;
-      }
+      if (isLaneEnabled(lane)) nextTouchPressed[lane] = true;
     }
     touchPressed = nextTouchPressed;
   }
@@ -1295,9 +1646,7 @@
     initAudio();
     for (let i = 0; i < e.changedTouches.length; i++) {
       const lane = getLaneFromClientX(e.changedTouches[i].clientX);
-      if (isLaneEnabled(lane) && !touchPressed[lane]) {
-        fireBullet(lane);
-      }
+      if (isLaneEnabled(lane) && !touchPressed[lane]) fireBullet(lane);
     }
     updateActiveTouches(e.touches);
   }, { passive: false });
@@ -1341,11 +1690,7 @@
         renderKeyConfigUI();
         return;
       }
-      keyBindings[listeningLane] = {
-        type: 'key',
-        code: e.code,
-        label: e.code
-      };
+      keyBindings[listeningLane] = { type: 'key', code: e.code, label: e.code };
       saveBindings();
       const assignedName = LANES[listeningLane].posName;
       listeningLane = -1;
@@ -1368,9 +1713,7 @@
 
   window.addEventListener('keyup', (e) => {
     keyBindings.forEach((bind, laneIndex) => {
-      if (bind.type === 'key' && bind.code === e.code) {
-        keyPressed[laneIndex] = false;
-      }
+      if (bind.type === 'key' && bind.code === e.code) keyPressed[laneIndex] = false;
     });
   });
 
@@ -1389,12 +1732,7 @@
         if (isDown && !wasDown) {
           if (listeningLane !== -1) {
             const label = `Pad${gpIdx + 1}-Btn${btnIdx}`;
-            keyBindings[listeningLane] = {
-              type: 'pad',
-              gpIndex: gpIdx,
-              buttonIndex: btnIdx,
-              label
-            };
+            keyBindings[listeningLane] = { type: 'pad', gpIndex: gpIdx, buttonIndex: btnIdx, label };
             saveBindings();
             const assignedName = LANES[listeningLane].posName;
             listeningLane = -1;
@@ -1423,7 +1761,10 @@
 
   function fireBullet(laneIndex) {
     if (!isPlaying || !isLaneEnabled(laneIndex)) return;
+    const laneRects = getLaneRects(canvas.width);
+    const r = laneRects[laneIndex];
     cannonRecoil[laneIndex] = 9;
+    laneFlashAlpha[laneIndex] = currentTheme === 'clean' ? 0.35 : 0.72;
 
     const hasTargetOnLane = enemies.some(e => e.active && e.spawned && e.lane === laneIndex);
 
@@ -1433,126 +1774,460 @@
       updateUI();
       playSE('misfire');
       effects.push({
-        x: laneIndex * LANE_WIDTH + LANE_WIDTH / 2,
+        x: r.cx,
         y: CANNON_Y - 24,
         text: '空打ち',
-        color: isDarkMode ? '#fb7185' : '#dc2626',
+        color: isDarkTheme() ? '#fb7185' : '#dc2626',
         alpha: 0.9
       });
     } else {
       playSE('shoot');
     }
 
+    const startY = CANNON_Y - 12 + (laneLayout === 'popn' && r.isLower ? UPPER_SHIFT : 0);
     bullets.push({
       lane: laneIndex,
-      x: laneIndex * LANE_WIDTH + LANE_WIDTH / 2,
-      y: CANNON_Y - 14,
+      x: r.cx,
+      y: startY,
       active: true
     });
   }
 
-  function drawDisabledLaneOverlay(x, width, height) {
-    ctx.save();
-    ctx.fillStyle = isDarkMode ? 'rgba(5, 8, 17, 0.72)' : 'rgba(148, 163, 184, 0.34)';
-    ctx.fillRect(x, 0, width, height);
-
+  // ==========================================
+  // 描画ヘルパー（敵スキン・ボタン・無効レーン）
+  // ==========================================
+  function drawHexagon(cx, cy, r) {
     ctx.beginPath();
-    ctx.rect(x, 0, width, height);
-    ctx.clip();
-
-    ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.16)' : 'rgba(71, 85, 105, 0.22)';
-    ctx.lineWidth = 2;
-    const step = 18;
-    for (let offset = -height; offset < width + height; offset += step) {
-      ctx.moveTo(x + offset, 0);
-      ctx.lineTo(x + offset - height, height);
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI / 3) * i - Math.PI / 2;
+      const px = cx + r * Math.cos(angle);
+      const py = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
     }
-    ctx.stroke();
+    ctx.closePath();
+  }
 
-    const pad = Math.min(18, width * 0.12);
-    const btnHeight = canvas.width < 768 ? 52 : 44;
-    ctx.fillStyle = isDarkMode ? 'rgba(30, 41, 59, 0.78)' : 'rgba(203, 213, 225, 0.85)';
-    ctx.strokeStyle = isDarkMode ? 'rgba(100, 116, 139, 0.55)' : 'rgba(100, 116, 139, 0.65)';
-    ctx.lineWidth = 2;
+  function drawOctagon(cx, cy, r) {
     ctx.beginPath();
-    ctx.roundRect(x + pad, CANNON_Y + 8, width - pad * 2, btnHeight - 8, 8);
-    ctx.fill();
-    ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI / 4) * i + Math.PI / 8;
+      const px = cx + r * Math.cos(angle);
+      const py = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
 
-    ctx.fillStyle = isDarkMode ? 'rgba(203, 213, 225, 0.65)' : 'rgba(51, 65, 85, 0.8)';
-    ctx.font = `bold ${width < 60 ? 10 : 12}px sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('休止', x + width / 2, CANNON_Y + 4 + btnHeight / 2);
+  function drawEnemyEntity(e, cx, laneW) {
+    const laneInfo = LANES[e.lane];
+    const dark = isDarkTheme();
+    const fillCol = dark ? laneInfo.darkColor : laneInfo.color;
+    const strokeCol = dark ? '#020617' : laneInfo.stroke;
+    const baseR = Math.max(13, Math.min(32, laneW * 0.34));
+    const isDummy = e.type === 'dummy';
 
+    ctx.save();
+    if (currentTheme === 'cyber') {
+      ctx.shadowColor = isDummy ? '#fb7185' : laneInfo.color;
+      ctx.shadowBlur = 14;
+    } else if (!dark) {
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 4;
+    }
+
+    if (isDummy) {
+      if (enemySkin === 'char') {
+        // 優しい仲間キャラ＋天使の輪＋赤✕バッジ
+        ctx.fillStyle = '#fdf2f8';
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(cx, e.y, baseR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+
+        // 天使の輪
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(cx, e.y - baseR * 0.96, baseR * 0.56, baseR * 0.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 優しい笑顔 ^ ^
+        ctx.strokeStyle = '#be123c';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx - baseR * 0.32, e.y - baseR * 0.06, baseR * 0.16, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + baseR * 0.32, e.y - baseR * 0.06, baseR * 0.16, Math.PI * 1.1, Math.PI * 1.9);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, e.y + baseR * 0.18, baseR * 0.22, 0.2, Math.PI - 0.2);
+        ctx.stroke();
+
+        // 赤✕ NGバッジ
+        const bx = cx + baseR * 0.68;
+        const by = e.y - baseR * 0.65;
+        const br = Math.max(8, baseR * 0.38);
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.4;
+        const cr = br * 0.48;
+        ctx.beginPath();
+        ctx.moveTo(bx - cr, by - cr); ctx.lineTo(bx + cr, by + cr);
+        ctx.moveTo(bx + cr, by - cr); ctx.lineTo(bx - cr, by + cr);
+        ctx.stroke();
+      } else {
+        // 幾何学ダミー：八角形警告＋大きな✕
+        drawOctagon(cx, e.y, baseR * 1.04);
+        ctx.fillStyle = dark ? '#3b0764' : '#ffe4e6';
+        ctx.fill();
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 3.8;
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        const cr = baseR * 0.46;
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = Math.max(4, baseR * 0.22);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - cr, e.y - cr); ctx.lineTo(cx + cr, e.y + cr);
+        ctx.moveTo(cx + cr, e.y - cr); ctx.lineTo(cx - cr, e.y + cr);
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+
+    // 通常敵 / 装甲HP2
+    const radius = e.hp === 2 ? baseR * 1.14 : baseR;
+    if (enemySkin === 'char') {
+      if (e.hp === 2) {
+        drawHexagon(cx, e.y, radius * 1.06);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.strokeStyle = dark ? '#fb7185' : '#dc2626';
+        ctx.lineWidth = Math.max(4, radius * 0.16);
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+
+        // ヘルメットバイザー
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.beginPath();
+        ctx.roundRect(cx - radius * 0.68, e.y - radius * 0.45, radius * 1.36, radius * 0.34, 6);
+        ctx.fill();
+        // ツヤ
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(cx - radius * 0.26, e.y - radius * 0.66, radius * 0.28, radius * 0.1, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `900 ${Math.max(13, Math.round(radius * 0.85))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('2', cx, e.y + radius * 0.26);
+      } else {
+        // ポップな敵キャラ（丸ボディ＋ツノ／耳）
+        ctx.fillStyle = fillCol;
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx - radius * 0.56, e.y - radius * 0.68, radius * 0.27, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx + radius * 0.56, e.y - radius * 0.68, radius * 0.27, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, e.y, radius, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.shadowColor = 'transparent';
+
+        // 立体ハイライト
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(cx - radius * 0.3, e.y - radius * 0.46, radius * 0.28, radius * 0.14, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 怒りっぽい目＆口
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(cx - radius * 0.32, e.y - radius * 0.04, Math.max(2.6, radius * 0.14), 0, Math.PI * 2);
+        ctx.arc(cx + radius * 0.32, e.y - radius * 0.04, Math.max(2.6, radius * 0.14), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - radius * 0.46, e.y - radius * 0.28);
+        ctx.lineTo(cx - radius * 0.16, e.y - radius * 0.16);
+        ctx.moveTo(cx + radius * 0.46, e.y - radius * 0.28);
+        ctx.lineTo(cx + radius * 0.16, e.y - radius * 0.16);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - radius * 0.24, e.y + radius * 0.35);
+        ctx.lineTo(cx + radius * 0.24, e.y + radius * 0.35);
+        ctx.stroke();
+      }
+    } else {
+      // ターゲット風（幾何学）
+      if (e.hp === 2) {
+        drawHexagon(cx, e.y, radius * 1.06);
+        ctx.fillStyle = fillCol;
+        ctx.fill();
+        ctx.strokeStyle = dark ? '#fb7185' : '#dc2626';
+        ctx.lineWidth = Math.max(4, radius * 0.18);
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.lineWidth = 2;
+        drawHexagon(cx, e.y, radius * 0.72);
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `900 ${Math.max(13, Math.round(radius * 0.85))}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('2', cx, e.y + 1);
+      } else {
+        const grad = ctx.createRadialGradient(
+          cx - radius * 0.3, e.y - radius * 0.3, radius * 0.15,
+          cx, e.y, radius
+        );
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.32, fillCol);
+        grad.addColorStop(1, fillCol);
+        ctx.fillStyle = currentTheme === 'clean' ? fillCol : grad;
+        ctx.beginPath();
+        ctx.arc(cx, e.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.32)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, e.y, radius * 0.56, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.38)';
+        ctx.beginPath();
+        ctx.arc(cx, e.y, radius * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
+  function drawDisabledLaneOverlay(r, height) {
+    const dark = isDarkTheme();
+    ctx.save();
+    ctx.fillStyle = dark ? 'rgba(2, 6, 23, 0.74)' : 'rgba(100, 116, 139, 0.34)';
+    ctx.fillRect(r.x, PROGRESS_BAR_H, r.w, height - PROGRESS_BAR_H);
+
+    ctx.beginPath();
+    ctx.rect(r.x, PROGRESS_BAR_H, r.w, height - PROGRESS_BAR_H);
+    ctx.clip();
+
+    ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(71, 85, 105, 0.22)';
+    ctx.lineWidth = 2;
+    for (let offset = -height; offset < r.w + height; offset += 18) {
+      ctx.moveTo(r.x + offset, PROGRESS_BAR_H);
+      ctx.lineTo(r.x + offset - height, height);
+    }
+    ctx.stroke();
+
+    const pad = Math.min(14, r.w * 0.1);
+    const btnY = CANNON_Y + 4 + (laneLayout === 'popn' && r.isLower ? UPPER_SHIFT : 0);
+    const btnH = (laneLayout === 'popn' && !r.isLower) ? Math.round(BTN_HEIGHT * 0.86) : BTN_HEIGHT;
+    ctx.fillStyle = dark ? 'rgba(30, 41, 59, 0.78)' : 'rgba(203, 213, 225, 0.82)';
+    ctx.strokeStyle = dark ? 'rgba(100, 116, 139, 0.5)' : 'rgba(100, 116, 139, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(r.x + pad, btnY, Math.max(8, r.w - pad * 2), btnH, 9);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = dark ? 'rgba(203, 213, 225, 0.6)' : 'rgba(51, 65, 85, 0.78)';
+    ctx.font = `bold ${r.w < 58 ? 9 : 11}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('休止', r.cx, btnY + btnH / 2);
+    ctx.restore();
+  }
+
+  // ==========================================
+  // メインゲームループ
+  // ==========================================
   function gameLoop(now) {
-    const dt = (now - lastFrameTime) / 1000;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
     lastFrameTime = now;
 
     pollGamepads();
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const btnHeight = canvas.width < 768 ? 52 : 44;
 
+    const laneRects = getLaneRects(canvas.width);
+    const dark = isDarkTheme();
+
+    // サイバーテーマの背景横グリッド
+    if (currentTheme === 'cyber') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.14)';
+      ctx.lineWidth = 1;
+      const scrollOff = (now * 0.06) % 48;
+      for (let gy = PROGRESS_BAR_H + scrollOff; gy < DEFENSE_LINE_Y; gy += 48) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(canvas.width, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 1. 各レーン描画（背景・ビーム・砲台・ボタン）
     for (let i = 0; i < 9; i++) {
-      const x = i * LANE_WIDTH;
-      const centerX = x + LANE_WIDTH / 2;
+      const r = laneRects[i];
       const enabled = isLaneEnabled(i);
 
       if (!enabled) {
-        drawDisabledLaneOverlay(x, LANE_WIDTH, canvas.height);
-        ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.45)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x, 0, LANE_WIDTH, canvas.height);
+        drawDisabledLaneOverlay(r, canvas.height);
+        ctx.strokeStyle = currentTheme === 'cyber' ? 'rgba(34, 211, 238, 0.22)' : (dark ? 'rgba(148, 163, 184, 0.22)' : 'rgba(71, 85, 105, 0.42)');
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(r.x, PROGRESS_BAR_H, r.w, canvas.height - PROGRESS_BAR_H);
         continue;
       }
 
       const isPressed = keyPressed[i] || touchPressed[i];
+      if (currentTheme === 'pop') ctx.fillStyle = LANES[i].laneTintPop;
+      else if (currentTheme === 'clean') ctx.fillStyle = LANES[i].laneTintClean;
+      else ctx.fillStyle = LANES[i].laneTintDark;
+      ctx.fillRect(r.x, PROGRESS_BAR_H, r.w, canvas.height - PROGRESS_BAR_H);
 
-      if (isPressed) {
-        ctx.fillStyle = isDarkMode ? 'rgba(56, 189, 248, 0.30)' : 'rgba(2, 132, 199, 0.28)';
-      } else {
-        ctx.fillStyle = isDarkMode ? 'rgba(255, 255, 255, 0.03)' : LANES[i].laneTint;
+      // 押下時フラッシュビーム（レーン色で光る！）
+      if (laneFlashAlpha[i] > 0) {
+        laneFlashAlpha[i] = Math.max(0, laneFlashAlpha[i] - 3.6 * dt);
       }
-      ctx.fillRect(x, 0, LANE_WIDTH, canvas.height);
+      const beamAlpha = isPressed ? 0.36 : laneFlashAlpha[i] * 0.45;
+      if (beamAlpha > 0.01 && currentTheme !== 'clean') {
+        const beamGrad = ctx.createLinearGradient(0, CANNON_Y, 0, PROGRESS_BAR_H);
+        beamGrad.addColorStop(0, LANES[i].color);
+        beamGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.save();
+        ctx.globalAlpha = beamAlpha;
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(r.x, PROGRESS_BAR_H, r.w, CANNON_Y - PROGRESS_BAR_H);
+        ctx.restore();
+      } else if (isPressed && currentTheme === 'clean') {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = LANES[i].color;
+        ctx.fillRect(r.x, PROGRESS_BAR_H, r.w, canvas.height - PROGRESS_BAR_H);
+        ctx.restore();
+      }
 
-      ctx.strokeStyle = isDarkMode ? 'rgba(148, 163, 184, 0.22)' : 'rgba(100, 116, 139, 0.45)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x, 0, LANE_WIDTH, canvas.height);
+      // ダミー誤射時の赤フラッシュ
+      if (laneDangerFlash[i] > 0) {
+        ctx.save();
+        ctx.globalAlpha = laneDangerFlash[i] * 0.45;
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(r.x, PROGRESS_BAR_H, r.w, canvas.height - PROGRESS_BAR_H);
+        ctx.restore();
+        laneDangerFlash[i] = Math.max(0, laneDangerFlash[i] - 2.6 * dt);
+      }
 
+      // レーン境界線（中央赤は少し強調）
+      ctx.strokeStyle = i === 4
+        ? (dark ? 'rgba(248, 113, 113, 0.6)' : 'rgba(220, 38, 38, 0.55)')
+        : (currentTheme === 'cyber' ? 'rgba(34, 211, 238, 0.3)' : (dark ? 'rgba(148, 163, 184, 0.24)' : 'rgba(71, 85, 105, 0.42)'));
+      ctx.lineWidth = i === 4 ? 2.4 : 1.5;
+      ctx.strokeRect(r.x, PROGRESS_BAR_H, r.w, canvas.height - PROGRESS_BAR_H);
+
+      // 砲台＆下部ボタン（ポップン風上下段オフセット対応）
       if (cannonRecoil[i] > 0) cannonRecoil[i] = Math.max(0, cannonRecoil[i] - 60 * dt);
       const recoilY = cannonRecoil[i];
+      const yShift = (laneLayout === 'popn' && r.isLower) ? UPPER_SHIFT : 0;
+      const btnH = (laneLayout === 'popn' && !r.isLower) ? Math.round(BTN_HEIGHT * 0.86) : BTN_HEIGHT;
+      const btnY = CANNON_Y + 4 + yShift + recoilY;
+      const pad = Math.min(16, r.w * 0.11);
 
-      // 砲台（くっきり太枠）
-      ctx.fillStyle = LANES[i].color;
-      ctx.strokeStyle = isDarkMode ? '#000000' : LANES[i].stroke;
+      // 砲身
+      ctx.save();
+      ctx.fillStyle = isPressed ? LANES[i].glow : (dark ? LANES[i].darkColor : LANES[i].color);
+      ctx.strokeStyle = dark ? '#020617' : LANES[i].stroke;
       ctx.lineWidth = 2.5;
-      ctx.fillRect(centerX - 8, CANNON_Y - 14 + recoilY, 16, 20);
-      ctx.strokeRect(centerX - 8, CANNON_Y - 14 + recoilY, 16, 20);
-
-      // 下部ボタン（くっきり太枠＆高コントラスト）
-      const pad = Math.min(18, LANE_WIDTH * 0.12);
-      ctx.fillStyle = isPressed ? '#38bdf8' : LANES[i].color;
-      ctx.strokeStyle = isDarkMode ? '#000000' : LANES[i].stroke;
-      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.roundRect(x + pad, CANNON_Y + 4 + recoilY, LANE_WIDTH - pad * 2, btnHeight, 10);
+      ctx.roundRect(r.cx - 8, btnY - 16, 16, 20, 4);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = isDarkMode ? '#000000' : LANES[i].stroke;
-      ctx.globalAlpha = 0.32;
+      // ボタン影（立体感）
+      if (currentTheme !== 'clean' && !isPressed) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.32)';
+        ctx.beginPath();
+        ctx.roundRect(r.x + pad, btnY + 4, Math.max(8, r.w - pad * 2), btnH, 10);
+        ctx.fill();
+      }
+
+      // ボタン本体（押下時はレーン色で明るく発光）
+      if (isPressed && currentTheme === 'cyber') {
+        ctx.shadowColor = LANES[i].color;
+        ctx.shadowBlur = 18;
+      }
+      ctx.fillStyle = isPressed ? LANES[i].glow : (dark ? LANES[i].darkColor : LANES[i].color);
+      ctx.strokeStyle = isPressed ? '#ffffff' : (dark ? '#020617' : LANES[i].stroke);
+      ctx.lineWidth = isPressed ? 3.5 : 3;
       ctx.beginPath();
-      ctx.roundRect(x + pad + 6, CANNON_Y + 18 + recoilY, Math.max(8, LANE_WIDTH - (pad + 6) * 2), 12, 6);
+      ctx.roundRect(r.x + pad, btnY, Math.max(8, r.w - pad * 2), btnH, 10);
       ctx.fill();
-      ctx.globalAlpha = 1.0;
+      ctx.stroke();
+      ctx.shadowColor = 'transparent';
+
+      // ツヤ・押し面ディテール
+      if (currentTheme === 'pop' || currentTheme === 'cyber') {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+        ctx.beginPath();
+        ctx.roundRect(r.x + pad + 5, btnY + 5, Math.max(4, r.w - (pad + 5) * 2), Math.max(6, btnH * 0.28), 5);
+        ctx.fill();
+      }
+      ctx.fillStyle = dark ? '#020617' : LANES[i].stroke;
+      ctx.globalAlpha = 0.25;
+      ctx.beginPath();
+      ctx.roundRect(r.x + pad + 6, btnY + btnH * 0.56, Math.max(6, r.w - (pad + 6) * 2), 8, 4);
+      ctx.fill();
+      ctx.restore();
     }
 
-    // 防衛ライン（くっきり高視認）
-    ctx.strokeStyle = isDarkMode ? '#fb7185' : '#dc2626';
+    // 2. 防衛ライン（上側にうっすら警戒グラデーション）
+    const warnGrad = ctx.createLinearGradient(0, DEFENSE_LINE_Y - 36, 0, DEFENSE_LINE_Y);
+    warnGrad.addColorStop(0, 'rgba(220, 38, 38, 0)');
+    warnGrad.addColorStop(1, dark ? 'rgba(244, 63, 94, 0.24)' : 'rgba(220, 38, 38, 0.16)');
+    ctx.fillStyle = warnGrad;
+    ctx.fillRect(0, DEFENSE_LINE_Y - 36, canvas.width, 36);
+
+    if (defenseFlashAlpha > 0) {
+      ctx.save();
+      ctx.fillStyle = '#dc2626';
+      ctx.globalAlpha = defenseFlashAlpha * 0.45;
+      ctx.fillRect(0, DEFENSE_LINE_Y - 16, canvas.width, 28);
+      ctx.restore();
+      defenseFlashAlpha = Math.max(0, defenseFlashAlpha - 2.4 * dt);
+    }
+
+    ctx.save();
+    if (currentTheme === 'cyber') {
+      ctx.shadowColor = '#f43f5e';
+      ctx.shadowBlur = 12;
+    }
+    ctx.strokeStyle = dark ? '#fb7185' : '#dc2626';
     ctx.setLineDash([12, 8]);
     ctx.lineWidth = 3.5;
     ctx.beginPath();
@@ -1560,7 +2235,60 @@
     ctx.lineTo(canvas.width, DEFENSE_LINE_Y);
     ctx.stroke();
     ctx.setLineDash([]);
+    ctx.restore();
 
+    // 3. 進捗バー（キャンバス最上部）
+    const totalEntities = Math.max(1, enemies.length);
+    const progress = (isPlaying || isCountingDown) ? Math.min(1, resolvedEntities / totalEntities) : 0;
+    ctx.fillStyle = dark ? 'rgba(15, 23, 42, 0.85)' : 'rgba(148, 163, 184, 0.45)';
+    ctx.fillRect(0, 0, canvas.width, PROGRESS_BAR_H);
+    if (progress > 0) {
+      const pGrad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      if (currentTheme === 'cyber') {
+        pGrad.addColorStop(0, '#06b6d4');
+        pGrad.addColorStop(1, '#a855f7');
+      } else if (currentTheme === 'clean') {
+        pGrad.addColorStop(0, '#0f766e');
+        pGrad.addColorStop(1, '#14b8a6');
+      } else {
+        pGrad.addColorStop(0, '#0284c7');
+        pGrad.addColorStop(1, '#22c55e');
+      }
+      ctx.fillStyle = pGrad;
+      ctx.fillRect(0, 0, canvas.width * progress, PROGRESS_BAR_H);
+    }
+
+    // 4. カウントダウン処理＆表示
+    if (isCountingDown) {
+      const cdElapsed = (now - countdownStartTime) / 1000;
+      const remain = 3 - Math.floor(cdElapsed);
+      if (remain <= 0) {
+        beginActivePlay(now);
+      } else {
+        if (remain < lastCountdownNum) {
+          lastCountdownNum = remain;
+          playSE('countdown');
+        }
+        const frac = cdElapsed - Math.floor(cdElapsed);
+        const scale = 1 + (1 - frac) * 0.45;
+        ctx.save();
+        ctx.fillStyle = dark ? 'rgba(2, 6, 23, 0.42)' : 'rgba(15, 23, 42, 0.25)';
+        ctx.fillRect(0, PROGRESS_BAR_H, canvas.width, canvas.height - PROGRESS_BAR_H);
+        ctx.translate(canvas.width / 2, canvas.height * 0.44);
+        ctx.scale(scale, scale);
+        ctx.font = `900 ${Math.min(130, canvas.width * 0.22)}px "Arial Black", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = dark ? '#020617' : '#ffffff';
+        ctx.strokeText(String(remain), 0, 0);
+        ctx.fillStyle = currentTheme === 'cyber' ? '#22d3ee' : '#facc15';
+        ctx.fillText(String(remain), 0, 0);
+        ctx.restore();
+      }
+    }
+
+    // 5. プレイ中の更新・当たり判定・描画
     if (isPlaying) {
       const elapsed = now - startTime;
       const travelTimeMs = (DEFENSE_LINE_Y / enemySpeed) * 1000;
@@ -1574,6 +2302,7 @@
           continue;
         }
 
+        // 一番下（防衛ラインに近い）出現済みエンティティにヒット
         let hitTarget = null;
         let maxY = -Infinity;
         for (const e of enemies) {
@@ -1586,25 +2315,55 @@
 
         if (hitTarget) {
           b.active = false;
+
+          if (hitTarget.type === 'dummy') {
+            // ダミー誤射！
+            hitTarget.active = false;
+            resolvedEntities++;
+            dummyShotCount++;
+            laneDummyShots[hitTarget.lane]++;
+            score = Math.max(0, score - 100);
+            combo = 0;
+            laneDangerFlash[hitTarget.lane] = 1.0;
+            playSE('dummy_ng');
+            spawnBurstParticles(b.x, hitTarget.y, '#ef4444', 10);
+            judgePopups.push({
+              type: 'ng',
+              label: 'NG! -100',
+              x: b.x,
+              y: hitTarget.y,
+              scale: 0.5,
+              alpha: 1.0,
+              life: 0
+            });
+            updateUI();
+            continue;
+          }
+
           hitTarget.hp -= 1;
 
           if (hitTarget.hp > 0) {
             hitTarget.knockbackVel = -780;
             score += 50;
             playSE('knockback');
+            spawnBurstParticles(b.x, hitTarget.y, '#38bdf8', 6);
             effects.push({
               x: b.x,
               y: hitTarget.y,
               text: 'PUSH!',
-              color: isDarkMode ? '#38bdf8' : '#0369a1',
+              color: dark ? '#38bdf8' : '#0369a1',
               alpha: 1.0
             });
           } else {
             hitTarget.active = false;
             hitTarget.defeated = true;
+            resolvedEntities++;
             const reaction = elapsed - hitTarget.spawnTime;
             hitTarget.reactionMs = reaction;
             defeatedEnemies += 1;
+            combo += 1;
+            if (combo > maxCombo) maxCombo = combo;
+            comboPopScale = 1.35;
             reactionTimes.push(reaction);
 
             let judgeType = 'good';
@@ -1612,17 +2371,14 @@
             let speedBonus = 100;
 
             if (reaction <= travelTimeMs * 0.38) {
-              judgeType = 'cool';
-              judgeLabel = 'COOL!!';
-              speedBonus = 200;
+              judgeType = 'cool'; judgeLabel = 'COOL!!'; speedBonus = 200;
             } else if (reaction <= travelTimeMs * 0.68) {
-              judgeType = 'great';
-              judgeLabel = 'GREAT!';
-              speedBonus = 150;
+              judgeType = 'great'; judgeLabel = 'GREAT!'; speedBonus = 150;
             }
 
             score += speedBonus;
             playSE(judgeType);
+            spawnBurstParticles(b.x, hitTarget.y, LANES[b.lane].color, 10);
 
             judgePopups.push({
               type: judgeType,
@@ -1638,7 +2394,7 @@
               x: b.x,
               y: hitTarget.y + 18,
               text: `+${speedBonus}`,
-              color: isDarkMode ? '#facc15' : '#b45309',
+              color: dark ? '#facc15' : '#b45309',
               alpha: 1.0
             });
           }
@@ -1646,15 +2402,25 @@
         }
       }
 
+      // 弾の描画（尾付きレーザー風）
       for (const b of bullets) {
         if (!b.active) continue;
         ctx.save();
-        ctx.fillStyle = LANES[b.lane].color;
-        ctx.strokeStyle = isDarkMode ? '#000000' : LANES[b.lane].stroke;
-        ctx.lineWidth = 2.5;
-        if (isDarkMode) {
+        if (currentTheme !== 'clean') {
+          const tailGrad = ctx.createLinearGradient(0, b.y, 0, b.y + 34);
+          tailGrad.addColorStop(0, LANES[b.lane].color);
+          tailGrad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = tailGrad;
+          ctx.globalAlpha = 0.6;
+          ctx.fillRect(b.x - 4, b.y, 8, 34);
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = dark ? LANES[b.lane].darkColor : LANES[b.lane].color;
+        ctx.strokeStyle = dark ? '#020617' : LANES[b.lane].stroke;
+        ctx.lineWidth = 2.4;
+        if (currentTheme === 'cyber' || dark) {
           ctx.shadowColor = LANES[b.lane].color;
-          ctx.shadowBlur = 14;
+          ctx.shadowBlur = currentTheme === 'cyber' ? 16 : 10;
         }
         ctx.beginPath();
         ctx.roundRect(b.x - 5, b.y - 14, 10, 28, 5);
@@ -1663,10 +2429,11 @@
         ctx.restore();
       }
 
-      let remainingEnemies = 0;
+      // 敵＆ダミー更新・描画（自動タイミング補正は入れずシンプルに出現）
+      let remaining = 0;
       for (const e of enemies) {
         if (!e.active) continue;
-        remainingEnemies++;
+        remaining++;
 
         if (!e.spawned) {
           if (elapsed >= e.spawnTime) {
@@ -1685,67 +2452,105 @@
           e.y += enemySpeed * dt;
         }
 
+        const r = laneRects[e.lane];
+
         if (e.y > DEFENSE_LINE_Y + 20) {
           e.active = false;
-          remainingEnemies--;
-          effects.push({
-            x: e.lane * LANE_WIDTH + LANE_WIDTH / 2,
-            y: DEFENSE_LINE_Y,
-            text: 'MISS',
-            color: isDarkMode ? '#cbd5e1' : '#334155',
-            alpha: 0.95
-          });
+          resolvedEntities++;
+          remaining--;
+          if (e.type === 'dummy') {
+            dummyAvoidedCount++;
+            effects.push({
+              x: r.cx,
+              y: DEFENSE_LINE_Y - 6,
+              text: '回避OK',
+              color: '#059669',
+              alpha: 0.9
+            });
+          } else {
+            combo = 0;
+            defenseFlashAlpha = 1.0;
+            effects.push({
+              x: r.cx,
+              y: DEFENSE_LINE_Y,
+              text: 'MISS',
+              color: dark ? '#fb7185' : '#dc2626',
+              alpha: 0.95
+            });
+            updateUI();
+          }
           continue;
         }
 
-        const cx = e.lane * LANE_WIDTH + LANE_WIDTH / 2;
-        const baseRadius = Math.max(13, Math.min(34, LANE_WIDTH * 0.34));
-        const radius = e.hp === 2 ? baseRadius * 1.16 : baseRadius;
-
-        ctx.save();
-        if (!isDarkMode) {
-          ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
-          ctx.shadowBlur = 8;
-          ctx.shadowOffsetY = 4;
-        }
-        ctx.fillStyle = LANES[e.lane].color;
-        ctx.beginPath();
-        ctx.arc(cx, e.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        if (e.hp === 2) {
-          ctx.strokeStyle = isDarkMode ? '#fb7185' : '#dc2626';
-          ctx.lineWidth = Math.max(4, radius * 0.18);
-          ctx.stroke();
-          ctx.fillStyle = '#0f172a';
-          ctx.font = `900 ${Math.max(13, Math.round(radius * 0.85))}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.fillText('2', cx, e.y + Math.round(radius * 0.3));
-        } else {
-          ctx.strokeStyle = isDarkMode ? '#000000' : LANES[e.lane].stroke;
-          ctx.lineWidth = 3;
-          ctx.stroke();
-        }
+        drawEnemyEntity(e, r.cx, r.w);
       }
 
-      if (remainingEnemies === 0) {
+      // GO! バナー表示
+      if (goBannerTimer > 0) {
+        goBannerTimer = Math.max(0, goBannerTimer - dt);
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, goBannerTimer * 2.5);
+        ctx.font = `900 ${Math.min(110, canvas.width * 0.18)}px "Arial Black", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = dark ? '#020617' : '#ffffff';
+        ctx.strokeText('GO!', canvas.width / 2, canvas.height * 0.44);
+        ctx.fillStyle = currentTheme === 'cyber' ? '#22d3ee' : '#059669';
+        ctx.fillText('GO!', canvas.width / 2, canvas.height * 0.44);
+        ctx.restore();
+      }
+
+      // コンボ表示（2コンボ以上）
+      if (combo >= 2) {
+        comboPopScale += (1 - comboPopScale) * Math.min(1, dt * 14);
+        ctx.save();
+        ctx.translate(canvas.width / 2, 46);
+        ctx.scale(comboPopScale, comboPopScale);
+        ctx.font = `900 ${canvas.width < 768 ? 22 : 30}px "Arial Black", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = dark ? '#020617' : '#ffffff';
+        const txt = `${combo} COMBO!`;
+        ctx.strokeText(txt, 0, 0);
+        ctx.fillStyle = currentTheme === 'cyber' ? '#facc15' : '#d97706';
+        ctx.fillText(txt, 0, 0);
+        ctx.restore();
+      }
+
+      if (remaining === 0) {
         stopGame(true);
       }
     }
 
+    // 6. パーティクル描画
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.strokeStyle = dark ? '#020617' : '#334155';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 7. 判定ポップアップ描画
     for (let i = judgePopups.length - 1; i >= 0; i--) {
       const jp = judgePopups[i];
       jp.life += dt;
-      if (jp.life < 0.12) {
-        jp.scale = 0.5 + (jp.life / 0.12) * 0.65;
-      } else {
-        jp.scale = Math.max(1.0, 1.15 - (jp.life - 0.12) * 0.8);
-      }
+      if (jp.life < 0.12) jp.scale = 0.5 + (jp.life / 0.12) * 0.65;
+      else jp.scale = Math.max(1.0, 1.15 - (jp.life - 0.12) * 0.8);
       jp.y -= 38 * dt;
-      if (jp.life > 0.45) {
-        jp.alpha -= 3.0 * dt;
-      }
+      if (jp.life > 0.45) jp.alpha -= 3.0 * dt;
 
       if (jp.alpha <= 0) {
         judgePopups.splice(i, 1);
@@ -1763,13 +2568,13 @@
         const h = (customImg.height / customImg.width) * w;
         ctx.drawImage(customImg, -w / 2, -h / 2, w, h);
       } else {
-        const fontSize = canvas.width < 768 ? 20 : 28;
+        const fontSize = canvas.width < 768 ? 19 : 26;
         ctx.font = `900 ${fontSize}px "Arial Black", "Hiragino Maru Gothic ProN", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
         ctx.lineWidth = 7;
-        ctx.strokeStyle = isDarkMode ? '#000000' : '#ffffff';
+        ctx.strokeStyle = dark ? '#020617' : '#ffffff';
         ctx.strokeText(jp.label, 0, 0);
 
         const grad = ctx.createLinearGradient(0, -14, 0, 14);
@@ -1780,6 +2585,9 @@
         } else if (jp.type === 'great') {
           grad.addColorStop(0, '#f97316');
           grad.addColorStop(1, '#dc2626');
+        } else if (jp.type === 'ng') {
+          grad.addColorStop(0, '#ef4444');
+          grad.addColorStop(1, '#991b1b');
         } else {
           grad.addColorStop(0, '#0284c7');
           grad.addColorStop(1, '#10b981');
@@ -1790,20 +2598,23 @@
       ctx.restore();
     }
 
+    // 8. テキスト・リングエフェクト
     for (let i = effects.length - 1; i >= 0; i--) {
       const ef = effects[i];
       ctx.save();
-      ctx.globalAlpha = ef.alpha;
+      ctx.globalAlpha = Math.max(0, ef.alpha);
       ctx.fillStyle = ef.color;
-      ctx.font = `900 ${canvas.width < 768 ? 14 : 18}px sans-serif`;
+      ctx.font = `900 ${canvas.width < 768 ? 13 : 17}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(ef.text, ef.x, ef.y - 10 - (1 - ef.alpha) * 24);
 
-      ctx.strokeStyle = ef.color;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(ef.x, ef.y - 18, 14 + (1 - ef.alpha) * 26, 0, Math.PI * 2);
-      ctx.stroke();
+      if (currentTheme !== 'clean') {
+        ctx.strokeStyle = ef.color;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.arc(ef.x, ef.y - 18, 14 + (1 - ef.alpha) * 26, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.restore();
 
       ef.alpha -= 2.2 * dt;
